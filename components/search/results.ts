@@ -76,6 +76,8 @@ export type PreparedHospitals = {
     city: string;
     slug: string;
     pincode: string | null;
+    /** Has its own page; false opens it in the city page's sheet. */
+    page: boolean;
     nameHay: Prepared;
     allHay: Prepared;
   }[];
@@ -83,7 +85,7 @@ export type PreparedHospitals = {
 
 export function prepareHospitals(idx: HospitalIndex): PreparedHospitals {
   const rows: PreparedHospitals["rows"] = [];
-  for (const [name, cityIndex, slug, pincode] of idx.h) {
+  for (const [name, cityIndex, slug, pincode, page] of idx.h) {
     const citySlug = idx.c[cityIndex];
     const city = idx.l[cityIndex] ?? citySlug;
     if (!citySlug || !slug) continue;
@@ -93,6 +95,7 @@ export function prepareHospitals(idx: HospitalIndex): PreparedHospitals {
       city,
       slug,
       pincode,
+      page: page === 1,
       nameHay: prepare(name),
       allHay: prepare(`${name} ${city} ${pincode ?? ""}`),
     });
@@ -156,7 +159,8 @@ function hospitalItem(row: PreparedHospitals["rows"][number]): SearchItem {
   return {
     kind: "hospital",
     key: `h:${row.citySlug}/${row.slug}`,
-    href: `/hospitals/${row.citySlug}/${row.slug}`,
+    // NABH-only hospitals have no page of their own: their city page opens them in a sheet.
+    href: row.page ? `/hospitals/${row.citySlug}/${row.slug}` : `/hospitals/${row.citySlug}?h=${row.slug}`,
     name: row.name,
     city: row.city,
     pincode: row.pincode,

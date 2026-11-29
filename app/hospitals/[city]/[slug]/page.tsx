@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllSlugs, getHospitalBySlug, getProceduresAtHospital, getSourceDates } from "@/lib/data";
+import { getAllSlugs, getHospitalBySlug, getProceduresAtHospital, getServiceTerm, getSourceDates } from "@/lib/data";
 import { getReviewsForHospital } from "@/lib/reviews";
 import { getKendrasNearPincode } from "@/lib/medicines";
 import HospitalDetailView, { type HospitalPriceRow } from "@/components/HospitalDetailView";
+import type { ServiceRef } from "@/components/HospitalFacts";
 
 export function generateStaticParams() {
   return getAllSlugs();
@@ -19,7 +20,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!hospital) return { title: "Hospital" };
   return {
     title: `${hospital.name}, ${hospital.city}`,
-    description: `Address, phone and nearby Jan Aushadhi stores for ${hospital.name}, ${hospital.city}.`,
+    description: hospital.nabh
+      ? `NABH accreditation, services, rating, address and phone for ${hospital.name}, ${hospital.city}.`
+      : `Address, phone and nearby Jan Aushadhi stores for ${hospital.name}, ${hospital.city}.`,
   };
 }
 
@@ -59,6 +62,11 @@ export default async function HospitalDetailPage({ params }: Params) {
   // Same rule as reviews: only this hospital's handful of stores reaches the client.
   const kendras = getKendrasNearPincode(hospital.pincode);
   const dates = getSourceDates();
+  // Only this hospital's own service names cross to the client, not the taxonomy.
+  const services: ServiceRef[] = hospital.services.flatMap((slug) => {
+    const term = getServiceTerm(slug);
+    return term ? [{ slug, name: term.name, type: term.type }] : [];
+  });
 
   return (
     <HospitalDetailView
@@ -67,7 +75,8 @@ export default async function HospitalDetailPage({ params }: Params) {
       prices={prices}
       reviews={reviews}
       kendras={kendras}
-      dates={{ hexahealth: dates.hexahealth, directory: dates.directory }}
+      services={services}
+      dates={{ hexahealth: dates.hexahealth, directory: dates.directory, nabh: dates.nabh }}
     />
   );
 }

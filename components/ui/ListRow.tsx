@@ -29,6 +29,7 @@ export function ListRow({
   trailing,
   layout = "inline",
   prefetch = true,
+  onClick,
 }: {
   href?: string;
   external?: boolean;
@@ -40,8 +41,10 @@ export function ListRow({
   trailing?: React.ReactNode;
   layout?: "inline" | "stack";
   prefetch?: PrefetchMode;
+  /** A row that opens something in place (a sheet) instead of navigating. Ignored with `href`. */
+  onClick?: () => void;
 }) {
-  const linked = Boolean(href);
+  const linked = Boolean(href) || Boolean(onClick);
   const hasTrailing = trailing !== undefined && trailing !== null && trailing !== false;
 
   const textParts = (
@@ -104,6 +107,12 @@ export function ListRow({
       <a href={href} className={innerClass}>
         {content}
       </a>
+    );
+  } else if (onClick) {
+    inner = (
+      <button type="button" onClick={onClick} className={cx(innerClass, "w-full text-left")}>
+        {content}
+      </button>
     );
   } else {
     inner = <div className={innerClass}>{content}</div>;

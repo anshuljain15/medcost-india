@@ -1,5 +1,6 @@
 "use client";
 
+import { DataText } from "@/components/ui/DataText";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { InsetGroup } from "@/components/ui/InsetGroup";
 import { ListRow } from "@/components/ui/ListRow";
@@ -20,19 +21,35 @@ export type CitySummary = {
   priced: boolean;
 };
 
+/** One state on the hub: hospital and city counts. */
+export type StateSummary = { slug: string; label: string; count: number; cities: number };
+
+function CountTrailing({ n, label }: { n: number; label: string }) {
+  return (
+    <>
+      <span aria-hidden="true">{n.toLocaleString("en-IN")}</span>
+      <span className="sr-only">{label}</span>
+    </>
+  );
+}
+
 /**
- * Client view for /hospitals (the server page passes only the six city
+ * Client view for /hospitals (the server page passes only city and state
  * counts and the directory date). Hospital-name search uses the static
  * hospital index, fetched on the first focus of the field, so no hospital
  * rows ship with this page.
  */
 export default function HospitalListClient({
-  cities,
+  popular,
+  states,
   total,
+  cityCount,
   directoryDate,
 }: {
-  cities: CitySummary[];
+  popular: CitySummary[];
+  states: StateSummary[];
   total: number;
+  cityCount: number;
   directoryDate: string | null;
 }) {
   const { t, cityName } = useTranslation();
@@ -41,7 +58,7 @@ export default function HospitalListClient({
     <PageShell>
       <PageHeader
         title={t("hospitals.title")}
-        lead={t("hospitals.lead", { n: total.toLocaleString("en-IN"), c: cities.length })}
+        lead={t("hospitals.lead", { n: total.toLocaleString("en-IN"), c: cityCount.toLocaleString("en-IN") })}
       >
         {/* -mx-4 lines the summary text up with the H1 (the summary has px-4). */}
         <div className="-mx-4">
@@ -54,22 +71,30 @@ export default function HospitalListClient({
       <div className="space-y-10 md:space-y-16">
         <UniversalSearch variant="hero" scope="hospitals" label={t("hospitals.searchLabel")} />
 
-        <InsetGroup heading={t("hospitals.chooseCity")} headingId="choose-city">
-          {cities.map((c) => (
+        <InsetGroup heading={t("hospitals.popularCities")} headingId="popular-cities">
+          {popular.map((c) => (
             <ListRow
               key={c.slug}
               href={`/hospitals/${c.slug}`}
-              // A city page carries its whole hospital list (up to ~200 KB
-              // gzipped), so it is prefetched on intent, not when the row scrolls in.
+              // A city page carries its whole hospital list (up to a few
+              // hundred KB), so it is prefetched on intent, not when the row scrolls in.
               prefetch="intent"
-              title={cityName(c.label)}
+              title={<DataText>{cityName(c.label)}</DataText>}
               subtitle={c.priced ? t("hospitals.pricesAvailable") : undefined}
-              trailing={
-                <>
-                  <span aria-hidden="true">{c.count.toLocaleString("en-IN")}</span>
-                  <span className="sr-only">{t("hospitals.count", { n: c.count.toLocaleString("en-IN") })}</span>
-                </>
-              }
+              trailing={<CountTrailing n={c.count} label={t("hospitals.count", { n: c.count.toLocaleString("en-IN") })} />}
+            />
+          ))}
+        </InsetGroup>
+
+        <InsetGroup heading={t("hospitals.allStates")} headingId="all-states">
+          {states.map((s) => (
+            <ListRow
+              key={s.slug}
+              href={`/hospitals/state/${s.slug}`}
+              prefetch="intent"
+              title={<DataText>{s.label}</DataText>}
+              subtitle={t("hospitals.citiesCount", { n: s.cities.toLocaleString("en-IN") })}
+              trailing={<CountTrailing n={s.count} label={t("hospitals.count", { n: s.count.toLocaleString("en-IN") })} />}
             />
           ))}
         </InsetGroup>

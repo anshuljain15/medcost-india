@@ -19,6 +19,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SourceNote } from "@/components/ui/SourceNote";
 import { KendraRow } from "@/components/KendraFinder";
 import HospitalReviewsSection from "@/components/HospitalReviews";
+import { NabhSection, PractoSection, ServicesSection, type ServiceRef } from "@/components/HospitalFacts";
 
 /** This hospital's own HexaHealth price for one treatment, sliced on the server. */
 export type HospitalPriceRow = {
@@ -36,12 +37,19 @@ type NearbyKendras = { samePin: JanAushadhiKendra[]; samePostalArea: JanAushadhi
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
 /** A phone field with fewer than 8 digits is junk ("0-0", "-91", "-DHS/NH/1262"): no row, no button. */
-function usablePhone(phone: string | null): string | null {
+export function usablePhone(phone: string | null): string | null {
   if (!phone) return null;
   return phone.replace(/\D/g, "").length >= 8 ? phone.trim() : null;
 }
 
-function directionsHref(h: Hospital): string {
+/** A website as typed in the source, made into a link only when it looks like one. */
+export function websiteHref(site: string | null): string | null {
+  const v = site?.trim();
+  if (!v || /\s/.test(v) || !/\.[a-z]{2,}/i.test(v)) return null;
+  return /^https?:\/\//i.test(v) ? v : `https://${v}`;
+}
+
+export function directionsHref(h: Pick<Hospital, "lat" | "lon" | "name" | "address" | "pincode">): string {
   const query =
     h.lat != null && h.lon != null
       ? `${h.lat},${h.lon}`
@@ -55,6 +63,7 @@ export default function HospitalDetailView({
   prices,
   reviews,
   kendras,
+  services,
   dates,
 }: {
   hospital: Hospital;
@@ -62,7 +71,8 @@ export default function HospitalDetailView({
   prices: HospitalPriceRow[];
   reviews: HospitalReviews | null;
   kendras: NearbyKendras;
-  dates: { hexahealth: string | null; directory: string | null };
+  services: ServiceRef[];
+  dates: { hexahealth: string | null; directory: string | null; nabh: string | null };
 }) {
   const { t, cityName } = useTranslation();
   const tel = telHref(hospital.phone);
@@ -91,6 +101,9 @@ export default function HospitalDetailView({
 
       <div className="space-y-10 md:space-y-16">
         <AboutGroup hospital={hospital} t={t} />
+        <NabhSection nabh={hospital.nabh} listDate={dates.nabh} />
+        <PractoSection practo={hospital.practo} />
+        <ServicesSection services={services} />
         <TreatmentPrices
           citySlug={citySlug}
           cityLabel={city}
@@ -116,11 +129,15 @@ export default function HospitalDetailView({
 function AboutGroup({ hospital, t }: { hospital: Hospital; t: T }) {
   const beds = cleanCount(hospital.bedCount);
   const icu = cleanCount(hospital.icuBeds);
-  const nabh = hospital.nabhFlag?.trim().toUpperCase() === "Y";
+  // The Bajaj list's own flag, shown only when the NABH register section isn't there.
+  const nabh = !hospital.nabh && hospital.nabhFlag?.trim().toUpperCase() === "Y";
   const phone = usablePhone(hospital.phone);
+  const site = websiteHref(hospital.website);
+  const doctors = hospital.practo?.doctors ? null : cleanCount(hospital.totalDoctors);
   const rohini = cleanCode(hospital.rohiniCode);
   const network = hospital.networkType?.trim() || null;
-  const hasRows = beds !== null || icu !== null || nabh || Boolean(hospital.pincode) || phone !== null;
+  const hasRows =
+    beds !== null || icu !== null || nabh || Boolean(hospital.pincode) || phone !== null || site !== null || doctors !== null;
   const hasInsurance = network !== null || rohini !== null;
   if (!hasRows && !hasInsurance) return null;
 
@@ -128,6 +145,7 @@ function AboutGroup({ hospital, t }: { hospital: Hospital; t: T }) {
     <InsetGroup heading={t("hospital.about")} headingId="about-hospital">
       {beds !== null && <ListRow title={t("hospital.bedCount")} trailing={beds.toLocaleString("en-IN")} />}
       {icu !== null && <ListRow title={t("hospital.icuBeds")} trailing={icu.toLocaleString("en-IN")} />}
+      {doctors !== null && <ListRow title={t("hospital.doctorsListed")} trailing={doctors.toLocaleString("en-IN")} />}
       {nabh && (
         <ListRow
           title={t("hospital.nabh")}
@@ -136,6 +154,9 @@ function AboutGroup({ hospital, t }: { hospital: Hospital; t: T }) {
       )}
       {hospital.pincode && <ListRow title={t("hospital.pincode")} trailing={hospital.pincode} />}
       {phone && <ListRow layout="stack" title={t("hospital.phone")} trailing={<DataText>{phone}</DataText>} />}
+      {site && hospital.website && (
+        <ListRow href={site} external title={t("hospital.website")} subtitle={<DataText>{hospital.website}</DataText>} />
+      )}
       {hasInsurance && (
         // -mt-px lays the disclosure's top hairline over the last row's separator.
         <li className="-mt-px">

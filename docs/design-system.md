@@ -164,7 +164,7 @@ The footer has four columns (Treatment costs, Medicines, Hospitals, About MedCos
 **Data (static, no server):**
 - `scripts/build-search-index.mjs` uses Node 20 and no dependencies. It reads only the committed `data/generated/{procedures,hospitals,cghs_rates}.json` and `data/source-dates.json`. It writes:
   - `public/data/search/procedures.json`: `{v:1, date: string|null, p: [slug, name, low, high, hospitalCount][]}`, about 5 KB.
-  - `public/data/search/hospitals.json`: `{v:1, c: ["bangalore",…], l: ["Bangalore",…], h: [name, cityIndex, slug, pincode|null][]}`, about 150 KB raw and about 40 KB gzipped.
+  - `public/data/search/hospitals.json`: `{v:1, c: ["bangalore",…], l: ["Bangalore",…], h: [name, cityIndex, slug, pincode|null, page 0|1][]}`, ~12.9k hospitals (all India), about 720 KB raw and about 160 KB gzipped; fetched on first focus or intent only.
   - `public/data/search/cghs.json`: `{v:1, date, s: specialty[], r: [code, name, specialtyIndex, nabh 0|1, general, semi, private][]}`. Amounts stay as raw strings or null.
 - `package.json` gets `"predev": "node scripts/build-search-index.mjs"` and `"prebuild": "node scripts/build-search-index.mjs"`. `.gitignore` gets `/public/data/search/`.
 - `lib/staticData.ts` generalises the cached `fetchJson` from `lib/medicineShards.ts` (basePath-aware). It exports:
@@ -1047,7 +1047,8 @@ The fold is a 360×740 phone minus the 56px header and the 56px tab bar, which l
   2. H1 `city.title`.
   3. Lead `city.subtitle`.
   4. TextField `city.searchLabel` (local filter).
-  5. ChipRow: toggle ChoiceChip `city.filterPrices` (Bangalore only). There is no NABH filter (only 24 hospitals are flagged) and no ICU filter.
+  5. Select `city.serviceLabel`: the NABH certificate services present in this city, with counts. Select `city.sortLabel`: A to Z (default), most beds, Practo rating (ranks only hospitals with at least 20 reviews; the footnote says so). ChipRow: toggle ChoiceChips `city.filterNabh` (full NABH accreditation, HCO/SHCO; shown when any hospital has it) and `city.filterPrices` (Bangalore only). No ICU filter.
+  5a. Rows: neutral Badge with check-circle, "NABH accredited" or "NABH entry-level"; meta "4.5 on Practo (1,820) · N beds · N doctors · PIN". A NABH-only hospital (no page of its own) is a ListRow with `onClick` that opens a Sheet with the same facts its page would show (HospitalFacts: NabhSection, PractoSection, ServicesSection); `?h=<slug>` is kept in the address bar so the sheet can be shared.
   6. Below 1024px: SegmentedControl `city.viewLabel` with `city.viewList` | `city.viewMap` (default List).
   7. Live footnote `city.showing` · `city.sortNote`.
 - **List:**

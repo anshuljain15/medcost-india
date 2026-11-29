@@ -41,6 +41,8 @@ const SECTIONS: { id: MethodAnchor | "next"; heading: string; body: string[] }[]
   { id: "checks", heading: "methodology.checkHeading", body: ["methodology.checkBody1", "methodology.checkBody2"] },
   { id: "patient-bills", heading: "methodology.patientHeading", body: ["methodology.patientBody"] },
   { id: "hospitals", heading: "methodology.dirHeading", body: ["methodology.dirBody"] },
+  { id: "nabh", heading: "methodology.nabhHeading", body: ["methodology.nabhBody"] },
+  { id: "practo", heading: "methodology.practoHeading", body: ["methodology.practoBody"] },
   { id: "reviews", heading: "methodology.reviewsHeading", body: ["methodology.reviewsBody"] },
   { id: "dates", heading: "methodology.datesHeading", body: ["methodology.datesBody"] },
   // methodology.correctionsLink renders only once lib/nav.ts CORRECTIONS_URL is

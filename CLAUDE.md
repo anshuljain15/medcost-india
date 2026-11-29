@@ -4,8 +4,11 @@ Guidance for Claude Code working in this repo.
 
 ## What this is
 
-**MedCost India** — a directory of Indian network hospitals with a source-cited
-procedure-pricing layer on top. 2,684 hospitals across 6 cities; pricing is a
+**MedCost India** — a directory of Indian hospitals with a source-cited
+procedure-pricing layer on top. ~12.9k hospitals in ~700 cities/districts:
+every NABH-accredited or -certified hospital (with its certificate's level,
+validity and services, plus a Practo rating where one matches) joined with the
+2,684-hospital Bajaj Allianz network list for 6 cities. Pricing is a
 Bangalore-only pilot (~200 procedures). A national medicine-price layer
 (`/medicines`, ~1,400 tablet/capsule compositions) compares brands with the
 Jan Aushadhi generic and the NPPA ceiling, and `/kendras` finds Jan Aushadhi
@@ -82,14 +85,23 @@ Keep it that way.
   quoted hospital could not be matched to our directory with certainty.
 - `CghsRate` — one row per (code, NABH) with all three ward prices. Amounts are
   `string | null` as scraped.
+- `Hospital.nabh` / `services` / `practo` / `website` come from the NABH
+  register (`sources/nabh.py`); `hasPage` is true only for the Bajaj rows
+  (merged with NABH or not). `citySlug` is the URL segment, unique across
+  India (`<city>-<state>` when two states share a name); `stateSlug` too.
+- `ServiceTerm` (`data/generated/services.json`) — the 137-term taxonomy the
+  certificate services were normalised into; hospitals carry slugs.
 - `HospitalReviews` — scraped Google rating, review count, top reviews, photos
   and an AI `summary`, keyed by hospital slug. Bangalore only, and present only
   for hospitals that cleared the strict match — an absent slug means "not
   confident", and the UI shows no review section at all.
 
-Identity: a hospital is `(city, slug)`; slugs are de-duplicated with a `-2`
-suffix at build time, and `build_static_data.py` asserts uniqueness of both
-`id` and `(city, slug)`. A procedure is a bare `slug`.
+Identity: a hospital is `(citySlug, slug)`; slugs are de-duplicated with a
+`-2` suffix at build time, and `build_static_data.py` asserts uniqueness of
+`id` (NABH-only ids are `nabh-<row>`), `(citySlug, slug)`, and that no city
+slug is `state` (the `/hospitals/state/[state]` route). The six Bajaj city
+slugs and every Bajaj hospital slug are frozen: live URLs, procedure prices
+and reviews point at them. A procedure is a bare `slug`.
 
 ## The matching rules (read before touching `build_procedures.py`)
 
@@ -110,6 +122,39 @@ record the specific bugs; don't "improve" them into a similarity score.
   than loosening the matcher.
 
 Unmatched is a supported, visible state. Prefer `null` over a plausible guess.
+
+## NABH register and Practo (all India)
+
+`../get_hospital_certificates/data/hospital_finder_India.csv` (a sibling repo,
+like `../scrap/`; its README documents the nabh.co crawl, the certificate PDF
+parsing and the service taxonomy) -> `sources/nabh.py` -> `build_static_data.py`.
+
+- **Merge with the Bajaj rows is strict**: name token sets exactly equal
+  (`tokenize` from `build_procedures.py` with a merge-only stopword superset:
+  "multi speciality", city words, operator "(A unit of …)" removed) AND within
+  1 km or the same PIN; a row with two candidates on either side is not merged.
+  Unmerged means a possible duplicate row, never one hospital's certificate on
+  another. Baseline: 575 merged, 10,245 NABH-only added.
+- **NABH-only hospitals have no page of their own** (`hasPage` false). ~13k
+  pre-rendered hospital pages would be ~1.3 GB and ~135k files: over GitHub
+  Pages' 1 GB and Cloudflare's file limits. They are rows on their city page
+  that open a `Sheet` (`/hospitals/<city>?h=<slug>`, read after mount); the
+  map popup and universal search (`page` bit in the hospital index) link the
+  same way. `getAllSlugs()` returns `hasPage` rows only. The static export is
+  ~460 MB; check it after any change that adds pages or page weight.
+- **City names follow NABH**, which sometimes gives a district. `clean_city()`
+  folds case variants, misspellings (`CITY_ALIASES`), Delhi's sub-districts
+  and blanks ("<State> (other)"). City and state names are data text.
+- **Practo**: read from that repo's `data/practo_columns_India.csv` (written
+  on every match run; it wins over the wide CSV, which Excel may hold
+  locked). Only `high` matches from that repo's `scrape_practo.py match`
+  (name + distance/PIN) reach the app; rating, review count and doctor count
+  are shown with a link to Practo and the fetch date, never review text
+  (Practo's terms). The rating sort ranks only hospitals with >= 20 reviews
+  (`MIN_REVIEWS_FOR_RANK`): a listing is facts plus a user-chosen sort, not
+  our verdict ("being listed is not a recommendation").
+- `build_procedures.py`, `build_reviews.py` and `sources/google_reviews.py`
+  skip `hasPage` false rows: a price or review needs a page to live on.
 
 ## Google reviews (Bangalore)
 
@@ -356,7 +401,7 @@ looser, not better.
   (gitignored). Regenerating data requires both. The committed JSON is the
   source of truth for anyone else.
 - **`data/generated/` is statically imported, so a client import ships it.**
-  `hospitals.json` is 1.5 MB and `cghs_rates.json` 1.0 MB. Every page is now a
+  `hospitals.json` is ~14 MB and `cghs_rates.json` 1.0 MB. Every page is now a
   server component that passes only the slice its client view needs, and
   browser-side lookups go through `lib/staticData.ts` / `lib/medicineShards.ts`.
   Never import `lib/data.ts`, `lib/cghs.ts`, `lib/medicines.ts`, `lib/reviews.ts`
@@ -380,14 +425,24 @@ looser, not better.
 - The `eslint-disable react-hooks/set-state-in-effect` lines in the providers
   are deliberate — they hydrate `localStorage` state after mount to avoid a
   hydration mismatch.
+- **Google Fonts is blocked on the dev machine's network**, so `next build`
+  fails fetching Inter / Noto Sans Devanagari. CI has internet and builds
+  normally. For a local static-export check, point next/font's test hook at a
+  stub and use the webpack path (Turbopack's mock needs exact URLs):
+  `NEXT_FONT_GOOGLE_MOCKED_RESPONSES=<abs path to a module exporting a Proxy
+  that returns an @font-face CSS for any URL> NEXT_PUBLIC_DEPLOY_TARGET=static
+  npx next build --webpack`. That output has placeholder fonts: never deploy it.
 - **No browser automation on the dev machine.** Group policy blocks headless and
   remote-debugged Edge, so visual checks are manual; don't try to work around it.
 
 ## Adding things
 
-- **A new city's hospitals** — add its CSV to `scrap/`, re-run
-  `build_static_data.py`, commit the JSON. Routes and `generateStaticParams`
-  pick it up with no code change.
+- **A new city's hospitals** — NABH cities arrive with the NABH CSV. A new
+  Bajaj city: add its CSV to `scrap/`, re-run `build_static_data.py`, commit
+  the JSON. Routes and `generateStaticParams` pick it up with no code change.
+- **Refreshing NABH / Practo** — re-run the sibling repo's pipeline, then
+  `build_static_data.py`; update `nabh` / `practo` in `data/source-dates.json`
+  by hand to the real crawl dates.
 - **Pricing for a second city** — `build_procedures.py` currently hard-codes
   `city == "Bangalore"` in `build_hospital_index`, and
   `app/hospitals/[city]/[slug]/page.tsx` gates the procedure section on

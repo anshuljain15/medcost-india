@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getCities } from "@/lib/data";
+import { getNetworkCityNames } from "@/lib/data";
 import ShareBillView from "@/components/ShareBillView";
 
 export const metadata: Metadata = {
@@ -9,9 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function ShareBillPage() {
-  // Server component: only the six city names cross to the client. The
-  // procedure list and the 2,684-row hospital index are fetched from
+  // Server component: only the six network city names cross to the client
+  // (the question lists them, plus "another city"). The procedure list and
+  // the hospital index are fetched from
   // public/data/search when the screen that needs them is shown, which keeps
   // out/share-bill.html small.
-  return <ShareBillView cities={getCities()} />;
+  return <ShareBillView cities={getNetworkCityNames()} />;
 }

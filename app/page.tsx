@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HomeView from "@/components/HomeView";
-import { getAllHospitals, getAllProcedures, getCities } from "@/lib/data";
+import { getAllHospitals, getAllProcedures, getCitySlugs } from "@/lib/data";
 import { getAllMedicineGroups, getMedicinesMeta } from "@/lib/medicines";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function HomePage() {
       counts={{
         procedures: getAllProcedures().length,
         hospitals: getAllHospitals().length,
-        cities: getCities().length,
+        cities: getCitySlugs().length,
         medicines: getAllMedicineGroups().length,
       }}
       medicinesDate={getMedicinesMeta().janAushadhi.snapshotDate}

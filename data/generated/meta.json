@@ -1,19 +1,3741 @@
 {
-  "cities": [
-    "Bangalore",
-    "Chennai",
-    "Delhi",
-    "Hyderabad",
-    "Mumbai",
-    "Pune"
-  ],
-  "total": 2684,
-  "generatedFromRows": {
-    "DELHI": 426,
-    "BANGALORE": 362,
-    "MUMBAI": 500,
-    "PUNE": 591,
-    "CHENNAI": 340,
-    "HYDERABAD": 465
+ "total": 12929,
+ "withPage": 2684,
+ "generatedFromRows": {
+  "DELHI": 426,
+  "BANGALORE": 362,
+  "MUMBAI": 500,
+  "PUNE": 591,
+  "CHENNAI": 340,
+  "HYDERABAD": 465
+ },
+ "nabh": {
+  "rows": 10820,
+  "merged": 575,
+  "added": 10245
+ },
+ "states": [
+  {
+   "state": "Andhra Pradesh",
+   "slug": "andhra-pradesh",
+   "count": 303,
+   "cities": [
+    {
+     "city": "Amalapuram",
+     "slug": "amalapuram",
+     "count": 1
+    },
+    {
+     "city": "Anakapalle",
+     "slug": "anakapalle",
+     "count": 1
+    },
+    {
+     "city": "Anantapur",
+     "slug": "anantapur",
+     "count": 7
+    },
+    {
+     "city": "Chittoor",
+     "slug": "chittoor",
+     "count": 31
+    },
+    {
+     "city": "East Godavari",
+     "slug": "east-godavari",
+     "count": 19
+    },
+    {
+     "city": "Gudivada",
+     "slug": "gudivada",
+     "count": 1
+    },
+    {
+     "city": "Gulbarga",
+     "slug": "gulbarga-andhra-pradesh",
+     "count": 1
+    },
+    {
+     "city": "Guntur",
+     "slug": "guntur",
+     "count": 49
+    },
+    {
+     "city": "Kadapa",
+     "slug": "kadapa",
+     "count": 5
+    },
+    {
+     "city": "Kakinada",
+     "slug": "kakinada",
+     "count": 4
+    },
+    {
+     "city": "Karimnagar",
+     "slug": "karimnagar-andhra-pradesh",
+     "count": 1
+    },
+    {
+     "city": "Krishna",
+     "slug": "krishna",
+     "count": 22
+    },
+    {
+     "city": "Kuppam",
+     "slug": "kuppam",
+     "count": 1
+    },
+    {
+     "city": "Kurnool",
+     "slug": "kurnool",
+     "count": 12
+    },
+    {
+     "city": "Mangalagiri",
+     "slug": "mangalagiri",
+     "count": 1
+    },
+    {
+     "city": "Nellore",
+     "slug": "nellore",
+     "count": 10
+    },
+    {
+     "city": "Ongole",
+     "slug": "ongole",
+     "count": 7
+    },
+    {
+     "city": "Panasapadu",
+     "slug": "panasapadu",
+     "count": 1
+    },
+    {
+     "city": "Prakasam",
+     "slug": "prakasam",
+     "count": 11
+    },
+    {
+     "city": "Rajahmundry",
+     "slug": "rajahmundry",
+     "count": 2
+    },
+    {
+     "city": "Rajam",
+     "slug": "rajam",
+     "count": 1
+    },
+    {
+     "city": "Rajamahendravaram",
+     "slug": "rajamahendravaram",
+     "count": 1
+    },
+    {
+     "city": "Rajamahendravaram East Godavari",
+     "slug": "rajamahendravaram-east-godavari",
+     "count": 1
+    },
+    {
+     "city": "Srikakulam",
+     "slug": "srikakulam",
+     "count": 13
+    },
+    {
+     "city": "Tirupati",
+     "slug": "tirupati",
+     "count": 7
+    },
+    {
+     "city": "Vijayawada",
+     "slug": "vijayawada",
+     "count": 23
+    },
+    {
+     "city": "Visakhapatnam",
+     "slug": "visakhapatnam",
+     "count": 47
+    },
+    {
+     "city": "Vizianagaram",
+     "slug": "vizianagaram",
+     "count": 7
+    },
+    {
+     "city": "Warangal",
+     "slug": "warangal-andhra-pradesh",
+     "count": 1
+    },
+    {
+     "city": "West Godavari",
+     "slug": "west-godavari",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "state": "Assam",
+   "slug": "assam",
+   "count": 51,
+   "cities": [
+    {
+     "city": "Bongaigaon",
+     "slug": "bongaigaon",
+     "count": 1
+    },
+    {
+     "city": "Dibrugarh",
+     "slug": "dibrugarh",
+     "count": 13
+    },
+    {
+     "city": "Guwahati",
+     "slug": "guwahati",
+     "count": 14
+    },
+    {
+     "city": "Jorhat",
+     "slug": "jorhat",
+     "count": 2
+    },
+    {
+     "city": "Kamrup Metropolitan",
+     "slug": "kamrup-metropolitan",
+     "count": 15
+    },
+    {
+     "city": "Karimganj",
+     "slug": "karimganj",
+     "count": 1
+    },
+    {
+     "city": "Kokrajhar",
+     "slug": "kokrajhar",
+     "count": 1
+    },
+    {
+     "city": "Nalbari",
+     "slug": "nalbari",
+     "count": 1
+    },
+    {
+     "city": "Saboti Lakhimpur",
+     "slug": "saboti-lakhimpur",
+     "count": 1
+    },
+    {
+     "city": "Sivasagar",
+     "slug": "sivasagar",
+     "count": 1
+    },
+    {
+     "city": "Sonitpur",
+     "slug": "sonitpur",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "state": "Bihar",
+   "slug": "bihar",
+   "count": 122,
+   "cities": [
+    {
+     "city": "Begusarai",
+     "slug": "begusarai",
+     "count": 8
+    },
+    {
+     "city": "Bhagalpur",
+     "slug": "bhagalpur",
+     "count": 9
+    },
+    {
+     "city": "Bhojpur",
+     "slug": "bhojpur",
+     "count": 3
+    },
+    {
+     "city": "Bihar (other)",
+     "slug": "bihar-other",
+     "count": 1
+    },
+    {
+     "city": "Darbhanga",
+     "slug": "darbhanga",
+     "count": 12
+    },
+    {
+     "city": "East Champaran",
+     "slug": "east-champaran",
+     "count": 4
+    },
+    {
+     "city": "Gaya",
+     "slug": "gaya",
+     "count": 4
+    },
+    {
+     "city": "Kaimur",
+     "slug": "kaimur",
+     "count": 1
+    },
+    {
+     "city": "Madhepura",
+     "slug": "madhepura",
+     "count": 1
+    },
+    {
+     "city": "Madhubani",
+     "slug": "madhubani",
+     "count": 1
+    },
+    {
+     "city": "Muzaffarpur",
+     "slug": "muzaffarpur",
+     "count": 4
+    },
+    {
+     "city": "Nalanda",
+     "slug": "nalanda",
+     "count": 2
+    },
+    {
+     "city": "Nawada",
+     "slug": "nawada",
+     "count": 2
+    },
+    {
+     "city": "Patna",
+     "slug": "patna",
+     "count": 61
+    },
+    {
+     "city": "Rohtas",
+     "slug": "rohtas",
+     "count": 3
+    },
+    {
+     "city": "Saharsa",
+     "slug": "saharsa",
+     "count": 1
+    },
+    {
+     "city": "Samastipur",
+     "slug": "samastipur",
+     "count": 1
+    },
+    {
+     "city": "Sitamarhi",
+     "slug": "sitamarhi",
+     "count": 2
+    },
+    {
+     "city": "Vaishali",
+     "slug": "vaishali",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "state": "Chandigarh",
+   "slug": "chandigarh",
+   "count": 13,
+   "cities": [
+    {
+     "city": "Chandigarh",
+     "slug": "chandigarh-chandigarh",
+     "count": 1
+    },
+    {
+     "city": "Chandigarh (other)",
+     "slug": "chandigarh-other",
+     "count": 10
+    },
+    {
+     "city": "Zirakpur",
+     "slug": "zirakpur",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "state": "Chhattisgarh",
+   "slug": "chhattisgarh",
+   "count": 245,
+   "cities": [
+    {
+     "city": "Ambikapur",
+     "slug": "ambikapur",
+     "count": 4
+    },
+    {
+     "city": "Baloda Bazar",
+     "slug": "baloda-bazar",
+     "count": 4
+    },
+    {
+     "city": "Balrampur",
+     "slug": "balrampur",
+     "count": 1
+    },
+    {
+     "city": "Bastar",
+     "slug": "bastar",
+     "count": 2
+    },
+    {
+     "city": "Bhilai",
+     "slug": "bhilai",
+     "count": 4
+    },
+    {
+     "city": "Bilaspur",
+     "slug": "bilaspur-chhattisgarh",
+     "count": 44
+    },
+    {
+     "city": "Bilaspur Chattisgarh",
+     "slug": "bilaspur-chattisgarh",
+     "count": 1
+    },
+    {
+     "city": "Champa",
+     "slug": "champa",
+     "count": 2
+    },
+    {
+     "city": "Chhattisgarh (other)",
+     "slug": "chhattisgarh-other",
+     "count": 1
+    },
+    {
+     "city": "Dhamtari",
+     "slug": "dhamtari",
+     "count": 7
+    },
+    {
+     "city": "Dhamtari Chattisgarh",
+     "slug": "dhamtari-chattisgarh",
+     "count": 1
+    },
+    {
+     "city": "Durg",
+     "slug": "durg",
+     "count": 12
+    },
+    {
+     "city": "Durg Chattisgarh",
+     "slug": "durg-chattisgarh",
+     "count": 1
+    },
+    {
+     "city": "Gariaband",
+     "slug": "gariaband",
+     "count": 2
+    },
+    {
+     "city": "Janjgir Champa",
+     "slug": "janjgir-champa",
+     "count": 1
+    },
+    {
+     "city": "Kabirdham",
+     "slug": "kabirdham",
+     "count": 6
+    },
+    {
+     "city": "Kanker",
+     "slug": "kanker",
+     "count": 1
+    },
+    {
+     "city": "Korba",
+     "slug": "korba",
+     "count": 4
+    },
+    {
+     "city": "Korba Chattisgarh",
+     "slug": "korba-chattisgarh",
+     "count": 1
+    },
+    {
+     "city": "Kunnamkulam",
+     "slug": "kunnamkulam",
+     "count": 1
+    },
+    {
+     "city": "Mahasamund",
+     "slug": "mahasamund",
+     "count": 8
+    },
+    {
+     "city": "Mungeli",
+     "slug": "mungeli",
+     "count": 1
+    },
+    {
+     "city": "Raigarh",
+     "slug": "raigarh",
+     "count": 15
+    },
+    {
+     "city": "Raigarh Chattisgarh",
+     "slug": "raigarh-chattisgarh",
+     "count": 2
+    },
+    {
+     "city": "Raipur",
+     "slug": "raipur",
+     "count": 100
+    },
+    {
+     "city": "Raipur Chattisgarh",
+     "slug": "raipur-chattisgarh",
+     "count": 5
+    },
+    {
+     "city": "Rajnandgaon",
+     "slug": "rajnandgaon",
+     "count": 3
+    },
+    {
+     "city": "Surajpur",
+     "slug": "surajpur",
+     "count": 1
+    },
+    {
+     "city": "Surguja",
+     "slug": "surguja",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "state": "Delhi",
+   "slug": "delhi",
+   "count": 609,
+   "cities": [
+    {
+     "city": "Delhi",
+     "slug": "delhi",
+     "count": 609
+    }
+   ]
+  },
+  {
+   "state": "Goa",
+   "slug": "goa",
+   "count": 12,
+   "cities": [
+    {
+     "city": "North Goa",
+     "slug": "north-goa",
+     "count": 3
+    },
+    {
+     "city": "Ponda",
+     "slug": "ponda",
+     "count": 1
+    },
+    {
+     "city": "South Goa",
+     "slug": "south-goa",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "state": "Gujarat",
+   "slug": "gujarat",
+   "count": 688,
+   "cities": [
+    {
+     "city": "Ahemdabad",
+     "slug": "ahemdabad",
+     "count": 1
+    },
+    {
+     "city": "Ahmedabad",
+     "slug": "ahmedabad",
+     "count": 249
+    },
+    {
+     "city": "Amreli",
+     "slug": "amreli",
+     "count": 3
+    },
+    {
+     "city": "Anand",
+     "slug": "anand",
+     "count": 6
+    },
+    {
+     "city": "Banaskantha",
+     "slug": "banaskantha",
+     "count": 7
+    },
+    {
+     "city": "Baroda",
+     "slug": "baroda",
+     "count": 1
+    },
+    {
+     "city": "Bharuch",
+     "slug": "bharuch",
+     "count": 18
+    },
+    {
+     "city": "Bhavnagar",
+     "slug": "bhavnagar",
+     "count": 8
+    },
+    {
+     "city": "Bhuj",
+     "slug": "bhuj",
+     "count": 2
+    },
+    {
+     "city": "Chhota Udaipur",
+     "slug": "chhota-udaipur",
+     "count": 1
+    },
+    {
+     "city": "Dahod",
+     "slug": "dahod",
+     "count": 2
+    },
+    {
+     "city": "Devbhoomi Dwarka",
+     "slug": "devbhoomi-dwarka",
+     "count": 2
+    },
+    {
+     "city": "Dohad",
+     "slug": "dohad",
+     "count": 5
+    },
+    {
+     "city": "Dwarka",
+     "slug": "dwarka",
+     "count": 1
+    },
+    {
+     "city": "Gandhinagar",
+     "slug": "gandhinagar",
+     "count": 19
+    },
+    {
+     "city": "Gir Somnath",
+     "slug": "gir-somnath",
+     "count": 2
+    },
+    {
+     "city": "Gujarat (other)",
+     "slug": "gujarat-other",
+     "count": 2
+    },
+    {
+     "city": "Himatnagar",
+     "slug": "himatnagar",
+     "count": 2
+    },
+    {
+     "city": "Jamnagar",
+     "slug": "jamnagar",
+     "count": 9
+    },
+    {
+     "city": "Junagadh",
+     "slug": "junagadh",
+     "count": 6
+    },
+    {
+     "city": "Kachchh",
+     "slug": "kachchh",
+     "count": 6
+    },
+    {
+     "city": "Karamsad",
+     "slug": "karamsad",
+     "count": 1
+    },
+    {
+     "city": "Kheda",
+     "slug": "kheda",
+     "count": 4
+    },
+    {
+     "city": "Khera",
+     "slug": "khera",
+     "count": 1
+    },
+    {
+     "city": "Kutch",
+     "slug": "kutch",
+     "count": 3
+    },
+    {
+     "city": "Mahisagar",
+     "slug": "mahisagar",
+     "count": 4
+    },
+    {
+     "city": "Mehsana",
+     "slug": "mehsana",
+     "count": 11
+    },
+    {
+     "city": "Morbi",
+     "slug": "morbi",
+     "count": 2
+    },
+    {
+     "city": "Narmada",
+     "slug": "narmada",
+     "count": 1
+    },
+    {
+     "city": "Navrangpura",
+     "slug": "navrangpura",
+     "count": 1
+    },
+    {
+     "city": "Navsari",
+     "slug": "navsari",
+     "count": 5
+    },
+    {
+     "city": "Palanpur",
+     "slug": "palanpur",
+     "count": 2
+    },
+    {
+     "city": "Panchmahal",
+     "slug": "panchmahal",
+     "count": 3
+    },
+    {
+     "city": "Patan",
+     "slug": "patan",
+     "count": 3
+    },
+    {
+     "city": "Rajkot",
+     "slug": "rajkot",
+     "count": 29
+    },
+    {
+     "city": "Sabarkantha",
+     "slug": "sabarkantha",
+     "count": 7
+    },
+    {
+     "city": "Surat",
+     "slug": "surat",
+     "count": 138
+    },
+    {
+     "city": "Surendranagar",
+     "slug": "surendranagar",
+     "count": 3
+    },
+    {
+     "city": "Tapi",
+     "slug": "tapi",
+     "count": 2
+    },
+    {
+     "city": "Udhna",
+     "slug": "udhna",
+     "count": 1
+    },
+    {
+     "city": "Vadodara",
+     "slug": "vadodara",
+     "count": 95
+    },
+    {
+     "city": "Valsad",
+     "slug": "valsad",
+     "count": 18
+    },
+    {
+     "city": "Vapi",
+     "slug": "vapi",
+     "count": 1
+    },
+    {
+     "city": "Veraval",
+     "slug": "veraval",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "state": "Haryana",
+   "slug": "haryana",
+   "count": 974,
+   "cities": [
+    {
+     "city": "Ambala",
+     "slug": "ambala",
+     "count": 34
+    },
+    {
+     "city": "Bahadurgarh",
+     "slug": "bahadurgarh",
+     "count": 6
+    },
+    {
+     "city": "Bhiwani",
+     "slug": "bhiwani",
+     "count": 35
+    },
+    {
+     "city": "Charkhi Dadri",
+     "slug": "charkhi-dadri",
+     "count": 19
+    },
+    {
+     "city": "Faridabad",
+     "slug": "faridabad",
+     "count": 78
+    },
+    {
+     "city": "Fatehabad",
+     "slug": "fatehabad",
+     "count": 22
+    },
+    {
+     "city": "Gohana",
+     "slug": "gohana",
+     "count": 1
+    },
+    {
+     "city": "Gurgaon",
+     "slug": "gurgaon",
+     "count": 120
+    },
+    {
+     "city": "Hansi",
+     "slug": "hansi",
+     "count": 1
+    },
+    {
+     "city": "Haryana (other)",
+     "slug": "haryana-other",
+     "count": 2
+    },
+    {
+     "city": "Hisar",
+     "slug": "hisar",
+     "count": 101
+    },
+    {
+     "city": "Hissar",
+     "slug": "hissar",
+     "count": 1
+    },
+    {
+     "city": "Jagadhri",
+     "slug": "jagadhri",
+     "count": 3
+    },
+    {
+     "city": "Jhajjar",
+     "slug": "jhajjar",
+     "count": 30
+    },
+    {
+     "city": "Jind",
+     "slug": "jind",
+     "count": 25
+    },
+    {
+     "city": "Kaithal",
+     "slug": "kaithal",
+     "count": 19
+    },
+    {
+     "city": "Karnal",
+     "slug": "karnal",
+     "count": 53
+    },
+    {
+     "city": "Kurukshetra",
+     "slug": "kurukshetra",
+     "count": 42
+    },
+    {
+     "city": "Mahendragarh",
+     "slug": "mahendragarh",
+     "count": 32
+    },
+    {
+     "city": "Meham",
+     "slug": "meham",
+     "count": 1
+    },
+    {
+     "city": "Mewat",
+     "slug": "mewat",
+     "count": 4
+    },
+    {
+     "city": "Mullana",
+     "slug": "mullana",
+     "count": 1
+    },
+    {
+     "city": "Narnaul",
+     "slug": "narnaul",
+     "count": 6
+    },
+    {
+     "city": "Palwal",
+     "slug": "palwal",
+     "count": 13
+    },
+    {
+     "city": "Panchkula",
+     "slug": "panchkula",
+     "count": 19
+    },
+    {
+     "city": "Panipat",
+     "slug": "panipat",
+     "count": 71
+    },
+    {
+     "city": "Rewari",
+     "slug": "rewari",
+     "count": 46
+    },
+    {
+     "city": "Rohtak",
+     "slug": "rohtak",
+     "count": 53
+    },
+    {
+     "city": "Shahbad",
+     "slug": "shahbad",
+     "count": 1
+    },
+    {
+     "city": "Sirsa",
+     "slug": "sirsa",
+     "count": 40
+    },
+    {
+     "city": "Sonepat",
+     "slug": "sonepat",
+     "count": 4
+    },
+    {
+     "city": "Sonipat",
+     "slug": "sonipat",
+     "count": 49
+    },
+    {
+     "city": "Yamunanagar",
+     "slug": "yamunanagar",
+     "count": 42
+    }
+   ]
+  },
+  {
+   "state": "Himachal Pradesh",
+   "slug": "himachal-pradesh",
+   "count": 39,
+   "cities": [
+    {
+     "city": "Baddi",
+     "slug": "baddi",
+     "count": 1
+    },
+    {
+     "city": "Bilaspur",
+     "slug": "bilaspur-himachal-pradesh",
+     "count": 1
+    },
+    {
+     "city": "Hamirpur",
+     "slug": "hamirpur-himachal-pradesh",
+     "count": 4
+    },
+    {
+     "city": "Kangra",
+     "slug": "kangra",
+     "count": 7
+    },
+    {
+     "city": "Kullu",
+     "slug": "kullu",
+     "count": 2
+    },
+    {
+     "city": "Mandi",
+     "slug": "mandi",
+     "count": 3
+    },
+    {
+     "city": "Nagrota Bagwan",
+     "slug": "nagrota-bagwan",
+     "count": 1
+    },
+    {
+     "city": "Palampur",
+     "slug": "palampur",
+     "count": 1
+    },
+    {
+     "city": "Shimla",
+     "slug": "shimla",
+     "count": 2
+    },
+    {
+     "city": "Sirmaur",
+     "slug": "sirmaur",
+     "count": 3
+    },
+    {
+     "city": "Solan",
+     "slug": "solan",
+     "count": 6
+    },
+    {
+     "city": "Una",
+     "slug": "una",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "state": "Jammu and Kashmir",
+   "slug": "jammu-and-kashmir",
+   "count": 47,
+   "cities": [
+    {
+     "city": "Akhnoor",
+     "slug": "akhnoor",
+     "count": 1
+    },
+    {
+     "city": "Anantnag",
+     "slug": "anantnag",
+     "count": 3
+    },
+    {
+     "city": "Badgam",
+     "slug": "badgam",
+     "count": 1
+    },
+    {
+     "city": "Jammu",
+     "slug": "jammu",
+     "count": 18
+    },
+    {
+     "city": "Kakryal",
+     "slug": "kakryal",
+     "count": 1
+    },
+    {
+     "city": "Kathua",
+     "slug": "kathua",
+     "count": 1
+    },
+    {
+     "city": "Kupwara",
+     "slug": "kupwara",
+     "count": 2
+    },
+    {
+     "city": "Morang",
+     "slug": "morang",
+     "count": 1
+    },
+    {
+     "city": "Pulwama",
+     "slug": "pulwama",
+     "count": 1
+    },
+    {
+     "city": "Rajouri",
+     "slug": "rajouri",
+     "count": 1
+    },
+    {
+     "city": "Shopian",
+     "slug": "shopian",
+     "count": 1
+    },
+    {
+     "city": "Sopore",
+     "slug": "sopore",
+     "count": 1
+    },
+    {
+     "city": "Srinagar",
+     "slug": "srinagar",
+     "count": 13
+    },
+    {
+     "city": "Udhampur",
+     "slug": "udhampur",
+     "count": 1
+    },
+    {
+     "city": "Vijaypur",
+     "slug": "vijaypur",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "state": "Jharkhand",
+   "slug": "jharkhand",
+   "count": 139,
+   "cities": [
+    {
+     "city": "Bokaro",
+     "slug": "bokaro",
+     "count": 16
+    },
+    {
+     "city": "Chatra",
+     "slug": "chatra",
+     "count": 1
+    },
+    {
+     "city": "Deoghar",
+     "slug": "deoghar",
+     "count": 7
+    },
+    {
+     "city": "Dhanbad",
+     "slug": "dhanbad",
+     "count": 18
+    },
+    {
+     "city": "East Singhbhum",
+     "slug": "east-singhbhum",
+     "count": 9
+    },
+    {
+     "city": "Giridih",
+     "slug": "giridih",
+     "count": 6
+    },
+    {
+     "city": "Hazaribagh",
+     "slug": "hazaribagh",
+     "count": 9
+    },
+    {
+     "city": "Jamshedpur",
+     "slug": "jamshedpur",
+     "count": 8
+    },
+    {
+     "city": "Jharkhand (other)",
+     "slug": "jharkhand-other",
+     "count": 1
+    },
+    {
+     "city": "Kharsawan",
+     "slug": "kharsawan",
+     "count": 1
+    },
+    {
+     "city": "Koderma",
+     "slug": "koderma",
+     "count": 1
+    },
+    {
+     "city": "Palamu",
+     "slug": "palamu",
+     "count": 2
+    },
+    {
+     "city": "Ramgarh",
+     "slug": "ramgarh",
+     "count": 6
+    },
+    {
+     "city": "Ranchi",
+     "slug": "ranchi",
+     "count": 53
+    },
+    {
+     "city": "Sahibganj",
+     "slug": "sahibganj",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "state": "Karnataka",
+   "slug": "karnataka",
+   "count": 802,
+   "cities": [
+    {
+     "city": "Bagalkot",
+     "slug": "bagalkot",
+     "count": 11
+    },
+    {
+     "city": "Bangalore",
+     "slug": "bangalore",
+     "count": 581
+    },
+    {
+     "city": "Belagavi",
+     "slug": "belagavi",
+     "count": 1
+    },
+    {
+     "city": "Belgaum",
+     "slug": "belgaum",
+     "count": 15
+    },
+    {
+     "city": "Bellary",
+     "slug": "bellary",
+     "count": 6
+    },
+    {
+     "city": "Bidar",
+     "slug": "bidar",
+     "count": 3
+    },
+    {
+     "city": "Chamarajanagar",
+     "slug": "chamarajanagar",
+     "count": 1
+    },
+    {
+     "city": "Chikkaballapura",
+     "slug": "chikkaballapura",
+     "count": 7
+    },
+    {
+     "city": "Chikkamagalur",
+     "slug": "chikkamagalur",
+     "count": 2
+    },
+    {
+     "city": "Chikmagalur",
+     "slug": "chikmagalur",
+     "count": 4
+    },
+    {
+     "city": "Chitradurga",
+     "slug": "chitradurga",
+     "count": 3
+    },
+    {
+     "city": "Dakshina Kannada",
+     "slug": "dakshina-kannada",
+     "count": 10
+    },
+    {
+     "city": "Davanagere",
+     "slug": "davanagere",
+     "count": 12
+    },
+    {
+     "city": "Dharawad",
+     "slug": "dharawad",
+     "count": 1
+    },
+    {
+     "city": "Dharwad",
+     "slug": "dharwad",
+     "count": 9
+    },
+    {
+     "city": "Dk",
+     "slug": "dk",
+     "count": 1
+    },
+    {
+     "city": "Gadag",
+     "slug": "gadag",
+     "count": 2
+    },
+    {
+     "city": "Gulbarga",
+     "slug": "gulbarga-karnataka",
+     "count": 14
+    },
+    {
+     "city": "Hassan",
+     "slug": "hassan",
+     "count": 7
+    },
+    {
+     "city": "Haveri",
+     "slug": "haveri",
+     "count": 1
+    },
+    {
+     "city": "Hubli",
+     "slug": "hubli",
+     "count": 2
+    },
+    {
+     "city": "Karkala",
+     "slug": "karkala",
+     "count": 1
+    },
+    {
+     "city": "Karnataka (other)",
+     "slug": "karnataka-other",
+     "count": 1
+    },
+    {
+     "city": "Kodagu",
+     "slug": "kodagu",
+     "count": 1
+    },
+    {
+     "city": "Kolar",
+     "slug": "kolar",
+     "count": 9
+    },
+    {
+     "city": "Koppal",
+     "slug": "koppal",
+     "count": 1
+    },
+    {
+     "city": "Mandya",
+     "slug": "mandya",
+     "count": 6
+    },
+    {
+     "city": "Mangalore",
+     "slug": "mangalore",
+     "count": 14
+    },
+    {
+     "city": "Manipal",
+     "slug": "manipal",
+     "count": 1
+    },
+    {
+     "city": "Mysore",
+     "slug": "mysore",
+     "count": 28
+    },
+    {
+     "city": "Mysuru",
+     "slug": "mysuru",
+     "count": 1
+    },
+    {
+     "city": "Ramanagara",
+     "slug": "ramanagara",
+     "count": 3
+    },
+    {
+     "city": "Seshadripuram",
+     "slug": "seshadripuram",
+     "count": 1
+    },
+    {
+     "city": "Shimoga",
+     "slug": "shimoga",
+     "count": 10
+    },
+    {
+     "city": "Tumakuru",
+     "slug": "tumakuru",
+     "count": 1
+    },
+    {
+     "city": "Tumkur",
+     "slug": "tumkur",
+     "count": 13
+    },
+    {
+     "city": "Udupi",
+     "slug": "udupi",
+     "count": 10
+    },
+    {
+     "city": "Uttar Kannada",
+     "slug": "uttar-kannada",
+     "count": 1
+    },
+    {
+     "city": "Vijayapura",
+     "slug": "vijayapura",
+     "count": 6
+    },
+    {
+     "city": "Yadgir",
+     "slug": "yadgir",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "state": "Kerala",
+   "slug": "kerala",
+   "count": 343,
+   "cities": [
+    {
+     "city": "Adoor",
+     "slug": "adoor",
+     "count": 2
+    },
+    {
+     "city": "Alappuzha",
+     "slug": "alappuzha",
+     "count": 14
+    },
+    {
+     "city": "Alapuzha",
+     "slug": "alapuzha",
+     "count": 1
+    },
+    {
+     "city": "Calicut",
+     "slug": "calicut",
+     "count": 5
+    },
+    {
+     "city": "Chalakudy",
+     "slug": "chalakudy",
+     "count": 1
+    },
+    {
+     "city": "Chengannur",
+     "slug": "chengannur",
+     "count": 2
+    },
+    {
+     "city": "Cherthala",
+     "slug": "cherthala",
+     "count": 1
+    },
+    {
+     "city": "Chittur Taluk",
+     "slug": "chittur-taluk",
+     "count": 1
+    },
+    {
+     "city": "Cochin",
+     "slug": "cochin",
+     "count": 1
+    },
+    {
+     "city": "Edappally",
+     "slug": "edappally",
+     "count": 1
+    },
+    {
+     "city": "Ernakulam",
+     "slug": "ernakulam",
+     "count": 45
+    },
+    {
+     "city": "Idukki",
+     "slug": "idukki",
+     "count": 7
+    },
+    {
+     "city": "Kannur",
+     "slug": "kannur",
+     "count": 21
+    },
+    {
+     "city": "Kasaragod",
+     "slug": "kasaragod",
+     "count": 10
+    },
+    {
+     "city": "Kerala (other)",
+     "slug": "kerala-other",
+     "count": 1
+    },
+    {
+     "city": "Kochi",
+     "slug": "kochi",
+     "count": 6
+    },
+    {
+     "city": "Kollam",
+     "slug": "kollam",
+     "count": 24
+    },
+    {
+     "city": "Kottakkal",
+     "slug": "kottakkal",
+     "count": 1
+    },
+    {
+     "city": "Kottayam",
+     "slug": "kottayam",
+     "count": 26
+    },
+    {
+     "city": "Kozhencherry",
+     "slug": "kozhencherry",
+     "count": 1
+    },
+    {
+     "city": "Kozhikode",
+     "slug": "kozhikode",
+     "count": 25
+    },
+    {
+     "city": "Kuttapuzha",
+     "slug": "kuttapuzha",
+     "count": 1
+    },
+    {
+     "city": "Malappuram",
+     "slug": "malappuram",
+     "count": 21
+    },
+    {
+     "city": "Manjeri",
+     "slug": "manjeri",
+     "count": 1
+    },
+    {
+     "city": "Neyyatinkara",
+     "slug": "neyyatinkara",
+     "count": 1
+    },
+    {
+     "city": "Palakkad",
+     "slug": "palakkad",
+     "count": 10
+    },
+    {
+     "city": "Pathanamthitta",
+     "slug": "pathanamthitta",
+     "count": 16
+    },
+    {
+     "city": "Perintalmanna",
+     "slug": "perintalmanna",
+     "count": 2
+    },
+    {
+     "city": "Thiruvananthapuram",
+     "slug": "thiruvananthapuram",
+     "count": 38
+    },
+    {
+     "city": "Thodupuzha",
+     "slug": "thodupuzha",
+     "count": 1
+    },
+    {
+     "city": "Thodupuzha Idukki",
+     "slug": "thodupuzha-idukki",
+     "count": 1
+    },
+    {
+     "city": "Thrissur",
+     "slug": "thrissur",
+     "count": 45
+    },
+    {
+     "city": "Tirur",
+     "slug": "tirur",
+     "count": 1
+    },
+    {
+     "city": "Tiruvalla",
+     "slug": "tiruvalla",
+     "count": 2
+    },
+    {
+     "city": "Wayanad",
+     "slug": "wayanad",
+     "count": 6
+    },
+    {
+     "city": "West Yakkara",
+     "slug": "west-yakkara",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "state": "Madhya Pradesh",
+   "slug": "madhya-pradesh",
+   "count": 700,
+   "cities": [
+    {
+     "city": "Agar Malwa",
+     "slug": "agar-malwa",
+     "count": 4
+    },
+    {
+     "city": "Ashoknagar",
+     "slug": "ashoknagar",
+     "count": 1
+    },
+    {
+     "city": "Balaghat",
+     "slug": "balaghat",
+     "count": 1
+    },
+    {
+     "city": "Barwani",
+     "slug": "barwani",
+     "count": 8
+    },
+    {
+     "city": "Betul",
+     "slug": "betul",
+     "count": 6
+    },
+    {
+     "city": "Bhopal",
+     "slug": "bhopal",
+     "count": 255
+    },
+    {
+     "city": "Burhanpur",
+     "slug": "burhanpur",
+     "count": 2
+    },
+    {
+     "city": "Chhatarpur",
+     "slug": "chhatarpur",
+     "count": 3
+    },
+    {
+     "city": "Chhindwara",
+     "slug": "chhindwara",
+     "count": 8
+    },
+    {
+     "city": "Damoh",
+     "slug": "damoh",
+     "count": 1
+    },
+    {
+     "city": "Datia",
+     "slug": "datia",
+     "count": 2
+    },
+    {
+     "city": "Dewas",
+     "slug": "dewas",
+     "count": 8
+    },
+    {
+     "city": "Dhar",
+     "slug": "dhar",
+     "count": 6
+    },
+    {
+     "city": "East Nimar",
+     "slug": "east-nimar",
+     "count": 3
+    },
+    {
+     "city": "Guna",
+     "slug": "guna",
+     "count": 3
+    },
+    {
+     "city": "Gwalior",
+     "slug": "gwalior",
+     "count": 85
+    },
+    {
+     "city": "Harda",
+     "slug": "harda",
+     "count": 5
+    },
+    {
+     "city": "Hoshangabad",
+     "slug": "hoshangabad",
+     "count": 11
+    },
+    {
+     "city": "Indore",
+     "slug": "indore",
+     "count": 99
+    },
+    {
+     "city": "Jabalpur",
+     "slug": "jabalpur",
+     "count": 47
+    },
+    {
+     "city": "Jhabua",
+     "slug": "jhabua",
+     "count": 1
+    },
+    {
+     "city": "Katni",
+     "slug": "katni",
+     "count": 9
+    },
+    {
+     "city": "Madhya Pradesh (other)",
+     "slug": "madhya-pradesh-other",
+     "count": 3
+    },
+    {
+     "city": "Mandideep",
+     "slug": "mandideep",
+     "count": 1
+    },
+    {
+     "city": "Mandsaur",
+     "slug": "mandsaur",
+     "count": 7
+    },
+    {
+     "city": "Morena",
+     "slug": "morena",
+     "count": 6
+    },
+    {
+     "city": "Narsinghpur",
+     "slug": "narsinghpur",
+     "count": 4
+    },
+    {
+     "city": "Neemuch",
+     "slug": "neemuch",
+     "count": 6
+    },
+    {
+     "city": "Raisen",
+     "slug": "raisen",
+     "count": 12
+    },
+    {
+     "city": "Rajgarh",
+     "slug": "rajgarh",
+     "count": 3
+    },
+    {
+     "city": "Ratlam",
+     "slug": "ratlam",
+     "count": 7
+    },
+    {
+     "city": "Rewa",
+     "slug": "rewa",
+     "count": 10
+    },
+    {
+     "city": "Sagar",
+     "slug": "sagar",
+     "count": 6
+    },
+    {
+     "city": "Satna",
+     "slug": "satna",
+     "count": 7
+    },
+    {
+     "city": "Sehore",
+     "slug": "sehore",
+     "count": 8
+    },
+    {
+     "city": "Seoni",
+     "slug": "seoni",
+     "count": 3
+    },
+    {
+     "city": "Shahdol",
+     "slug": "shahdol",
+     "count": 5
+    },
+    {
+     "city": "Shajapur",
+     "slug": "shajapur",
+     "count": 7
+    },
+    {
+     "city": "Shivpuri",
+     "slug": "shivpuri",
+     "count": 1
+    },
+    {
+     "city": "Sidhi",
+     "slug": "sidhi",
+     "count": 2
+    },
+    {
+     "city": "Sohagpur",
+     "slug": "sohagpur",
+     "count": 1
+    },
+    {
+     "city": "Tikamgarh",
+     "slug": "tikamgarh",
+     "count": 1
+    },
+    {
+     "city": "Ujjain",
+     "slug": "ujjain",
+     "count": 16
+    },
+    {
+     "city": "Vidisha",
+     "slug": "vidisha",
+     "count": 12
+    },
+    {
+     "city": "Vikram Marg",
+     "slug": "vikram-marg",
+     "count": 1
+    },
+    {
+     "city": "West Nimar",
+     "slug": "west-nimar",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "state": "Maharashtra",
+   "slug": "maharashtra",
+   "count": 2729,
+   "cities": [
+    {
+     "city": "Ahemadnagar",
+     "slug": "ahemadnagar",
+     "count": 1
+    },
+    {
+     "city": "Ahmednagar",
+     "slug": "ahmednagar",
+     "count": 41
+    },
+    {
+     "city": "Akola",
+     "slug": "akola",
+     "count": 19
+    },
+    {
+     "city": "Amravati",
+     "slug": "amravati",
+     "count": 33
+    },
+    {
+     "city": "Aurangabad",
+     "slug": "aurangabad",
+     "count": 55
+    },
+    {
+     "city": "Baner Pune",
+     "slug": "baner-pune",
+     "count": 1
+    },
+    {
+     "city": "Beed",
+     "slug": "beed",
+     "count": 13
+    },
+    {
+     "city": "Bhandara",
+     "slug": "bhandara",
+     "count": 15
+    },
+    {
+     "city": "Borivali",
+     "slug": "borivali",
+     "count": 1
+    },
+    {
+     "city": "Buldhana",
+     "slug": "buldhana",
+     "count": 22
+    },
+    {
+     "city": "Chandrapur",
+     "slug": "chandrapur",
+     "count": 12
+    },
+    {
+     "city": "Dhule",
+     "slug": "dhule",
+     "count": 9
+    },
+    {
+     "city": "Dombivili",
+     "slug": "dombivili",
+     "count": 2
+    },
+    {
+     "city": "Gadchiroli",
+     "slug": "gadchiroli",
+     "count": 1
+    },
+    {
+     "city": "Goa",
+     "slug": "goa",
+     "count": 3
+    },
+    {
+     "city": "Gondia",
+     "slug": "gondia",
+     "count": 7
+    },
+    {
+     "city": "Haveli",
+     "slug": "haveli",
+     "count": 1
+    },
+    {
+     "city": "Jalgaon",
+     "slug": "jalgaon",
+     "count": 45
+    },
+    {
+     "city": "Jalna",
+     "slug": "jalna",
+     "count": 8
+    },
+    {
+     "city": "Kalyan",
+     "slug": "kalyan",
+     "count": 5
+    },
+    {
+     "city": "Kharghar",
+     "slug": "kharghar",
+     "count": 1
+    },
+    {
+     "city": "Kolhapur",
+     "slug": "kolhapur",
+     "count": 64
+    },
+    {
+     "city": "Latur",
+     "slug": "latur",
+     "count": 35
+    },
+    {
+     "city": "Maharashtra (other)",
+     "slug": "maharashtra-other",
+     "count": 3
+    },
+    {
+     "city": "Miraj",
+     "slug": "miraj",
+     "count": 3
+    },
+    {
+     "city": "Mumbai",
+     "slug": "mumbai",
+     "count": 728
+    },
+    {
+     "city": "Nagpur",
+     "slug": "nagpur",
+     "count": 136
+    },
+    {
+     "city": "Nanded",
+     "slug": "nanded",
+     "count": 23
+    },
+    {
+     "city": "Nandurbar",
+     "slug": "nandurbar",
+     "count": 3
+    },
+    {
+     "city": "Nashik",
+     "slug": "nashik",
+     "count": 72
+    },
+    {
+     "city": "Navi Mumbai",
+     "slug": "navi-mumbai",
+     "count": 17
+    },
+    {
+     "city": "Osmanabad",
+     "slug": "osmanabad",
+     "count": 4
+    },
+    {
+     "city": "Palghar",
+     "slug": "palghar",
+     "count": 75
+    },
+    {
+     "city": "Panvel",
+     "slug": "panvel",
+     "count": 1
+    },
+    {
+     "city": "Parbhani",
+     "slug": "parbhani",
+     "count": 9
+    },
+    {
+     "city": "Phaltan",
+     "slug": "phaltan",
+     "count": 1
+    },
+    {
+     "city": "Pune",
+     "slug": "pune",
+     "count": 749
+    },
+    {
+     "city": "Raigad",
+     "slug": "raigad",
+     "count": 67
+    },
+    {
+     "city": "Ratnagiri",
+     "slug": "ratnagiri",
+     "count": 11
+    },
+    {
+     "city": "Sangli",
+     "slug": "sangli",
+     "count": 54
+    },
+    {
+     "city": "Satara",
+     "slug": "satara",
+     "count": 41
+    },
+    {
+     "city": "Sindhudurg",
+     "slug": "sindhudurg",
+     "count": 4
+    },
+    {
+     "city": "Solapur",
+     "slug": "solapur",
+     "count": 44
+    },
+    {
+     "city": "Supa",
+     "slug": "supa",
+     "count": 1
+    },
+    {
+     "city": "Thane",
+     "slug": "thane",
+     "count": 264
+    },
+    {
+     "city": "Vasai",
+     "slug": "vasai",
+     "count": 1
+    },
+    {
+     "city": "Wardha",
+     "slug": "wardha",
+     "count": 4
+    },
+    {
+     "city": "Washim",
+     "slug": "washim",
+     "count": 4
+    },
+    {
+     "city": "Yavatmal",
+     "slug": "yavatmal",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "state": "Manipur",
+   "slug": "manipur",
+   "count": 6,
+   "cities": [
+    {
+     "city": "Imphal",
+     "slug": "imphal",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "state": "Meghalaya",
+   "slug": "meghalaya",
+   "count": 4,
+   "cities": [
+    {
+     "city": "East Khasi Hill",
+     "slug": "east-khasi-hill",
+     "count": 1
+    },
+    {
+     "city": "Shillong",
+     "slug": "shillong",
+     "count": 2
+    },
+    {
+     "city": "West Jaintia Hills",
+     "slug": "west-jaintia-hills",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "state": "Mizoram",
+   "slug": "mizoram",
+   "count": 3,
+   "cities": [
+    {
+     "city": "Aizawl",
+     "slug": "aizawl",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "state": "Nagaland",
+   "slug": "nagaland",
+   "count": 2,
+   "cities": [
+    {
+     "city": "Dimapur",
+     "slug": "dimapur",
+     "count": 1
+    },
+    {
+     "city": "Kohima",
+     "slug": "kohima",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "state": "Odisha",
+   "slug": "odisha",
+   "count": 161,
+   "cities": [
+    {
+     "city": "Angul",
+     "slug": "angul",
+     "count": 6
+    },
+    {
+     "city": "Balangir",
+     "slug": "balangir",
+     "count": 4
+    },
+    {
+     "city": "Balasore",
+     "slug": "balasore",
+     "count": 1
+    },
+    {
+     "city": "Baleshwar",
+     "slug": "baleshwar",
+     "count": 11
+    },
+    {
+     "city": "Barahagoda",
+     "slug": "barahagoda",
+     "count": 1
+    },
+    {
+     "city": "Bargarh",
+     "slug": "bargarh",
+     "count": 2
+    },
+    {
+     "city": "Bhubaneswar",
+     "slug": "bhubaneswar",
+     "count": 8
+    },
+    {
+     "city": "Bhubneshwar",
+     "slug": "bhubneshwar",
+     "count": 7
+    },
+    {
+     "city": "Cuttack",
+     "slug": "cuttack",
+     "count": 42
+    },
+    {
+     "city": "Cuttack Orissa",
+     "slug": "cuttack-orissa",
+     "count": 2
+    },
+    {
+     "city": "Dhenkanal",
+     "slug": "dhenkanal",
+     "count": 3
+    },
+    {
+     "city": "Ganjam",
+     "slug": "ganjam",
+     "count": 10
+    },
+    {
+     "city": "Jagatsinghpur",
+     "slug": "jagatsinghpur",
+     "count": 1
+    },
+    {
+     "city": "Jajpur",
+     "slug": "jajpur",
+     "count": 5
+    },
+    {
+     "city": "Jharsuguda",
+     "slug": "jharsuguda",
+     "count": 2
+    },
+    {
+     "city": "Kalahandi",
+     "slug": "kalahandi",
+     "count": 2
+    },
+    {
+     "city": "Kandhamal",
+     "slug": "kandhamal",
+     "count": 2
+    },
+    {
+     "city": "Kendrapara",
+     "slug": "kendrapara",
+     "count": 3
+    },
+    {
+     "city": "Kendujhar",
+     "slug": "kendujhar",
+     "count": 3
+    },
+    {
+     "city": "Khordha",
+     "slug": "khordha",
+     "count": 18
+    },
+    {
+     "city": "Koraput",
+     "slug": "koraput",
+     "count": 1
+    },
+    {
+     "city": "Mayurbhanj",
+     "slug": "mayurbhanj",
+     "count": 4
+    },
+    {
+     "city": "Nabarangpur",
+     "slug": "nabarangpur",
+     "count": 1
+    },
+    {
+     "city": "Nayagarh",
+     "slug": "nayagarh",
+     "count": 2
+    },
+    {
+     "city": "Nuapada",
+     "slug": "nuapada",
+     "count": 1
+    },
+    {
+     "city": "Puri",
+     "slug": "puri",
+     "count": 2
+    },
+    {
+     "city": "Rayagada",
+     "slug": "rayagada",
+     "count": 1
+    },
+    {
+     "city": "Rourkela",
+     "slug": "rourkela",
+     "count": 1
+    },
+    {
+     "city": "Sambalpur",
+     "slug": "sambalpur",
+     "count": 7
+    },
+    {
+     "city": "Sambalpur Orissa",
+     "slug": "sambalpur-orissa",
+     "count": 1
+    },
+    {
+     "city": "Subarnapur",
+     "slug": "subarnapur",
+     "count": 1
+    },
+    {
+     "city": "Sundergarh",
+     "slug": "sundergarh",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "state": "Puducherry",
+   "slug": "puducherry",
+   "count": 18,
+   "cities": [
+    {
+     "city": "Ariyur",
+     "slug": "ariyur",
+     "count": 1
+    },
+    {
+     "city": "Karaikal",
+     "slug": "karaikal",
+     "count": 3
+    },
+    {
+     "city": "Moolakulam",
+     "slug": "moolakulam",
+     "count": 1
+    },
+    {
+     "city": "Pillaiyarkuppam",
+     "slug": "pillaiyarkuppam",
+     "count": 1
+    },
+    {
+     "city": "Pondicherry",
+     "slug": "pondicherry",
+     "count": 2
+    },
+    {
+     "city": "Puducherry (other)",
+     "slug": "puducherry-other",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "state": "Punjab",
+   "slug": "punjab",
+   "count": 583,
+   "cities": [
+    {
+     "city": "Amritsar",
+     "slug": "amritsar",
+     "count": 103
+    },
+    {
+     "city": "Banga",
+     "slug": "banga",
+     "count": 1
+    },
+    {
+     "city": "Barnala",
+     "slug": "barnala",
+     "count": 6
+    },
+    {
+     "city": "Batala",
+     "slug": "batala",
+     "count": 1
+    },
+    {
+     "city": "Bathinda",
+     "slug": "bathinda",
+     "count": 40
+    },
+    {
+     "city": "Bhathinda",
+     "slug": "bhathinda",
+     "count": 1
+    },
+    {
+     "city": "Bhikiwind",
+     "slug": "bhikiwind",
+     "count": 1
+    },
+    {
+     "city": "Chandigarh",
+     "slug": "chandigarh-punjab",
+     "count": 12
+    },
+    {
+     "city": "Faridkot",
+     "slug": "faridkot",
+     "count": 7
+    },
+    {
+     "city": "Fatehgarh",
+     "slug": "fatehgarh",
+     "count": 2
+    },
+    {
+     "city": "Fatehgarh Sahib",
+     "slug": "fatehgarh-sahib",
+     "count": 6
+    },
+    {
+     "city": "Fazilka",
+     "slug": "fazilka",
+     "count": 4
+    },
+    {
+     "city": "Ferozpur City",
+     "slug": "ferozpur-city",
+     "count": 1
+    },
+    {
+     "city": "Firozpur",
+     "slug": "firozpur",
+     "count": 2
+    },
+    {
+     "city": "Gurdaspur",
+     "slug": "gurdaspur",
+     "count": 19
+    },
+    {
+     "city": "Hoshiarpur",
+     "slug": "hoshiarpur",
+     "count": 10
+    },
+    {
+     "city": "Jalandhar",
+     "slug": "jalandhar",
+     "count": 79
+    },
+    {
+     "city": "Kapurthala",
+     "slug": "kapurthala",
+     "count": 6
+    },
+    {
+     "city": "Khanna",
+     "slug": "khanna",
+     "count": 2
+    },
+    {
+     "city": "Ludhiana",
+     "slug": "ludhiana",
+     "count": 99
+    },
+    {
+     "city": "Mansa",
+     "slug": "mansa",
+     "count": 5
+    },
+    {
+     "city": "Moga",
+     "slug": "moga",
+     "count": 11
+    },
+    {
+     "city": "Mohali",
+     "slug": "mohali",
+     "count": 40
+    },
+    {
+     "city": "Muktsar",
+     "slug": "muktsar",
+     "count": 5
+    },
+    {
+     "city": "Nawanshahr",
+     "slug": "nawanshahr",
+     "count": 2
+    },
+    {
+     "city": "Pathankot",
+     "slug": "pathankot",
+     "count": 15
+    },
+    {
+     "city": "Patiala",
+     "slug": "patiala",
+     "count": 43
+    },
+    {
+     "city": "Patti",
+     "slug": "patti",
+     "count": 1
+    },
+    {
+     "city": "Punjab (other)",
+     "slug": "punjab-other",
+     "count": 1
+    },
+    {
+     "city": "Rajpura",
+     "slug": "rajpura",
+     "count": 1
+    },
+    {
+     "city": "Ropar",
+     "slug": "ropar",
+     "count": 5
+    },
+    {
+     "city": "Rupnagar",
+     "slug": "rupnagar",
+     "count": 20
+    },
+    {
+     "city": "Sangrur",
+     "slug": "sangrur",
+     "count": 22
+    },
+    {
+     "city": "Sbs Nagar",
+     "slug": "sbs-nagar",
+     "count": 1
+    },
+    {
+     "city": "Shahid Bhagat Singh Nagar",
+     "slug": "shahid-bhagat-singh-nagar",
+     "count": 2
+    },
+    {
+     "city": "Sirhind",
+     "slug": "sirhind",
+     "count": 1
+    },
+    {
+     "city": "Sujanpur",
+     "slug": "sujanpur",
+     "count": 1
+    },
+    {
+     "city": "Tarn Taran",
+     "slug": "tarn-taran",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "state": "Rajasthan",
+   "slug": "rajasthan",
+   "count": 592,
+   "cities": [
+    {
+     "city": "Ajmer",
+     "slug": "ajmer",
+     "count": 21
+    },
+    {
+     "city": "Alwar",
+     "slug": "alwar",
+     "count": 52
+    },
+    {
+     "city": "Banswara",
+     "slug": "banswara",
+     "count": 2
+    },
+    {
+     "city": "Baran",
+     "slug": "baran",
+     "count": 1
+    },
+    {
+     "city": "Barmer",
+     "slug": "barmer",
+     "count": 4
+    },
+    {
+     "city": "Bharatpur",
+     "slug": "bharatpur",
+     "count": 12
+    },
+    {
+     "city": "Bhilwara",
+     "slug": "bhilwara",
+     "count": 15
+    },
+    {
+     "city": "Bhiwadi",
+     "slug": "bhiwadi",
+     "count": 1
+    },
+    {
+     "city": "Bikaner",
+     "slug": "bikaner",
+     "count": 7
+    },
+    {
+     "city": "Chittorgarh",
+     "slug": "chittorgarh",
+     "count": 2
+    },
+    {
+     "city": "Churu",
+     "slug": "churu",
+     "count": 14
+    },
+    {
+     "city": "Dausa",
+     "slug": "dausa",
+     "count": 6
+    },
+    {
+     "city": "Dholpur",
+     "slug": "dholpur",
+     "count": 3
+    },
+    {
+     "city": "Dungarpur",
+     "slug": "dungarpur",
+     "count": 3
+    },
+    {
+     "city": "Ganganagar",
+     "slug": "ganganagar",
+     "count": 11
+    },
+    {
+     "city": "Hanumangarh",
+     "slug": "hanumangarh",
+     "count": 9
+    },
+    {
+     "city": "Jaipur",
+     "slug": "jaipur",
+     "count": 194
+    },
+    {
+     "city": "Jaisalmer",
+     "slug": "jaisalmer",
+     "count": 1
+    },
+    {
+     "city": "Jalore",
+     "slug": "jalore",
+     "count": 4
+    },
+    {
+     "city": "Jhalawar",
+     "slug": "jhalawar",
+     "count": 3
+    },
+    {
+     "city": "Jhunjhunu",
+     "slug": "jhunjhunu",
+     "count": 45
+    },
+    {
+     "city": "Jodhpur",
+     "slug": "jodhpur",
+     "count": 41
+    },
+    {
+     "city": "Karauli",
+     "slug": "karauli",
+     "count": 1
+    },
+    {
+     "city": "Kota",
+     "slug": "kota",
+     "count": 25
+    },
+    {
+     "city": "Nagaur",
+     "slug": "nagaur",
+     "count": 6
+    },
+    {
+     "city": "Neemrana",
+     "slug": "neemrana",
+     "count": 2
+    },
+    {
+     "city": "Pali",
+     "slug": "pali",
+     "count": 8
+    },
+    {
+     "city": "Pratapgarh",
+     "slug": "pratapgarh-rajasthan",
+     "count": 3
+    },
+    {
+     "city": "Rajsamand",
+     "slug": "rajsamand",
+     "count": 3
+    },
+    {
+     "city": "Sanchore",
+     "slug": "sanchore",
+     "count": 2
+    },
+    {
+     "city": "Sawai Madhopur",
+     "slug": "sawai-madhopur",
+     "count": 6
+    },
+    {
+     "city": "Sikar",
+     "slug": "sikar",
+     "count": 39
+    },
+    {
+     "city": "Sirohi",
+     "slug": "sirohi",
+     "count": 1
+    },
+    {
+     "city": "Sri Ganganagar",
+     "slug": "sri-ganganagar",
+     "count": 16
+    },
+    {
+     "city": "Tonk",
+     "slug": "tonk",
+     "count": 6
+    },
+    {
+     "city": "Udaipur",
+     "slug": "udaipur",
+     "count": 23
+    }
+   ]
+  },
+  {
+   "state": "Sikkim",
+   "slug": "sikkim",
+   "count": 1,
+   "cities": [
+    {
+     "city": "Gangtok",
+     "slug": "gangtok",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "state": "Tamil Nadu",
+   "slug": "tamil-nadu",
+   "count": 1179,
+   "cities": [
+    {
+     "city": "Ariyalur",
+     "slug": "ariyalur",
+     "count": 8
+    },
+    {
+     "city": "Chengalpattu",
+     "slug": "chengalpattu",
+     "count": 4
+    },
+    {
+     "city": "Chennai",
+     "slug": "chennai",
+     "count": 468
+    },
+    {
+     "city": "Coimbatore",
+     "slug": "coimbatore",
+     "count": 101
+    },
+    {
+     "city": "Cuddalore",
+     "slug": "cuddalore",
+     "count": 5
+    },
+    {
+     "city": "Dharmapuri",
+     "slug": "dharmapuri",
+     "count": 19
+    },
+    {
+     "city": "Dindigul",
+     "slug": "dindigul",
+     "count": 23
+    },
+    {
+     "city": "Erode",
+     "slug": "erode",
+     "count": 43
+    },
+    {
+     "city": "Hosur",
+     "slug": "hosur",
+     "count": 2
+    },
+    {
+     "city": "Kanchipuram",
+     "slug": "kanchipuram",
+     "count": 26
+    },
+    {
+     "city": "Kanchipuram Chennai",
+     "slug": "kanchipuram-chennai",
+     "count": 1
+    },
+    {
+     "city": "Kanyakumari",
+     "slug": "kanyakumari",
+     "count": 31
+    },
+    {
+     "city": "Karur",
+     "slug": "karur",
+     "count": 14
+    },
+    {
+     "city": "Kilminnal Village Ranipet",
+     "slug": "kilminnal-village-ranipet",
+     "count": 1
+    },
+    {
+     "city": "Kodambakkam",
+     "slug": "kodambakkam",
+     "count": 1
+    },
+    {
+     "city": "Krishnagiri",
+     "slug": "krishnagiri",
+     "count": 18
+    },
+    {
+     "city": "Madurai",
+     "slug": "madurai",
+     "count": 59
+    },
+    {
+     "city": "Melmaruvathur",
+     "slug": "melmaruvathur",
+     "count": 1
+    },
+    {
+     "city": "Mettupalayam",
+     "slug": "mettupalayam",
+     "count": 1
+    },
+    {
+     "city": "Nagapattinam",
+     "slug": "nagapattinam",
+     "count": 2
+    },
+    {
+     "city": "Nagercoil",
+     "slug": "nagercoil",
+     "count": 3
+    },
+    {
+     "city": "Namakkal",
+     "slug": "namakkal",
+     "count": 19
+    },
+    {
+     "city": "Negercoil",
+     "slug": "negercoil",
+     "count": 2
+    },
+    {
+     "city": "Nilgiris",
+     "slug": "nilgiris",
+     "count": 2
+    },
+    {
+     "city": "Padappai",
+     "slug": "padappai",
+     "count": 1
+    },
+    {
+     "city": "Perambalur",
+     "slug": "perambalur",
+     "count": 7
+    },
+    {
+     "city": "Pudukkottai",
+     "slug": "pudukkottai",
+     "count": 10
+    },
+    {
+     "city": "Ramanathapuram",
+     "slug": "ramanathapuram",
+     "count": 10
+    },
+    {
+     "city": "Salem",
+     "slug": "salem",
+     "count": 55
+    },
+    {
+     "city": "Sivaganga",
+     "slug": "sivaganga",
+     "count": 13
+    },
+    {
+     "city": "Sivakashi",
+     "slug": "sivakashi",
+     "count": 1
+    },
+    {
+     "city": "Sulur",
+     "slug": "sulur",
+     "count": 1
+    },
+    {
+     "city": "Tamil Nadu (other)",
+     "slug": "tamil-nadu-other",
+     "count": 3
+    },
+    {
+     "city": "Tanjavur",
+     "slug": "tanjavur",
+     "count": 1
+    },
+    {
+     "city": "Tanjore",
+     "slug": "tanjore",
+     "count": 1
+    },
+    {
+     "city": "Tennur Tiruchirappalli",
+     "slug": "tennur-tiruchirappalli",
+     "count": 1
+    },
+    {
+     "city": "Thanjavur",
+     "slug": "thanjavur",
+     "count": 30
+    },
+    {
+     "city": "The Nilgiris",
+     "slug": "the-nilgiris",
+     "count": 2
+    },
+    {
+     "city": "Theni",
+     "slug": "theni",
+     "count": 10
+    },
+    {
+     "city": "Thiruvallur",
+     "slug": "thiruvallur",
+     "count": 14
+    },
+    {
+     "city": "Thiruvarur",
+     "slug": "thiruvarur",
+     "count": 1
+    },
+    {
+     "city": "Thoothukudi",
+     "slug": "thoothukudi",
+     "count": 11
+    },
+    {
+     "city": "Tiruchirappalli",
+     "slug": "tiruchirappalli",
+     "count": 44
+    },
+    {
+     "city": "Tirunelveli",
+     "slug": "tirunelveli",
+     "count": 20
+    },
+    {
+     "city": "Tirupur",
+     "slug": "tirupur",
+     "count": 22
+    },
+    {
+     "city": "Tiruvallur",
+     "slug": "tiruvallur",
+     "count": 1
+    },
+    {
+     "city": "Tiruvannamalai",
+     "slug": "tiruvannamalai",
+     "count": 9
+    },
+    {
+     "city": "Tiruvarur",
+     "slug": "tiruvarur",
+     "count": 1
+    },
+    {
+     "city": "Tuticorin",
+     "slug": "tuticorin",
+     "count": 3
+    },
+    {
+     "city": "Vellore",
+     "slug": "vellore",
+     "count": 25
+    },
+    {
+     "city": "Viluppuram",
+     "slug": "viluppuram",
+     "count": 10
+    },
+    {
+     "city": "Virudhunagar",
+     "slug": "virudhunagar",
+     "count": 18
+    }
+   ]
+  },
+  {
+   "state": "Telangana",
+   "slug": "telangana",
+   "count": 718,
+   "cities": [
+    {
+     "city": "Bheem",
+     "slug": "bheem",
+     "count": 1
+    },
+    {
+     "city": "Hanamkonda",
+     "slug": "hanamkonda",
+     "count": 1
+    },
+    {
+     "city": "Hyderabad",
+     "slug": "hyderabad",
+     "count": 572
+    },
+    {
+     "city": "Karimnagar",
+     "slug": "karimnagar-telangana",
+     "count": 2
+    },
+    {
+     "city": "Khammam",
+     "slug": "khammam",
+     "count": 5
+    },
+    {
+     "city": "Kukatpally",
+     "slug": "kukatpally",
+     "count": 2
+    },
+    {
+     "city": "Madhapur",
+     "slug": "madhapur",
+     "count": 1
+    },
+    {
+     "city": "Mahbubnagar",
+     "slug": "mahbubnagar",
+     "count": 2
+    },
+    {
+     "city": "Medak",
+     "slug": "medak",
+     "count": 1
+    },
+    {
+     "city": "Medchal",
+     "slug": "medchal",
+     "count": 46
+    },
+    {
+     "city": "Nagarkurnool",
+     "slug": "nagarkurnool",
+     "count": 1
+    },
+    {
+     "city": "Nalgonda",
+     "slug": "nalgonda",
+     "count": 3
+    },
+    {
+     "city": "Nirmal",
+     "slug": "nirmal",
+     "count": 1
+    },
+    {
+     "city": "Nizamabad",
+     "slug": "nizamabad",
+     "count": 4
+    },
+    {
+     "city": "Rajanna",
+     "slug": "rajanna",
+     "count": 1
+    },
+    {
+     "city": "Ranga Reddy",
+     "slug": "ranga-reddy",
+     "count": 33
+    },
+    {
+     "city": "Sangareddy",
+     "slug": "sangareddy",
+     "count": 13
+    },
+    {
+     "city": "Secunderabad",
+     "slug": "secunderabad",
+     "count": 9
+    },
+    {
+     "city": "Siddipet",
+     "slug": "siddipet",
+     "count": 7
+    },
+    {
+     "city": "Vikarabad",
+     "slug": "vikarabad",
+     "count": 1
+    },
+    {
+     "city": "Warangal",
+     "slug": "warangal-telangana",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "state": "Tripura",
+   "slug": "tripura",
+   "count": 2,
+   "cities": [
+    {
+     "city": "Agartala",
+     "slug": "agartala",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "slug": "uttar-pradesh",
+   "count": 1303,
+   "cities": [
+    {
+     "city": "Agra",
+     "slug": "agra",
+     "count": 57
+    },
+    {
+     "city": "Aligarh",
+     "slug": "aligarh",
+     "count": 28
+    },
+    {
+     "city": "Ambedkar Nagar",
+     "slug": "ambedkar-nagar",
+     "count": 3
+    },
+    {
+     "city": "Amethi",
+     "slug": "amethi",
+     "count": 4
+    },
+    {
+     "city": "Amroha",
+     "slug": "amroha",
+     "count": 6
+    },
+    {
+     "city": "Auraiya",
+     "slug": "auraiya",
+     "count": 1
+    },
+    {
+     "city": "Azamgarh",
+     "slug": "azamgarh",
+     "count": 16
+    },
+    {
+     "city": "Baghpat",
+     "slug": "baghpat",
+     "count": 7
+    },
+    {
+     "city": "Bahraich",
+     "slug": "bahraich",
+     "count": 2
+    },
+    {
+     "city": "Ballia",
+     "slug": "ballia",
+     "count": 4
+    },
+    {
+     "city": "Barabanki",
+     "slug": "barabanki",
+     "count": 7
+    },
+    {
+     "city": "Bareilly",
+     "slug": "bareilly",
+     "count": 80
+    },
+    {
+     "city": "Basti",
+     "slug": "basti",
+     "count": 9
+    },
+    {
+     "city": "Bijnor",
+     "slug": "bijnor",
+     "count": 24
+    },
+    {
+     "city": "Budaun",
+     "slug": "budaun",
+     "count": 1
+    },
+    {
+     "city": "Bulandshahr",
+     "slug": "bulandshahr",
+     "count": 47
+    },
+    {
+     "city": "Chandauli",
+     "slug": "chandauli",
+     "count": 11
+    },
+    {
+     "city": "Chandausi",
+     "slug": "chandausi",
+     "count": 1
+    },
+    {
+     "city": "Dadri",
+     "slug": "dadri",
+     "count": 2
+    },
+    {
+     "city": "Deoria",
+     "slug": "deoria",
+     "count": 5
+    },
+    {
+     "city": "Etah",
+     "slug": "etah",
+     "count": 1
+    },
+    {
+     "city": "Etawah",
+     "slug": "etawah",
+     "count": 13
+    },
+    {
+     "city": "Faizabad",
+     "slug": "faizabad",
+     "count": 6
+    },
+    {
+     "city": "Farrukhabad",
+     "slug": "farrukhabad",
+     "count": 3
+    },
+    {
+     "city": "Firozabad",
+     "slug": "firozabad",
+     "count": 7
+    },
+    {
+     "city": "G.B. Nagar",
+     "slug": "g-b-nagar",
+     "count": 1
+    },
+    {
+     "city": "Gautam Buddha Nagar",
+     "slug": "gautam-buddha-nagar",
+     "count": 53
+    },
+    {
+     "city": "Ghaziabad",
+     "slug": "ghaziabad",
+     "count": 96
+    },
+    {
+     "city": "Ghazipur",
+     "slug": "ghazipur",
+     "count": 4
+    },
+    {
+     "city": "Gonda",
+     "slug": "gonda",
+     "count": 5
+    },
+    {
+     "city": "Gorakhpur",
+     "slug": "gorakhpur",
+     "count": 63
+    },
+    {
+     "city": "Greater Noida",
+     "slug": "greater-noida",
+     "count": 18
+    },
+    {
+     "city": "Hamirpur",
+     "slug": "hamirpur-uttar-pradesh",
+     "count": 1
+    },
+    {
+     "city": "Hapur",
+     "slug": "hapur",
+     "count": 7
+    },
+    {
+     "city": "Hardoi",
+     "slug": "hardoi",
+     "count": 1
+    },
+    {
+     "city": "Hathras",
+     "slug": "hathras",
+     "count": 2
+    },
+    {
+     "city": "Jalaun",
+     "slug": "jalaun",
+     "count": 3
+    },
+    {
+     "city": "Jaunpur",
+     "slug": "jaunpur",
+     "count": 11
+    },
+    {
+     "city": "Jhansi",
+     "slug": "jhansi",
+     "count": 34
+    },
+    {
+     "city": "Kannauj",
+     "slug": "kannauj",
+     "count": 2
+    },
+    {
+     "city": "Kanpur",
+     "slug": "kanpur",
+     "count": 108
+    },
+    {
+     "city": "Kaushambi",
+     "slug": "kaushambi",
+     "count": 2
+    },
+    {
+     "city": "Kushinagar",
+     "slug": "kushinagar",
+     "count": 3
+    },
+    {
+     "city": "Lakhimpur Kheri",
+     "slug": "lakhimpur-kheri",
+     "count": 1
+    },
+    {
+     "city": "Lucknow",
+     "slug": "lucknow",
+     "count": 121
+    },
+    {
+     "city": "Madhya",
+     "slug": "madhya",
+     "count": 1
+    },
+    {
+     "city": "Maharajganj",
+     "slug": "maharajganj",
+     "count": 2
+    },
+    {
+     "city": "Mainpuri",
+     "slug": "mainpuri",
+     "count": 3
+    },
+    {
+     "city": "Mathura",
+     "slug": "mathura",
+     "count": 25
+    },
+    {
+     "city": "Mau",
+     "slug": "mau",
+     "count": 5
+    },
+    {
+     "city": "Meertut",
+     "slug": "meertut",
+     "count": 1
+    },
+    {
+     "city": "Meerut",
+     "slug": "meerut",
+     "count": 58
+    },
+    {
+     "city": "Mirzapur",
+     "slug": "mirzapur",
+     "count": 7
+    },
+    {
+     "city": "Moradabad",
+     "slug": "moradabad",
+     "count": 38
+    },
+    {
+     "city": "Muzaffarnagar",
+     "slug": "muzaffarnagar",
+     "count": 21
+    },
+    {
+     "city": "Noida",
+     "slug": "noida",
+     "count": 27
+    },
+    {
+     "city": "Pilibhit",
+     "slug": "pilibhit",
+     "count": 3
+    },
+    {
+     "city": "Pratapgarh",
+     "slug": "pratapgarh-uttar-pradesh",
+     "count": 1
+    },
+    {
+     "city": "Prayagraj",
+     "slug": "prayagraj",
+     "count": 41
+    },
+    {
+     "city": "Raebareli",
+     "slug": "raebareli",
+     "count": 3
+    },
+    {
+     "city": "Raibarelli",
+     "slug": "raibarelli",
+     "count": 2
+    },
+    {
+     "city": "Rampur",
+     "slug": "rampur",
+     "count": 6
+    },
+    {
+     "city": "Saharanpur",
+     "slug": "saharanpur",
+     "count": 34
+    },
+    {
+     "city": "Sant Kabir Nagar",
+     "slug": "sant-kabir-nagar",
+     "count": 7
+    },
+    {
+     "city": "Sant Ravidas Nagar",
+     "slug": "sant-ravidas-nagar",
+     "count": 5
+    },
+    {
+     "city": "Shahjahanpur",
+     "slug": "shahjahanpur",
+     "count": 11
+    },
+    {
+     "city": "Shamli",
+     "slug": "shamli",
+     "count": 8
+    },
+    {
+     "city": "Siddharthnagar",
+     "slug": "siddharthnagar",
+     "count": 1
+    },
+    {
+     "city": "Sikandrabad",
+     "slug": "sikandrabad",
+     "count": 1
+    },
+    {
+     "city": "Sitapur",
+     "slug": "sitapur",
+     "count": 4
+    },
+    {
+     "city": "Sonbhadra",
+     "slug": "sonbhadra",
+     "count": 2
+    },
+    {
+     "city": "Sultanpur",
+     "slug": "sultanpur",
+     "count": 10
+    },
+    {
+     "city": "Unnao",
+     "slug": "unnao",
+     "count": 3
+    },
+    {
+     "city": "Uttar Pradesh (other)",
+     "slug": "uttar-pradesh-other",
+     "count": 1
+    },
+    {
+     "city": "Varanasi",
+     "slug": "varanasi",
+     "count": 91
+    }
+   ]
+  },
+  {
+   "state": "Uttarakhand",
+   "slug": "uttarakhand",
+   "count": 235,
+   "cities": [
+    {
+     "city": "Almora",
+     "slug": "almora",
+     "count": 4
+    },
+    {
+     "city": "Bageshwar",
+     "slug": "bageshwar",
+     "count": 1
+    },
+    {
+     "city": "Chamoli",
+     "slug": "chamoli",
+     "count": 1
+    },
+    {
+     "city": "Dehradun",
+     "slug": "dehradun",
+     "count": 68
+    },
+    {
+     "city": "Haldwani (Nanital)",
+     "slug": "haldwani-nanital",
+     "count": 14
+    },
+    {
+     "city": "Haridwar",
+     "slug": "haridwar",
+     "count": 53
+    },
+    {
+     "city": "Kashipur",
+     "slug": "kashipur",
+     "count": 5
+    },
+    {
+     "city": "Kasipur",
+     "slug": "kasipur",
+     "count": 1
+    },
+    {
+     "city": "Kotdwar",
+     "slug": "kotdwar",
+     "count": 1
+    },
+    {
+     "city": "Nainital",
+     "slug": "nainital",
+     "count": 12
+    },
+    {
+     "city": "Pauri Garhwal",
+     "slug": "pauri-garhwal",
+     "count": 5
+    },
+    {
+     "city": "Pithoragarh",
+     "slug": "pithoragarh",
+     "count": 3
+    },
+    {
+     "city": "Roorkee",
+     "slug": "roorkee",
+     "count": 5
+    },
+    {
+     "city": "Rudraprayag",
+     "slug": "rudraprayag",
+     "count": 1
+    },
+    {
+     "city": "Rudrapur",
+     "slug": "rudrapur",
+     "count": 5
+    },
+    {
+     "city": "Udham Singh Nagar",
+     "slug": "udham-singh-nagar",
+     "count": 56
+    }
+   ]
+  },
+  {
+   "state": "West Bengal",
+   "slug": "west-bengal",
+   "count": 306,
+   "cities": [
+    {
+     "city": "Alipurduar",
+     "slug": "alipurduar",
+     "count": 1
+    },
+    {
+     "city": "Asansol",
+     "slug": "asansol",
+     "count": 1
+    },
+    {
+     "city": "Bankura",
+     "slug": "bankura",
+     "count": 9
+    },
+    {
+     "city": "Bardhaman",
+     "slug": "bardhaman",
+     "count": 15
+    },
+    {
+     "city": "Birbhum",
+     "slug": "birbhum",
+     "count": 7
+    },
+    {
+     "city": "Burdwan",
+     "slug": "burdwan",
+     "count": 9
+    },
+    {
+     "city": "Cooch Behar",
+     "slug": "cooch-behar",
+     "count": 2
+    },
+    {
+     "city": "Dakshin Dinajpur",
+     "slug": "dakshin-dinajpur",
+     "count": 1
+    },
+    {
+     "city": "Darjeeling",
+     "slug": "darjeeling",
+     "count": 12
+    },
+    {
+     "city": "Dumdum",
+     "slug": "dumdum",
+     "count": 1
+    },
+    {
+     "city": "Durgapur",
+     "slug": "durgapur",
+     "count": 4
+    },
+    {
+     "city": "East Midnapore",
+     "slug": "east-midnapore",
+     "count": 1
+    },
+    {
+     "city": "Hooghly",
+     "slug": "hooghly",
+     "count": 14
+    },
+    {
+     "city": "Howrah",
+     "slug": "howrah",
+     "count": 11
+    },
+    {
+     "city": "Jalpaiguri",
+     "slug": "jalpaiguri",
+     "count": 5
+    },
+    {
+     "city": "Kolkata",
+     "slug": "kolkata",
+     "count": 108
+    },
+    {
+     "city": "Malda",
+     "slug": "malda",
+     "count": 7
+    },
+    {
+     "city": "Medinipur",
+     "slug": "medinipur",
+     "count": 2
+    },
+    {
+     "city": "Murshidabad",
+     "slug": "murshidabad",
+     "count": 9
+    },
+    {
+     "city": "Nadia",
+     "slug": "nadia",
+     "count": 8
+    },
+    {
+     "city": "Purba Bardhaman",
+     "slug": "purba-bardhaman",
+     "count": 1
+    },
+    {
+     "city": "Purba Medinipur",
+     "slug": "purba-medinipur",
+     "count": 12
+    },
+    {
+     "city": "Puruliya",
+     "slug": "puruliya",
+     "count": 1
+    },
+    {
+     "city": "Ranaghat",
+     "slug": "ranaghat",
+     "count": 1
+    },
+    {
+     "city": "Siliguri",
+     "slug": "siliguri",
+     "count": 4
+    },
+    {
+     "city": "Silliguri",
+     "slug": "silliguri",
+     "count": 1
+    },
+    {
+     "city": "Sonarpur",
+     "slug": "sonarpur",
+     "count": 1
+    },
+    {
+     "city": "Uttar Dinajpur",
+     "slug": "uttar-dinajpur",
+     "count": 1
+    },
+    {
+     "city": "West Bengal (other)",
+     "slug": "west-bengal-other",
+     "count": 51
+    },
+    {
+     "city": "West Burdwan",
+     "slug": "west-burdwan",
+     "count": 6
+    }
+   ]
   }
+ ]
 }

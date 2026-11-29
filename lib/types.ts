@@ -45,8 +45,61 @@ export type Hospital = {
   lon: number | null;
   totalDoctors: string | null;
   totalNurses: string | null;
+  /** Bajaj list's own accreditation column; `nabh` below is the NABH register itself. */
   nabhFlag: string | null;
+  /** URL segment, unique across India ("bangalore", "bilaspur-chhattisgarh"). */
+  citySlug: string;
+  stateSlug: string;
+  /**
+   * True for the Bajaj network rows (merged with NABH or not): they get their
+   * own pre-rendered page. NABH-only rows are shown on their city page in a
+   * sheet (/hospitals/<city>?h=<slug>); ~13k pages would not fit GitHub Pages.
+   */
+  hasPage: boolean;
+  /** From the NABH register and the hospital's certificate PDF; null when not on it. */
+  nabh: NabhCertificate | null;
+  /** Taxonomy slugs (data/generated/services.json) from the certificate's scope. */
+  services: string[];
+  website: string | null;
+  /** Practo listing, only for a high-confidence name + location match. */
+  practo: PractoListing | null;
 };
+
+export type NabhLevel = "HCO" | "SHCO" | "Entry-Level HCO" | "Entry-Level SHCO";
+
+export type NabhCertificate = {
+  level: NabhLevel | null;
+  certificateNo: string | null;
+  /** ISO dates as printed on the certificate. */
+  validFrom: string | null;
+  validThru: string | null;
+  pdfUrl: string | null;
+  /** Printed on full-accreditation (HCO) certificates only. */
+  sanctionedBeds: number | null;
+};
+
+export type PractoListing = {
+  url: string;
+  /** Out of 5; Practo builds it from patients' reviews of the hospital's doctors. */
+  rating: number | null;
+  reviewCount: number | null;
+  recommendations: number | null;
+  doctors: number | null;
+  /** ISO date the listing was read. */
+  fetchedAt: string | null;
+};
+
+export type ServiceType = "specialty" | "capability" | "diagnostic" | "lab" | "allied";
+
+export type ServiceTerm = {
+  slug: string;
+  name: string;
+  type: ServiceType;
+  hospitalCount: number;
+};
+
+export type CityCount = { city: string; slug: string; count: number };
+export type StateCount = { state: string; slug: string; count: number; cities: CityCount[] };
 
 export type HospitalReview = {
   author: string;
@@ -173,4 +226,8 @@ export type SourceDates = {
   cghs: string | null;
   /** Hospital directory (hospitals.json). */
   directory: string | null;
+  /** NABH organisation list and certificate PDFs (sources/nabh.py). */
+  nabh: string | null;
+  /** Practo hospital listings (ratings, doctor counts). */
+  practo: string | null;
 };

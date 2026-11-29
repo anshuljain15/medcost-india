@@ -13,6 +13,8 @@ export type MethodAnchor =
   | "checks"
   | "patient-bills"
   | "hospitals"
+  | "nabh"
+  | "practo"
   | "reviews"
   | "dates"
   | "corrections";

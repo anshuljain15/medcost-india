@@ -100,7 +100,8 @@ def main():
     hospitals = {
         h["slug"]: h
         for h in json.loads((OUT_DIR / "hospitals.json").read_text(encoding="utf-8"))
-        if h["city"] == CITY
+        # NABH-only rows (hasPage false) have no page to show reviews on
+        if h["city"] == CITY and h.get("hasPage", True)
     }
     scraped = json.loads(
         (PIPE_OUT / "google_reviews_bangalore.json").read_text(encoding="utf-8")

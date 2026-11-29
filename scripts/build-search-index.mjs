@@ -91,8 +91,12 @@ const procedureIndex = {
   }),
 };
 
-// ---- hospitals: {v, c: citySlugs[], l: cityNames[], h: [name, cityIndex, slug | 0, pincode][]} ---
-// The city URL segment is the display name lowercased (same as lib/data.ts).
+// ---- hospitals: {v, c: citySlugs[], l: cityNames[], h: [name, cityIndex, slug | 0, pincode, page][]} ---
+// `c` is each hospital's citySlug (unique across India, built by
+// build_static_data.py) and `l` its display name; two states can share a
+// display name ("Bilaspur"), never a slug. `page` is 1 when the hospital has
+// its own pre-rendered page (hasPage), 0 when it opens in its city page's
+// sheet (/hospitals/<city>?h=<slug>).
 //
 // The slug is written as 0 when hospitalSlug(name) rebuilds it exactly (about
 // 98% of rows; de-duplicated "-2" slugs are spelled out), which keeps the file
@@ -108,12 +112,13 @@ const hospitalSlug = (name) =>
     .replace(/^-+|-+$/g, "")
     .toLowerCase();
 
-const cityNames = [...new Set(hospitals.map((h) => h.city))].sort();
-const cityIndex = new Map(cityNames.map((name, i) => [name, i]));
+const citySlugs = [...new Set(hospitals.map((h) => h.citySlug))].sort();
+const cityLabel = new Map(hospitals.map((h) => [h.citySlug, h.city]));
+const cityIndex = new Map(citySlugs.map((slug, i) => [slug, i]));
 const hospitalIndex = {
   v: 1,
-  c: cityNames.map((name) => name.toLowerCase()),
-  l: cityNames,
+  c: citySlugs,
+  l: citySlugs.map((slug) => cityLabel.get(slug)),
   h: hospitals.map((h) => {
     if (typeof h.slug !== "string" || typeof h.name !== "string") fail("a hospital has no slug/name");
     // The browser rebuilds an elided slug from slot 0, so the test must use
@@ -121,7 +126,8 @@ const hospitalIndex = {
     // h.name there, test that one).
     const name = h.name;
     const slug = hospitalSlug(name) === h.slug ? 0 : h.slug;
-    return [name, cityIndex.get(h.city), slug, strOrNull(h.pincode)];
+    if (typeof h.citySlug !== "string") fail(`hospital ${h.id} has no citySlug`);
+    return [name, cityIndex.get(h.citySlug), slug, strOrNull(h.pincode), h.hasPage ? 1 : 0];
   }),
 };
 
@@ -188,7 +194,7 @@ for (const [file, data, rows] of [
 
 // The site promises a visible date for every price. Say loudly (but do not
 // fail: a date is never guessed) which sources still render "date not recorded".
-const missingDates = ["hexahealth", "cghs", "directory"].filter((key) => !sourceDates[key]);
+const missingDates = ["hexahealth", "cghs", "directory", "nabh", "practo"].filter((key) => !sourceDates[key]);
 if (missingDates.length) {
   console.warn(
     `build-search-index: WARNING data/source-dates.json has no date for ${missingDates.join(", ")}; ` +

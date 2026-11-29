@@ -7,7 +7,7 @@ import type { MapHospital } from "./HospitalMap";
 
 export type { MapHospital };
 
-type Props = { hospitals: MapHospital[]; citySlug: string };
+type Props = { hospitals: MapHospital[]; citySlug: string; onOpen?: (slug: string) => void };
 
 function MapLoading() {
   const { t } = useTranslation();
@@ -37,6 +37,6 @@ const HospitalMap = dynamic<Props>(
   { ssr: false, loading: () => <MapLoading /> }
 );
 
-export default function HospitalMapLoader({ hospitals, citySlug }: Props) {
-  return <HospitalMap hospitals={hospitals} citySlug={citySlug} />;
+export default function HospitalMapLoader({ hospitals, citySlug, onOpen }: Props) {
+  return <HospitalMap hospitals={hospitals} citySlug={citySlug} onOpen={onOpen} />;
 }

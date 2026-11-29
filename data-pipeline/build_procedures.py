@@ -89,7 +89,8 @@ def slugify(text: str) -> str:
 def build_hospital_index(hospitals: list[dict]) -> dict[frozenset, dict]:
     index: dict[frozenset, dict] = {}
     for h in hospitals:
-        if h["city"] != "Bangalore":
+        # NABH-only rows (hasPage false) have no page to link a price to
+        if h["city"] != "Bangalore" or not h.get("hasPage", True):
             continue
         tokens = tokenize(h["name"], HOSPITAL_STOPWORDS)
         # a name whose token set collides with another hospital's is

@@ -8,12 +8,17 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { Callout } from "@/components/ui/Callout";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 
-/** The only fields the map needs; the city page passes its filtered rows. */
-export type MapHospital = { slug: string; name: string; lat: number | null; lon: number | null };
+/**
+ * The only fields the map needs; the city page passes its filtered rows.
+ * `page` false (NABH-only hospital): the popup opens the city page's sheet
+ * through `onOpen` instead of linking to a page that doesn't exist.
+ */
+export type MapHospital = { slug: string; name: string; lat: number | null; lon: number | null; page: boolean };
 
 type Props = {
   hospitals: MapHospital[];
   citySlug: string;
+  onOpen?: (slug: string) => void;
 };
 
 type Mappable = MapHospital & { lat: number; lon: number };
@@ -36,7 +41,7 @@ function toGeoJSON(hospitals: MapHospital[]): GeoJSON.FeatureCollection {
     features: hospitals.filter(isMappable).map((h) => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: [h.lon, h.lat] },
-      properties: { slug: h.slug, name: h.name },
+      properties: { slug: h.slug, name: h.name, page: h.page ? 1 : 0 },
     })),
   };
 }
@@ -96,7 +101,7 @@ function relabel(container: HTMLElement, t: T) {
   }
 }
 
-export default function HospitalMap({ hospitals, citySlug }: Props) {
+export default function HospitalMap({ hospitals, citySlug, onOpen }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -107,13 +112,15 @@ export default function HospitalMap({ hospitals, citySlug }: Props) {
   const tRef = useRef(t);
   const routerRef = useRef(router);
   const cityRef = useRef(citySlug);
+  const onOpenRef = useRef(onOpen);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     tRef.current = t;
     routerRef.current = router;
     cityRef.current = citySlug;
-  }, [t, router, citySlug]);
+    onOpenRef.current = onOpen;
+  }, [t, router, citySlug, onOpen]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -167,7 +174,8 @@ export default function HospitalMap({ hospitals, citySlug }: Props) {
       const slug = String(feature.properties?.slug ?? "");
       const name = String(feature.properties?.name ?? "");
       if (!slug) return;
-      const path = `/hospitals/${cityRef.current}/${slug}`;
+      const hasPage = Number(feature.properties?.page ?? 1) === 1;
+      const path = hasPage ? `/hospitals/${cityRef.current}/${slug}` : `/hospitals/${cityRef.current}?h=${slug}`;
 
       // Built with createElement + textContent: hospital names are source
       // data and never go through innerHTML.
@@ -184,6 +192,11 @@ export default function HospitalMap({ hospitals, citySlug }: Props) {
       link.addEventListener("click", (e) => {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
+        if (!hasPage && onOpenRef.current) {
+          popup?.remove();
+          onOpenRef.current(slug); // the city page's sheet
+          return;
+        }
         routerRef.current.push(path); // client navigation; next/navigation adds the basePath
       });
       box.append(title, link);

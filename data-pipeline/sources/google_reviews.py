@@ -245,7 +245,9 @@ def main():
     hospitals = [
         h
         for h in json.loads(HOSPITALS.read_text(encoding="utf-8"))
-        if h["city"] == CITY
+        # NABH-only rows (hasPage false) have no page to show reviews on, and
+        # each paid lookup costs money
+        if h["city"] == CITY and h.get("hasPage", True)
     ]
     print(f"{len(hospitals)} {CITY} hospitals")
 

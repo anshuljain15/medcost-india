@@ -1,0 +1,824 @@
+[
+ {
+  "slug": "general-surgery",
+  "name": "General Surgery",
+  "type": "specialty",
+  "hospitalCount": 7599
+ },
+ {
+  "slug": "anaesthesiology",
+  "name": "Anaesthesiology",
+  "type": "specialty",
+  "hospitalCount": 7576
+ },
+ {
+  "slug": "general-medicine",
+  "name": "General Medicine",
+  "type": "specialty",
+  "hospitalCount": 7404
+ },
+ {
+  "slug": "orthopaedics",
+  "name": "Orthopaedics",
+  "type": "specialty",
+  "hospitalCount": 6968
+ },
+ {
+  "slug": "obstetrics-and-gynaecology",
+  "name": "Obstetrics & Gynaecology",
+  "type": "specialty",
+  "hospitalCount": 6623
+ },
+ {
+  "slug": "urology",
+  "name": "Urology",
+  "type": "specialty",
+  "hospitalCount": 5023
+ },
+ {
+  "slug": "paediatrics",
+  "name": "Paediatrics",
+  "type": "specialty",
+  "hospitalCount": 4999
+ },
+ {
+  "slug": "ent",
+  "name": "ENT",
+  "type": "specialty",
+  "hospitalCount": 3591
+ },
+ {
+  "slug": "cardiology",
+  "name": "Cardiology",
+  "type": "specialty",
+  "hospitalCount": 3015
+ },
+ {
+  "slug": "nephrology",
+  "name": "Nephrology",
+  "type": "specialty",
+  "hospitalCount": 3014
+ },
+ {
+  "slug": "ophthalmology",
+  "name": "Ophthalmology",
+  "type": "specialty",
+  "hospitalCount": 2909
+ },
+ {
+  "slug": "neurosurgery",
+  "name": "Neurosurgery",
+  "type": "specialty",
+  "hospitalCount": 2790
+ },
+ {
+  "slug": "pulmonology",
+  "name": "Pulmonology",
+  "type": "specialty",
+  "hospitalCount": 2549
+ },
+ {
+  "slug": "plastic-and-reconstructive-surgery",
+  "name": "Plastic & Reconstructive Surgery",
+  "type": "specialty",
+  "hospitalCount": 2447
+ },
+ {
+  "slug": "neurology",
+  "name": "Neurology",
+  "type": "specialty",
+  "hospitalCount": 2415
+ },
+ {
+  "slug": "dialysis",
+  "name": "Dialysis",
+  "type": "specialty",
+  "hospitalCount": 2396
+ },
+ {
+  "slug": "gastroenterology",
+  "name": "Gastroenterology",
+  "type": "specialty",
+  "hospitalCount": 2334
+ },
+ {
+  "slug": "dentistry",
+  "name": "Dentistry",
+  "type": "specialty",
+  "hospitalCount": 2216
+ },
+ {
+  "slug": "critical-care",
+  "name": "Critical Care",
+  "type": "specialty",
+  "hospitalCount": 1933
+ },
+ {
+  "slug": "dermatology",
+  "name": "Dermatology",
+  "type": "specialty",
+  "hospitalCount": 1918
+ },
+ {
+  "slug": "surgical-oncology",
+  "name": "Surgical Oncology",
+  "type": "specialty",
+  "hospitalCount": 1602
+ },
+ {
+  "slug": "psychiatry",
+  "name": "Psychiatry",
+  "type": "specialty",
+  "hospitalCount": 1534
+ },
+ {
+  "slug": "medical-oncology",
+  "name": "Medical Oncology",
+  "type": "specialty",
+  "hospitalCount": 1386
+ },
+ {
+  "slug": "emergency-medicine",
+  "name": "Emergency Medicine",
+  "type": "specialty",
+  "hospitalCount": 1313
+ },
+ {
+  "slug": "neonatology",
+  "name": "Neonatology",
+  "type": "specialty",
+  "hospitalCount": 1285
+ },
+ {
+  "slug": "vascular-surgery",
+  "name": "Vascular Surgery",
+  "type": "specialty",
+  "hospitalCount": 1284
+ },
+ {
+  "slug": "cardiothoracic-and-vascular-surgery",
+  "name": "Cardiothoracic & Vascular Surgery",
+  "type": "specialty",
+  "hospitalCount": 1233
+ },
+ {
+  "slug": "surgical-gastroenterology",
+  "name": "Surgical Gastroenterology",
+  "type": "specialty",
+  "hospitalCount": 1194
+ },
+ {
+  "slug": "paediatric-surgery",
+  "name": "Paediatric Surgery",
+  "type": "specialty",
+  "hospitalCount": 1052
+ },
+ {
+  "slug": "radiology",
+  "name": "Radiology",
+  "type": "specialty",
+  "hospitalCount": 932
+ },
+ {
+  "slug": "endocrinology",
+  "name": "Endocrinology",
+  "type": "specialty",
+  "hospitalCount": 734
+ },
+ {
+  "slug": "transplant-services",
+  "name": "Transplant Services",
+  "type": "specialty",
+  "hospitalCount": 608
+ },
+ {
+  "slug": "radiation-oncology",
+  "name": "Radiation Oncology",
+  "type": "specialty",
+  "hospitalCount": 468
+ },
+ {
+  "slug": "haematology",
+  "name": "Haematology",
+  "type": "specialty",
+  "hospitalCount": 430
+ },
+ {
+  "slug": "pain-and-palliative-medicine",
+  "name": "Pain & Palliative Medicine",
+  "type": "specialty",
+  "hospitalCount": 406
+ },
+ {
+  "slug": "reproductive-medicine-ivf",
+  "name": "Reproductive Medicine / IVF",
+  "type": "specialty",
+  "hospitalCount": 402
+ },
+ {
+  "slug": "rheumatology",
+  "name": "Rheumatology",
+  "type": "specialty",
+  "hospitalCount": 393
+ },
+ {
+  "slug": "spine-surgery",
+  "name": "Spine Surgery",
+  "type": "specialty",
+  "hospitalCount": 390
+ },
+ {
+  "slug": "bariatric-surgery",
+  "name": "Bariatric Surgery",
+  "type": "specialty",
+  "hospitalCount": 388
+ },
+ {
+  "slug": "hepatology",
+  "name": "Hepatology",
+  "type": "specialty",
+  "hospitalCount": 331
+ },
+ {
+  "slug": "family-medicine",
+  "name": "Family Medicine",
+  "type": "specialty",
+  "hospitalCount": 305
+ },
+ {
+  "slug": "nuclear-medicine",
+  "name": "Nuclear Medicine",
+  "type": "specialty",
+  "hospitalCount": 253
+ },
+ {
+  "slug": "infectious-diseases",
+  "name": "Infectious Diseases",
+  "type": "specialty",
+  "hospitalCount": 208
+ },
+ {
+  "slug": "fetal-medicine",
+  "name": "Fetal Medicine",
+  "type": "specialty",
+  "hospitalCount": 147
+ },
+ {
+  "slug": "geriatrics",
+  "name": "Geriatrics",
+  "type": "specialty",
+  "hospitalCount": 109
+ },
+ {
+  "slug": "physical-medicine-and-rehabilitation",
+  "name": "Physical Medicine & Rehabilitation",
+  "type": "specialty",
+  "hospitalCount": 84
+ },
+ {
+  "slug": "forensic-medicine",
+  "name": "Forensic Medicine",
+  "type": "specialty",
+  "hospitalCount": 45
+ },
+ {
+  "slug": "pathology-clinical",
+  "name": "Pathology (Clinical)",
+  "type": "specialty",
+  "hospitalCount": 3
+ },
+ {
+  "slug": "sleep-medicine",
+  "name": "Sleep Medicine",
+  "type": "specialty",
+  "hospitalCount": 3
+ },
+ {
+  "slug": "high-risk-pregnancy",
+  "name": "High Risk Pregnancy",
+  "type": "capability",
+  "hospitalCount": 5092
+ },
+ {
+  "slug": "laparoscopic-minimal-access-surgery",
+  "name": "Laparoscopic / Minimal Access Surgery",
+  "type": "capability",
+  "hospitalCount": 4880
+ },
+ {
+  "slug": "joint-replacement",
+  "name": "Joint Replacement",
+  "type": "capability",
+  "hospitalCount": 4476
+ },
+ {
+  "slug": "interventional-cardiology",
+  "name": "Interventional Cardiology",
+  "type": "capability",
+  "hospitalCount": 2715
+ },
+ {
+  "slug": "arthroscopy",
+  "name": "Arthroscopy",
+  "type": "capability",
+  "hospitalCount": 1989
+ },
+ {
+  "slug": "opd-only",
+  "name": "OPD only",
+  "type": "capability",
+  "hospitalCount": 1312
+ },
+ {
+  "slug": "kidney-transplant",
+  "name": "Kidney Transplant",
+  "type": "capability",
+  "hospitalCount": 534
+ },
+ {
+  "slug": "cardiac-anaesthesia",
+  "name": "Cardiac Anaesthesia",
+  "type": "capability",
+  "hospitalCount": 525
+ },
+ {
+  "slug": "interventional-radiology",
+  "name": "Interventional Radiology",
+  "type": "capability",
+  "hospitalCount": 484
+ },
+ {
+  "slug": "sports-medicine",
+  "name": "Sports Medicine",
+  "type": "capability",
+  "hospitalCount": 387
+ },
+ {
+  "slug": "paediatric-cardiology",
+  "name": "Paediatric Cardiology",
+  "type": "capability",
+  "hospitalCount": 242
+ },
+ {
+  "slug": "liver-transplant",
+  "name": "Liver Transplant",
+  "type": "capability",
+  "hospitalCount": 229
+ },
+ {
+  "slug": "cochlear-implant",
+  "name": "Cochlear Implant",
+  "type": "capability",
+  "hospitalCount": 209
+ },
+ {
+  "slug": "neuro-anaesthesia",
+  "name": "Neuro Anaesthesia",
+  "type": "capability",
+  "hospitalCount": 183
+ },
+ {
+  "slug": "bone-marrow-transplant",
+  "name": "Bone Marrow Transplant",
+  "type": "capability",
+  "hospitalCount": 178
+ },
+ {
+  "slug": "hand-and-microsurgery",
+  "name": "Hand & Microsurgery",
+  "type": "capability",
+  "hospitalCount": 151
+ },
+ {
+  "slug": "heart-transplant",
+  "name": "Heart Transplant",
+  "type": "capability",
+  "hospitalCount": 107
+ },
+ {
+  "slug": "robotic-surgery",
+  "name": "Robotic Surgery",
+  "type": "capability",
+  "hospitalCount": 106
+ },
+ {
+  "slug": "cornea-transplant",
+  "name": "Cornea Transplant",
+  "type": "capability",
+  "hospitalCount": 89
+ },
+ {
+  "slug": "lung-transplant",
+  "name": "Lung Transplant",
+  "type": "capability",
+  "hospitalCount": 69
+ },
+ {
+  "slug": "interventional-neurology",
+  "name": "Interventional Neurology",
+  "type": "capability",
+  "hospitalCount": 54
+ },
+ {
+  "slug": "nicu",
+  "name": "NICU",
+  "type": "capability",
+  "hospitalCount": 20
+ },
+ {
+  "slug": "picu",
+  "name": "PICU",
+  "type": "capability",
+  "hospitalCount": 17
+ },
+ {
+  "slug": "burns-care",
+  "name": "Burns Care",
+  "type": "capability",
+  "hospitalCount": 7
+ },
+ {
+  "slug": "lithotripsy",
+  "name": "Lithotripsy",
+  "type": "capability",
+  "hospitalCount": 4
+ },
+ {
+  "slug": "neuromodulation-ect-rtms",
+  "name": "Neuromodulation (ECT / rTMS)",
+  "type": "capability",
+  "hospitalCount": 4
+ },
+ {
+  "slug": "ecmo",
+  "name": "ECMO",
+  "type": "capability",
+  "hospitalCount": 1
+ },
+ {
+  "slug": "mrgfus",
+  "name": "MRgFUS",
+  "type": "capability",
+  "hospitalCount": 1
+ },
+ {
+  "slug": "x-ray",
+  "name": "X-Ray",
+  "type": "diagnostic",
+  "hospitalCount": 7702
+ },
+ {
+  "slug": "ultrasound",
+  "name": "Ultrasound",
+  "type": "diagnostic",
+  "hospitalCount": 6520
+ },
+ {
+  "slug": "2d-echo",
+  "name": "2D Echo",
+  "type": "diagnostic",
+  "hospitalCount": 4912
+ },
+ {
+  "slug": "tmt",
+  "name": "TMT",
+  "type": "diagnostic",
+  "hospitalCount": 3075
+ },
+ {
+  "slug": "ct-scan",
+  "name": "CT Scan",
+  "type": "diagnostic",
+  "hospitalCount": 2943
+ },
+ {
+  "slug": "pulmonary-function-test",
+  "name": "Pulmonary Function Test",
+  "type": "diagnostic",
+  "hospitalCount": 2780
+ },
+ {
+  "slug": "ecg",
+  "name": "ECG",
+  "type": "diagnostic",
+  "hospitalCount": 2501
+ },
+ {
+  "slug": "eeg",
+  "name": "EEG",
+  "type": "diagnostic",
+  "hospitalCount": 2186
+ },
+ {
+  "slug": "holter-monitoring",
+  "name": "Holter Monitoring",
+  "type": "diagnostic",
+  "hospitalCount": 2142
+ },
+ {
+  "slug": "cath-lab-dsa",
+  "name": "Cath Lab / DSA",
+  "type": "diagnostic",
+  "hospitalCount": 1639
+ },
+ {
+  "slug": "endoscopy",
+  "name": "Endoscopy",
+  "type": "diagnostic",
+  "hospitalCount": 1451
+ },
+ {
+  "slug": "colour-doppler",
+  "name": "Colour Doppler",
+  "type": "diagnostic",
+  "hospitalCount": 1446
+ },
+ {
+  "slug": "urodynamic-studies",
+  "name": "Urodynamic Studies",
+  "type": "diagnostic",
+  "hospitalCount": 1412
+ },
+ {
+  "slug": "emg-ncv",
+  "name": "EMG / NCV",
+  "type": "diagnostic",
+  "hospitalCount": 1326
+ },
+ {
+  "slug": "bronchoscopy",
+  "name": "Bronchoscopy",
+  "type": "diagnostic",
+  "hospitalCount": 1198
+ },
+ {
+  "slug": "mri",
+  "name": "MRI",
+  "type": "diagnostic",
+  "hospitalCount": 1185
+ },
+ {
+  "slug": "colonoscopy",
+  "name": "Colonoscopy",
+  "type": "diagnostic",
+  "hospitalCount": 1151
+ },
+ {
+  "slug": "audiometry",
+  "name": "Audiometry",
+  "type": "diagnostic",
+  "hospitalCount": 1079
+ },
+ {
+  "slug": "mammography",
+  "name": "Mammography",
+  "type": "diagnostic",
+  "hospitalCount": 969
+ },
+ {
+  "slug": "bone-densitometry",
+  "name": "Bone Densitometry",
+  "type": "diagnostic",
+  "hospitalCount": 571
+ },
+ {
+  "slug": "fluoroscopy",
+  "name": "Fluoroscopy",
+  "type": "diagnostic",
+  "hospitalCount": 434
+ },
+ {
+  "slug": "sleep-study",
+  "name": "Sleep Study",
+  "type": "diagnostic",
+  "hospitalCount": 427
+ },
+ {
+  "slug": "pet-scan",
+  "name": "PET Scan",
+  "type": "diagnostic",
+  "hospitalCount": 285
+ },
+ {
+  "slug": "gamma-camera-spect",
+  "name": "Gamma Camera / SPECT",
+  "type": "diagnostic",
+  "hospitalCount": 204
+ },
+ {
+  "slug": "hysteroscopy-colposcopy",
+  "name": "Hysteroscopy / Colposcopy",
+  "type": "diagnostic",
+  "hospitalCount": 4
+ },
+ {
+  "slug": "cystoscopy",
+  "name": "Cystoscopy",
+  "type": "diagnostic",
+  "hospitalCount": 2
+ },
+ {
+  "slug": "fibroscan",
+  "name": "Fibroscan",
+  "type": "diagnostic",
+  "hospitalCount": 2
+ },
+ {
+  "slug": "nuclear-imaging",
+  "name": "Nuclear Imaging",
+  "type": "diagnostic",
+  "hospitalCount": 2
+ },
+ {
+  "slug": "cardiac-diagnostics-other",
+  "name": "Cardiac Diagnostics (other)",
+  "type": "diagnostic",
+  "hospitalCount": 1
+ },
+ {
+  "slug": "gi-motility-manometry",
+  "name": "GI Motility / Manometry",
+  "type": "diagnostic",
+  "hospitalCount": 1
+ },
+ {
+  "slug": "vascular-studies",
+  "name": "Vascular Studies",
+  "type": "diagnostic",
+  "hospitalCount": 1
+ },
+ {
+  "slug": "transfusion-services",
+  "name": "Transfusion Services",
+  "type": "lab",
+  "hospitalCount": 6346
+ },
+ {
+  "slug": "biochemistry",
+  "name": "Biochemistry",
+  "type": "lab",
+  "hospitalCount": 6240
+ },
+ {
+  "slug": "haematology-lab",
+  "name": "Haematology (Lab)",
+  "type": "lab",
+  "hospitalCount": 5912
+ },
+ {
+  "slug": "clinical-pathology",
+  "name": "Clinical Pathology",
+  "type": "lab",
+  "hospitalCount": 5180
+ },
+ {
+  "slug": "microbiology-and-serology",
+  "name": "Microbiology & Serology",
+  "type": "lab",
+  "hospitalCount": 3444
+ },
+ {
+  "slug": "cytopathology",
+  "name": "Cytopathology",
+  "type": "lab",
+  "hospitalCount": 1721
+ },
+ {
+  "slug": "histopathology",
+  "name": "Histopathology",
+  "type": "lab",
+  "hospitalCount": 1404
+ },
+ {
+  "slug": "immuno-haematology-blood-bank",
+  "name": "Immuno-haematology / Blood Bank",
+  "type": "lab",
+  "hospitalCount": 1185
+ },
+ {
+  "slug": "molecular-biology-genetics",
+  "name": "Molecular Biology / Genetics",
+  "type": "lab",
+  "hospitalCount": 456
+ },
+ {
+  "slug": "virology",
+  "name": "Virology",
+  "type": "lab",
+  "hospitalCount": 265
+ },
+ {
+  "slug": "toxicology",
+  "name": "Toxicology",
+  "type": "lab",
+  "hospitalCount": 118
+ },
+ {
+  "slug": "immunology",
+  "name": "Immunology",
+  "type": "lab",
+  "hospitalCount": 116
+ },
+ {
+  "slug": "point-of-care-testing",
+  "name": "Point-of-care Testing",
+  "type": "lab",
+  "hospitalCount": 2
+ },
+ {
+  "slug": "hiv-testing-ictc",
+  "name": "HIV Testing (ICTC)",
+  "type": "lab",
+  "hospitalCount": 1
+ },
+ {
+  "slug": "hla-transplant-immunology",
+  "name": "HLA / Transplant Immunology",
+  "type": "lab",
+  "hospitalCount": 1
+ },
+ {
+  "slug": "pharmacy",
+  "name": "Pharmacy",
+  "type": "allied",
+  "hospitalCount": 8103
+ },
+ {
+  "slug": "physiotherapy",
+  "name": "Physiotherapy",
+  "type": "allied",
+  "hospitalCount": 5037
+ },
+ {
+  "slug": "dietetics",
+  "name": "Dietetics",
+  "type": "allied",
+  "hospitalCount": 3763
+ },
+ {
+  "slug": "ambulance",
+  "name": "Ambulance",
+  "type": "allied",
+  "hospitalCount": 3579
+ },
+ {
+  "slug": "psychology-counselling",
+  "name": "Psychology / Counselling",
+  "type": "allied",
+  "hospitalCount": 1246
+ },
+ {
+  "slug": "rehabilitation",
+  "name": "Rehabilitation",
+  "type": "allied",
+  "hospitalCount": 1218
+ },
+ {
+  "slug": "speech-and-language-therapy",
+  "name": "Speech & Language Therapy",
+  "type": "allied",
+  "hospitalCount": 875
+ },
+ {
+  "slug": "occupational-therapy",
+  "name": "Occupational Therapy",
+  "type": "allied",
+  "hospitalCount": 727
+ },
+ {
+  "slug": "mortuary",
+  "name": "Mortuary",
+  "type": "allied",
+  "hospitalCount": 5
+ },
+ {
+  "slug": "audiology",
+  "name": "Audiology",
+  "type": "allied",
+  "hospitalCount": 1
+ },
+ {
+  "slug": "cssd-sterilisation",
+  "name": "CSSD / Sterilisation",
+  "type": "allied",
+  "hospitalCount": 1
+ },
+ {
+  "slug": "prosthetics-and-orthotics",
+  "name": "Prosthetics & Orthotics",
+  "type": "allied",
+  "hospitalCount": 1
+ },
+ {
+  "slug": "skin-bank",
+  "name": "Skin Bank",
+  "type": "allied",
+  "hospitalCount": 1
+ },
+ {
+  "slug": "tissue-bank",
+  "name": "Tissue Bank",
+  "type": "allied",
+  "hospitalCount": 1
+ }
+]

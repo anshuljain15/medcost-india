@@ -1,7 +1,16 @@
 import hospitalsJson from "@/data/generated/hospitals.json";
+import metaJson from "@/data/generated/meta.json";
 import proceduresJson from "@/data/generated/procedures.json";
+import servicesJson from "@/data/generated/services.json";
 import sourceDatesJson from "@/data/source-dates.json";
-import type { Hospital, Procedure, ProcedureHospitalPrice, SourceDates } from "./types";
+import type {
+  Hospital,
+  Procedure,
+  ProcedureHospitalPrice,
+  ServiceTerm,
+  SourceDates,
+  StateCount,
+} from "./types";
 
 /**
  * A hospital-wise HexaHealth row is used only when its own numbers agree:
@@ -26,11 +35,28 @@ const procedures = (proceduresJson as Procedure[]).map((p) => ({
   hospitalPrices: p.hospitalPrices.filter(isConsistentHospitalPrice),
 }));
 const sourceDates = sourceDatesJson as SourceDates;
+const states = (metaJson as { states: StateCount[] }).states;
+const services = servicesJson as ServiceTerm[];
+const serviceBySlug = new Map(services.map((s) => [s.slug, s]));
+
+// citySlug -> rows, built once: city pages and hospital pages look up by it.
+const byCity = new Map<string, Hospital[]>();
+for (const h of hospitals) {
+  const list = byCity.get(h.citySlug);
+  if (list) list.push(h);
+  else byCity.set(h.citySlug, [h]);
+}
 
 /**
- * Retrieval dates for HexaHealth, CGHS and the hospital directory. Server
- * only: pages read this and pass the dates down as props. Each is null until
- * the data owner records it, and null renders as "date not recorded".
+ * The six cities of the original Bajaj network list (the rows with their own
+ * pages). Share-bill asks for one of these, and they head the /hospitals hub.
+ */
+const networkCities = Array.from(new Set(hospitals.filter((h) => h.hasPage).map((h) => h.citySlug))).sort();
+
+/**
+ * Retrieval dates for HexaHealth, CGHS, the hospital directory, NABH and
+ * Practo. Server only: pages read this and pass the dates down as props. Each
+ * is null until the data owner records it, and null renders as "date not recorded".
  */
 export function getSourceDates(): SourceDates {
   return sourceDates;
@@ -50,24 +76,51 @@ export function getProceduresAtHospital(hospitalSlug: string): Procedure[] {
   );
 }
 
-export function getCities(): string[] {
-  return Array.from(new Set(hospitals.map((h) => h.city))).sort();
+/** Every city slug with at least one hospital (the /hospitals/[city] routes). */
+export function getCitySlugs(): string[] {
+  return Array.from(byCity.keys()).sort();
 }
 
-export function getHospitalsByCity(city: string): Hospital[] {
-  return hospitals.filter((h) => h.city.toLowerCase() === city.toLowerCase());
+/** Display names of the six original network cities, for share-bill's city question. */
+export function getNetworkCityNames(): string[] {
+  return networkCities.map((slug) => byCity.get(slug)![0].city);
+}
+
+export function getNetworkCitySlugs(): string[] {
+  return networkCities;
+}
+
+export function getHospitalsByCity(citySlug: string): Hospital[] {
+  return byCity.get(citySlug.toLowerCase()) ?? [];
 }
 
 export function getAllHospitals(): Hospital[] {
   return hospitals;
 }
 
-export function getHospitalBySlug(city: string, slug: string): Hospital | undefined {
-  return hospitals.find(
-    (h) => h.slug === slug && h.city.toLowerCase() === city.toLowerCase()
-  );
+export function getHospitalBySlug(citySlug: string, slug: string): Hospital | undefined {
+  return getHospitalsByCity(citySlug).find((h) => h.slug === slug);
 }
 
+/** Only hospitals with their own pre-rendered page (hasPage). */
 export function getAllSlugs(): { city: string; slug: string }[] {
-  return hospitals.map((h) => ({ city: h.city.toLowerCase(), slug: h.slug }));
+  return hospitals.filter((h) => h.hasPage).map((h) => ({ city: h.citySlug, slug: h.slug }));
+}
+
+/** States with their cities and counts, A to Z (data/generated/meta.json). */
+export function getStates(): StateCount[] {
+  return states;
+}
+
+export function getState(stateSlug: string): StateCount | undefined {
+  return states.find((s) => s.slug === stateSlug);
+}
+
+/** The certificate-services taxonomy, in display order (type, then most common). */
+export function getServiceTerms(): ServiceTerm[] {
+  return services;
+}
+
+export function getServiceTerm(slug: string): ServiceTerm | undefined {
+  return serviceBySlug.get(slug);
 }

@@ -49,9 +49,13 @@ export type ProcedureIndexRow = [
 /** HexaHealth market estimates; `date` comes from data/source-dates.json (null = not recorded). */
 export type ProcedureIndex = { v: 1; date: string | null; p: ProcedureIndexRow[] };
 
-/** [name, index into `c`/`l`, slug, pincode] */
-export type HospitalIndexRow = [name: string, cityIndex: number, slug: string, pincode: string | null];
-/** `c` = city URL slugs ("bangalore"), `l` = display names ("Bangalore"), same order. */
+/**
+ * [name, index into `c`/`l`, slug, pincode, page]. `page` 1: the hospital has
+ * its own page (/hospitals/<city>/<slug>); 0: it opens in its city page's
+ * sheet (/hospitals/<city>?h=<slug>). See Hospital.hasPage.
+ */
+export type HospitalIndexRow = [name: string, cityIndex: number, slug: string, pincode: string | null, page: 0 | 1];
+/** `c` = city URL slugs ("bangalore", unique), `l` = display names ("Bangalore", may repeat across states), same order. */
 export type HospitalIndex = { v: 1; c: string[]; l: string[]; h: HospitalIndexRow[] };
 
 /**
@@ -60,7 +64,7 @@ export type HospitalIndex = { v: 1; c: string[]; l: string[]; h: HospitalIndexRo
  * keeps the file near its ~40 KB gzipped budget. loadHospitalIndex() fills
  * the slugs back in, so every consumer sees HospitalIndex.
  */
-type HospitalIndexWireRow = [name: string, cityIndex: number, slug: string | 0, pincode: string | null];
+type HospitalIndexWireRow = [name: string, cityIndex: number, slug: string | 0, pincode: string | null, page: 0 | 1];
 type HospitalIndexWire = { v: 1; c: string[]; l: string[]; h: HospitalIndexWireRow[] };
 
 /**
@@ -106,7 +110,7 @@ export function loadProcedureIndex(): Promise<ProcedureIndex> {
   return fetchStaticJson("search/procedures.json", EMPTY_PROCEDURES);
 }
 
-/** About 36 KB gzipped. Fetch on first focus of a search field, never on page load. */
+/** About 170 KB gzipped (~13k hospitals, all India). Fetch on first focus of a search field, never on page load. */
 export function loadHospitalIndex(): Promise<HospitalIndex> {
   return fetchStaticJson<HospitalIndexWire>("search/hospitals.json", EMPTY_HOSPITALS).then(decodeHospitalIndex);
 }
