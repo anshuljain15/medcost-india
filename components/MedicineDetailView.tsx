@@ -28,6 +28,8 @@ import {
   SourceNote,
 } from "@/components/ui";
 import { KendraLookup } from "@/components/KendraFinder";
+import { Spot } from "@/components/ui/Spot";
+import { medicineFormIcon } from "@/lib/visuals";
 
 // One composition (exact salt + strength + form + release). Everything here
 // arrives as props from the server page; lib/medicines.ts never reaches the
@@ -99,6 +101,7 @@ export default function MedicineDetailView({ group, meta }: { group: MedicineGro
         back={{ href: "/medicines", label: t("medicines.back") }}
         title={<DataText>{group.title}</DataText>}
         meta={`${t(FORM_KEY[group.form])} · ${t(RELEASE_KEY[group.release])}`}
+        art={<Spot icon={medicineFormIcon(group.form)} />}
       >
         {(hasJaProduct || ceiling) && (
           <div className="mb-3 flex flex-wrap gap-1.5">

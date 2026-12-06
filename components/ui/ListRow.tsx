@@ -59,7 +59,11 @@ export function ListRow({
 
   const content = (
     <>
-      {leading && <Icon name={leading} className="size-6 shrink-0 text-label-2" />}
+      {leading && (
+        <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-control bg-accent-soft text-accent-strong">
+          <Icon name={leading} className="size-5" />
+        </span>
+      )}
       {layout === "stack" && hasTrailing ? (
         <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3">
           <div className="min-w-0">{textParts}</div>

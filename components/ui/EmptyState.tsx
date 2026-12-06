@@ -1,6 +1,7 @@
 import { ActionLink } from "./ActionLink";
 import { Button } from "./Button";
-import { Icon, type IconName } from "./Icon";
+import { type IconName } from "./Icon";
+import { Spot } from "./Spot";
 
 /**
  * A quiet "nothing here" block that always offers a next step when there is
@@ -20,7 +21,7 @@ export function EmptyState({
 }) {
   return (
     <div className="rounded-card border border-hairline bg-surface p-6 md:p-8">
-      <Icon name={icon} className="size-8 text-label-3" />
+      <Spot icon={icon} size="sm" className="-ml-1" />
       <p className="mt-3 font-display text-title3 text-label">{title}</p>
       {body && <div className="mt-1 text-callout text-label-2">{body}</div>}
       {action && (

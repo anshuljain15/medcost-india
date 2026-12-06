@@ -20,6 +20,7 @@ import { SourceNote } from "@/components/ui/SourceNote";
 import { KendraRow } from "@/components/KendraFinder";
 import HospitalReviewsSection from "@/components/HospitalReviews";
 import { NabhSection, PractoSection, ServicesSection, type ServiceRef } from "@/components/HospitalFacts";
+import { Spot } from "@/components/ui/Spot";
 
 /** This hospital's own HexaHealth price for one treatment, sliced on the server. */
 export type HospitalPriceRow = {
@@ -85,6 +86,7 @@ export default function HospitalDetailView({
         back={{ href: `/hospitals/${citySlug}`, label: t("hospital.backTo", { city }), prefetch: "intent" }}
         title={<DataText>{hospital.name}</DataText>}
         meta={hospital.address ? <DataText>{hospital.address}</DataText> : undefined}
+        art={<Spot icon="hospital" size="sm" />}
       >
         <div className="flex flex-wrap gap-2">
           {/* No Call button for a number we can't dial correctly: a wrong number is worse than none. */}

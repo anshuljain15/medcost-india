@@ -36,10 +36,21 @@ const devaSerif = Noto_Serif_Devanagari({
   preload: false,
 });
 
+// The public site (GitHub Pages). Link previews need absolute image URLs.
+const SITE_URL = "https://anshuljain15.github.io/medcost-india/";
+
 export const metadata: Metadata = {
-  title: { template: "%s · MedCost India", default: "MedCost India — was your hospital bill fair?" },
+  metadataBase: new URL(SITE_URL),
+  title: { template: "%s · MedCost India", default: "MedCost India — know what care should cost" },
   description:
-    "Check hospital quotes, hospital bills and medicine bills against public prices. Every price is a range with its source and date.",
+    "Compare what a hospital, lab or pharmacy charges with public prices across India. Every price is a range with its source and date.",
+  // public/og.png (1200x630): the logo, the home headline and the hero illustration.
+  openGraph: {
+    type: "website",
+    siteName: "MedCost India",
+    images: [{ url: "og.png", width: 1200, height: 630, alt: "MedCost India — know what care should cost before you pay" }],
+  },
+  twitter: { card: "summary_large_image", images: ["og.png"] },
 };
 
 export const viewport: Viewport = {

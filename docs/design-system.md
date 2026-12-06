@@ -39,6 +39,11 @@ The site was re-skinned after a study of mdsave.com's design system, taken from 
 | Home | A warm hero band (centred serif H1 `home.title`, lead, a large search with a visually hidden label (`homeHero`), centred "Try:" chips). It is followed by four section cards with a coverage count, "How MedCost works" (3 numbered steps), "Popular searches" (test, surgery and medicine links chosen by slug in `app/page.tsx`, data names, never prices), "Check a quote or a bill" (3 TaskTiles) and "Where our prices come from" (the source names, coverage and a methodology link). The home page shows no prices, so it needs no SourceNote. |
 | Labels | `nav.treatment` is "Surgery & procedures" / "सर्जरी और इलाज". |
 | Checks | `npm run lint` also runs `scripts/check-design.cjs`, which automates the §9.2 hex and banned-class greps. |
+| Logo | The **rupee mark**: a blue `rounded-control` square holding a white ₹ with a small plus (`components/chrome/Logo.tsx`), followed by the serif wordmark "MedCost **India**" with "India" in regular weight and `label-2`. `app/icon.svg` is the same mark (the favicon). `app/apple-icon.png` (180px) is the full-bleed version. |
+| Illustrations | Original drawings built only from role tokens (`fill-*`/`stroke-*` utilities), so they follow dark mode. They are always `aria-hidden` and never carry information. **`Spot`** (`components/ui/Spot.tsx`) draws one Lucide icon at 2× on a soft accent blob with a ring, a cross and dots (sizes `sm`/`md`/`lg`; `step` adds a numbered badge). **`HeroArt`** (`components/HeroArt.tsx`) is the home hero drawing (a bill being checked, a ₹ tag, a magnifier and a capsule), shown from 1024px only, so the search stays above the fold on phones. |
+| Where art goes | `PageHeader` takes `art` (a `Spot`, top right of the title block). Section hubs and detail pages pass one: the procedure or test group icon, the medicine form, hospital, store, ₹ for `/rates` and search-check for `/methodology`. The home section cards and steps use `Spot`, and `EmptyState` uses a small `Spot`. `ListRow`'s `leading` icon sits in a 40px `accent-soft` tile. |
+| Icon map | `lib/visuals.ts` maps procedure groups (`PROCEDURE_GROUP_ICON`), test groups (`TEST_GROUP_ICON`) and medicine forms (`medicineFormIcon`) to icons. Women's health uses `hand-heart`, never a baby: the group includes abortion. `receipt` is Lucide's `receipt-indian-rupee`, never a `$`. |
+| Share image | `public/og.png` (1200×630): the mark, wordmark, headline and HeroArt on the warm band. It is set in `app/layout.tsx` metadata (`metadataBase` is the Pages URL). Re-render it if the logo or headline changes. |
 
 ---
 
@@ -612,6 +617,8 @@ Everything is left-aligned except the home page, whose hero and section titles a
 - Paths may be adapted from Lucide (ISC licence; keep the licence comment at the top of the file). Do not add a dependency.
 
 `search x chevron-right chevron-left chevron-down home clipboard pill hospital store receipt camera lock info alert check check-circle arrow-down-circle source users phone directions share plus trash external star`
+
+Added with the illustrations (December 2026): `menu heart-pulse bone eye utensils scale bean ribbon stethoscope ear sparkles cross droplet scan aperture waves activity microscope pill-bottle syringe indian-rupee tag search-check test-tube brain hand-heart`. `iconPaths(name)` returns an icon's raw strokes so that `Spot` and `HeroArt` can draw it inside a larger SVG.
 
 That is 27 icons. Every Unicode glyph used as UI (→ ← ◀ ▶ × ✓ ★ • ↗) is replaced by one of these. `star` is decorative only (rating stars, `aria-hidden`).
 

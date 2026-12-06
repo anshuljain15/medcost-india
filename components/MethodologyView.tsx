@@ -16,6 +16,7 @@ import {
   SectionHeader,
   type MethodAnchor,
 } from "@/components/ui";
+import { Spot } from "@/components/ui/Spot";
 
 // "How we get prices" (design spec §6 /methodology): a calm reference page.
 // Every section id is a MethodAnchor that SourceNote and PageNotes link to,
@@ -94,7 +95,7 @@ export default function MethodologyView({ brands }: { brands: MedicinesMeta["bra
 
   return (
     <PageShell>
-      <PageHeader back={{ href: "/", label: t("nav.home") }} title={t("methodology.title")} lead={t("methodology.lead")} />
+      <PageHeader back={{ href: "/", label: t("nav.home") }} title={t("methodology.title")} lead={t("methodology.lead")} art={<Spot icon="search-check" />} />
 
       <div className="space-y-10 md:space-y-16">
         <div className="space-y-8">

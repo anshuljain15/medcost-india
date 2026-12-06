@@ -25,6 +25,7 @@ import {
 import { cghsGst, parseCghsAmount } from "@/lib/format";
 import { loadCghsIndex, type CghsIndex, type CghsIndexRow } from "@/lib/staticData";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { Spot } from "@/components/ui/Spot";
 
 const PAGE_SIZE = 50;
 
@@ -258,6 +259,7 @@ export default function RateExplorer({
           back={{ href: "/procedures", label: t("procedure.back") }}
           title={t("rates.title")}
           lead={t("rates.lead")}
+          art={<Spot icon="indian-rupee" />}
         />
 
         {/* -mx-4 lines the summary text up with the H1 (the summary has px-4). */}

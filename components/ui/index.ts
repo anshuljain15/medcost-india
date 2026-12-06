@@ -59,3 +59,4 @@ export { Sheet } from "./Sheet";
 export { LanguageSwitch } from "./LanguageSwitch";
 export { ThemeSwitch } from "./ThemeSwitch";
 export { LiveRegionProvider, useAnnounce } from "./LiveRegion";
+export { Spot } from "./Spot";

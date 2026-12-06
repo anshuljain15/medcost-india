@@ -12,6 +12,7 @@ import { SourceNote } from "@/components/ui/SourceNote";
 import { TextField } from "@/components/ui/TextField";
 import { useAnnounce } from "@/components/ui/LiveRegion";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { Spot } from "@/components/ui/Spot";
 
 export type StateCity = { slug: string; label: string; count: number };
 
@@ -58,6 +59,7 @@ export default function StateView({
       <PageHeader
         back={{ href: "/hospitals", label: t("nav.findHospital") }}
         title={t("state.title", { state })}
+        art={<Spot icon="hospital" />}
         lead={t("state.lead", { n: count.toLocaleString("en-IN"), c: cities.length.toLocaleString("en-IN") })}
       />
 

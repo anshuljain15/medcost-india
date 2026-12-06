@@ -20,6 +20,9 @@ import {
 import { cghsGst, formatINR, parseCghsAmount } from "@/lib/format";
 import type { CghsRate, Procedure, ProcedureHospitalPrice } from "@/lib/types";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { Spot } from "@/components/ui/Spot";
+import { PROCEDURE_GROUP_ICON } from "@/lib/visuals";
+import { procedureGroup } from "@/lib/procedureGroups";
 
 /** Hospital rows shown before the "Show all" disclosure. */
 const VISIBLE_HOSPITALS = 8;
@@ -122,6 +125,7 @@ export default function ProcedureDetailView({
         back={{ href: "/procedures", label: t("procedure.back") }}
         title={<DataText>{name}</DataText>}
         meta={n > 0 ? t("procedure.meta", { n }) : t("procedure.metaNoHospitals")}
+        art={<Spot icon={PROCEDURE_GROUP_ICON[procedureGroup(slug).group]} />}
       />
 
       <Card>

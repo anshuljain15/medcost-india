@@ -22,6 +22,7 @@ import {
   Skeleton,
   useAnnounce,
 } from "@/components/ui";
+import { Spot } from "@/components/ui/Spot";
 
 // Jan Aushadhi stores by PIN. The store list has no coordinates, so results
 // are the same PIN first, then the rest of the 3-digit postal area by PIN
@@ -68,7 +69,7 @@ export default function KendraFinder({ snapshotDate, total }: { snapshotDate: st
 
   return (
     <PageShell>
-      <PageHeader back={{ href: "/medicines", label: t("medicines.back") }} title={t("kendras.title")} lead={t("kendras.lead")} />
+      <PageHeader back={{ href: "/medicines", label: t("medicines.back") }} title={t("kendras.title")} lead={t("kendras.lead")} art={<Spot icon="store" />} />
       <Suspense fallback={null}>
         <PinFromUrl onPin={onUrlPin} />
       </Suspense>

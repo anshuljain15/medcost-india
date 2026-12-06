@@ -14,6 +14,8 @@ import {
 import { CghsReference, RelatedTests, type RelatedTest } from "@/components/TestCityView";
 import type { LabTest } from "@/lib/types";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { Spot } from "@/components/ui/Spot";
+import { TEST_GROUP_ICON } from "@/lib/visuals";
 
 /**
  * /tests/[test]: the lab-price range in every metro (one row per city, linking
@@ -37,6 +39,7 @@ export default function TestOverviewView({
         back={{ href: "/tests", label: t("test.back") }}
         title={<DataText>{test.name}</DataText>}
         meta={t("test.overviewMeta", { n: test.cities.length })}
+        art={<Spot icon={TEST_GROUP_ICON[test.group]} />}
       />
 
       <div className="space-y-10 md:space-y-16">

@@ -304,7 +304,8 @@ RPCs are in `supabase/migrations/0001_bill_reports.sql`.
   recipes, page layouts, do-not-break list. Read its "Visual refresh" section
   first (white canvas, warm `surface-2` bands, blue accent, serif headings via
   `.text-title*`/`.font-display` but never on `tabular-nums`, Menu sheet instead
-  of a tab bar), then §3.3 and §5 before adding UI. `npm run lint` also runs
+  of a tab bar, rupee-mark logo, token-only `Spot`/`HeroArt` illustrations with
+  icons mapped in `lib/visuals.ts`), then §3.3 and §5 before adding UI. `npm run lint` also runs
   `scripts/check-design.cjs` (no hex in TSX, no banned classes).
 - **Theming**: CSS custom properties in `app/globals.css`, surfaced through
   `@theme inline`, which starts with `--color-*: initial` — Tailwind's stock

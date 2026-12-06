@@ -17,6 +17,8 @@ import {
 } from "@/components/ui";
 import type { LabOffer, LabTest, LabTestCghs, LabTestCity } from "@/lib/types";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { Spot } from "@/components/ui/Spot";
+import { TEST_GROUP_ICON } from "@/lib/visuals";
 
 /** A link to another test in the same group: [slug, name]. */
 export type RelatedTest = [slug: string, name: string];
@@ -131,6 +133,7 @@ export default function TestCityView({
         back={{ href: `/tests/${test.slug}`, label: test.name }}
         title={<DataText>{test.name}</DataText>}
         lead={t("test.inCity", { city: label })}
+        art={<Spot icon={TEST_GROUP_ICON[test.group]} />}
       />
 
       <Card>

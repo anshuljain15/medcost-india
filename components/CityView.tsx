@@ -31,6 +31,7 @@ import {
   type ServiceRef,
 } from "@/components/HospitalFacts";
 import { directionsHref, usablePhone, websiteHref } from "@/components/HospitalDetailView";
+import { Spot } from "@/components/ui/Spot";
 
 /**
  * One directory row, sliced on the server (app/hospitals/[city]/page.tsx):
@@ -266,6 +267,7 @@ export default function CityView({
             : { href: "/hospitals", label: t("nav.findHospital") }
         }
         title={t("city.title", { city: cityName(cityLabel) })}
+        art={<Spot icon="hospital" />}
         lead={t("city.subtitle", { n: hospitals.length.toLocaleString("en-IN") })}
       />
 

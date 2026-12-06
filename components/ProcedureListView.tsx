@@ -20,6 +20,8 @@ import { prepare, prepareQuery, scoreBest, type Prepared } from "@/components/se
 import { GROUP_ORDER, procedureGroup, type GroupKey } from "@/lib/procedureGroups";
 import { synonymsFor } from "@/lib/search/synonyms";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { Spot } from "@/components/ui/Spot";
+import { PROCEDURE_GROUP_ICON } from "@/lib/visuals";
 
 /** One slim row per procedure, built by the server page: [slug, name, low, high, hospital prices, has a CGHS match]. */
 export type ProcedureListRow = [
@@ -62,6 +64,7 @@ function ProcedureRow({ row }: { row: ProcedureListRow }) {
     <ListRow
       href={`/procedures/${slug}`}
       layout="stack"
+      leading={PROCEDURE_GROUP_ICON[procedureGroup(slug).group]}
       title={<DataText>{name}</DataText>}
       subtitle={<MoneyRange low={low} high={high} />}
       meta={meta || undefined}
@@ -134,7 +137,7 @@ export default function ProcedureListView({
 
   return (
     <PageShell>
-      <PageHeader title={t("procedures.title")} lead={t("procedures.subtitle", { n: rows.length })} />
+      <PageHeader title={t("procedures.title")} lead={t("procedures.subtitle", { n: rows.length })} art={<Spot icon="stethoscope" />} />
 
       <div className="space-y-10 md:space-y-16">
         <div>

@@ -18,6 +18,8 @@ import {
 import { prepare, prepareQuery, scoreBest, type Prepared } from "@/components/search/match";
 import type { TestGroup } from "@/lib/types";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { Spot } from "@/components/ui/Spot";
+import { TEST_GROUP_ICON } from "@/lib/visuals";
 
 /**
  * One slim row per test, built by the server page:
@@ -47,13 +49,14 @@ const CITY_KEY = "medcost.testCity";
 
 function TestRow({ row, cityIndex, city }: { row: TestListRow; cityIndex: number; city: { slug: string; name: string } }) {
   const { t } = useTranslation();
-  const [slug, name, , , prices] = row;
+  const [slug, name, group, , prices] = row;
   const price = prices[cityIndex];
   return (
     <ListRow
       href={price ? `/tests/${slug}/${city.slug}` : `/tests/${slug}`}
       layout="stack"
       prefetch="intent"
+      leading={TEST_GROUP_ICON[group]}
       title={<DataText>{name}</DataText>}
       subtitle={price ? <MoneyRange low={price[0]} high={price[1]} /> : t("tests.notInCity", { city: city.name })}
       meta={price ? (price[2] === 1 ? t("tests.rowMetaOne") : t("tests.rowMeta", { n: price[2] })) : undefined}
@@ -142,7 +145,7 @@ export default function TestListView({
 
   return (
     <PageShell>
-      <PageHeader title={t("tests.title")} lead={t("tests.lead", { n: rows.length, c: cities.length })} />
+      <PageHeader title={t("tests.title")} lead={t("tests.lead", { n: rows.length, c: cities.length })} art={<Spot icon="test-tube" />} />
 
       <div className="space-y-10 md:space-y-16">
         <div className="space-y-4">

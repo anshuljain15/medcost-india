@@ -34,6 +34,7 @@ import {
   useAnnounce,
 } from "@/components/ui";
 import PrescriptionScan from "@/components/PrescriptionScan";
+import { Spot } from "@/components/ui/Spot";
 
 // Medicine search reads the sharded index under public/data/medicines/search
 // (lib/medicineShards.ts), never medicines.json. Only the group count and the
@@ -128,7 +129,7 @@ export default function MedicineSearchView({
 
   return (
     <PageShell>
-      <PageHeader title={t("medicines.title")} lead={t("medicines.lead")} />
+      <PageHeader title={t("medicines.title")} lead={t("medicines.lead")} art={<Spot icon="pill" />} />
       <Suspense fallback={null}>
         <QueryFromUrl onQuery={setQuery} />
       </Suspense>

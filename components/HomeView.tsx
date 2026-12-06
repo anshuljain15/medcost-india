@@ -3,7 +3,9 @@
 import Link from "next/link";
 import UniversalSearch from "@/components/search/UniversalSearch";
 import { DataText } from "@/components/ui/DataText";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { type IconName } from "@/components/ui/Icon";
+import { Spot } from "@/components/ui/Spot";
+import { HeroArt } from "@/components/HeroArt";
 import { PrivacyNote } from "@/components/ui/PrivacyNote";
 import { TaskTile } from "@/components/ui/TaskTile";
 import { cx } from "@/components/ui/href";
@@ -63,10 +65,8 @@ function SectionTitle({ id, title, lead }: { id: string; title: string; lead?: s
 function SectionCard({ href, icon, title, body, count }: { href: string; icon: IconName; title: string; body: string; count: string }) {
   return (
     <div className="group relative flex flex-col rounded-card border border-hairline bg-surface p-6 shadow-card transition-[box-shadow,border-color] duration-250 ease-standard hover:border-control hover:shadow-card-hover has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-focus">
-      <span className="flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent-strong">
-        <Icon name={icon} className="size-6" />
-      </span>
-      <h3 className="mt-5 text-title3 text-label group-hover:text-accent">
+      <Spot icon={icon} className="-ml-2" />
+      <h3 className="mt-4 text-title3 text-label group-hover:text-accent">
         <Link href={href} className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none">
           {title}
         </Link>
@@ -102,23 +102,28 @@ export default function HomeView({
   const n = COUNT.format(counts.tests);
   const tc = COUNT.format(counts.testCities);
 
-  const steps = [
-    { title: t("home.step1Title"), body: t("home.step1Body") },
-    { title: t("home.step2Title"), body: t("home.step2Body") },
-    { title: t("home.step3Title"), body: t("home.step3Body") },
+  const steps: { icon: IconName; title: string; body: string }[] = [
+    { icon: "search", title: t("home.step1Title"), body: t("home.step1Body") },
+    { icon: "scale", title: t("home.step2Title"), body: t("home.step2Body") },
+    { icon: "receipt", title: t("home.step3Title"), body: t("home.step3Body") },
   ];
 
   return (
     <>
       <section aria-labelledby="home-title" className="border-b border-hairline bg-surface-2">
-        <div className={cx(BAND, "py-14 text-center md:py-24")}>
-          <h1 id="home-title" className="mx-auto max-w-[20ch] text-display text-label text-balance">
-            {t("home.title")}
-          </h1>
-          <p className="mx-auto mt-5 max-w-[52ch] text-lead text-label-2">{t("home.lead")}</p>
-          <div className="mx-auto mt-8 max-w-2xl text-left md:mt-10">
-            <UniversalSearch variant="hero" homeHero medicinesDate={medicinesDate} />
+        {/* Centred and text-only on phones (the search stays above the fold);
+            from 1024px the words sit left and the illustration right. */}
+        <div className={cx(BAND, "grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12")}>
+          <div className="text-center lg:text-left">
+            <h1 id="home-title" className="mx-auto max-w-[20ch] text-display text-label text-balance lg:mx-0">
+              {t("home.title")}
+            </h1>
+            <p className="mx-auto mt-5 max-w-[52ch] text-lead text-label-2 lg:mx-0">{t("home.lead")}</p>
+            <div className="mx-auto mt-8 max-w-2xl text-left md:mt-10 lg:mx-0">
+              <UniversalSearch variant="hero" homeHero medicinesDate={medicinesDate} />
+            </div>
           </div>
+          <HeroArt className="mx-auto hidden max-w-md lg:block" />
         </div>
       </section>
 
@@ -162,12 +167,7 @@ export default function HomeView({
           <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
             {steps.map((step, i) => (
               <li key={step.title} className="text-center">
-                <span
-                  aria-hidden="true"
-                  className="mx-auto flex size-14 items-center justify-center rounded-full border border-hairline bg-surface-2 font-display text-title2 text-accent"
-                >
-                  {i + 1}
-                </span>
+                <Spot icon={step.icon} step={i + 1} className="mx-auto" />
                 <h3 className="mt-4 text-title3 text-label">{step.title}</h3>
                 <p className="mx-auto mt-2 max-w-[34ch] text-callout text-label-2">{step.body}</p>
               </li>

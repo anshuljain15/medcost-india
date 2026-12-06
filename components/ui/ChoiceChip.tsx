@@ -87,7 +87,7 @@ export function ChipRow({
   children,
 }: {
   wrap?: boolean;
-  /** Centre a wrapping row (the home hero). */
+  /** Centre a wrapping row below 1024px (the home hero, which is left-aligned from 1024px). */
   center?: boolean;
   label?: string;
   children: React.ReactNode;
@@ -99,7 +99,7 @@ export function ChipRow({
       className={
         wrap
           ? center
-            ? "flex flex-wrap justify-center gap-2"
+            ? "flex flex-wrap justify-center gap-2 lg:justify-start"
             : "flex flex-wrap gap-2"
           : // py-1.5 leaves room for the 3px + 2px-offset focus ring inside the scroller.
             "-mx-4 flex gap-2 overflow-x-auto px-4 py-1.5 [scrollbar-width:none]"

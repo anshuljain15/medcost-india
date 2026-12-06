@@ -10,6 +10,7 @@ import { PageShell } from "@/components/ui/PageShell";
 import { SourceNote } from "@/components/ui/SourceNote";
 import UniversalSearch from "@/components/search/UniversalSearch";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { Spot } from "@/components/ui/Spot";
 
 /** One city on the /hospitals hub, counted on the server. */
 export type CitySummary = {
@@ -57,6 +58,7 @@ export default function HospitalListClient({
   return (
     <PageShell>
       <PageHeader
+        art={<Spot icon="hospital" />}
         title={t("hospitals.title")}
         lead={t("hospitals.lead", { n: total.toLocaleString("en-IN"), c: cityCount.toLocaleString("en-IN") })}
       >
