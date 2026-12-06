@@ -8,8 +8,11 @@ Guidance for Claude Code working in this repo.
 procedure-pricing layer on top. ~12.9k hospitals in ~700 cities/districts:
 every NABH-accredited or -certified hospital (with its certificate's level,
 validity and services, plus a Practo rating where one matches) joined with the
-2,684-hospital Bajaj Allianz network list for 6 cities. Pricing is a
-Bangalore-only pilot (~200 procedures). A national medicine-price layer
+2,684-hospital Bajaj Allianz network list for 6 cities. Treatment pricing is a
+Bangalore-only pilot (61 procedures from HexaHealth). `/tests` prices 70 common
+lab tests and scans (blood tests, MRI, CT, ultrasound, X-ray, heart tests) in
+10 metros from the labs' own listings (Tata 1mg Labs, Redcliffe Labs), with the
+CGHS rate and WhatsTheCost's labelled estimate alongside. A national medicine-price layer
 (`/medicines`, ~1,400 tablet/capsule compositions) compares brands with the
 Jan Aushadhi generic and the NPPA ceiling, and `/kendras` finds Jan Aushadhi
 stores by PIN.
@@ -41,12 +44,15 @@ touching page code:
   sources/nppa.py              (+ medicine_parse.py)    kendras.json
   sources/open_medicines.py                           public/data/**      ->  lib/medicineShards.ts
   sources/cdci.py                                       (fetched shards)        (browser fetch)
+  sources/onemg.py       ->  build_tests.py       ->   tests.json          ->  lib/tests.ts
+  sources/redcliffe.py       (+ test_catalogue.json)
+  sources/whatsthecost.py
 ```
 
 - **The Python pipeline never runs in CI.** Its outputs are committed. CI has no
   access to the sibling `scrap/` repo or to `data-pipeline/output/` (gitignored).
-- **`lib/data.ts`, `lib/cghs.ts`, `lib/reviews.ts`, `lib/medicines.ts` and
-  `lib/medicineShards.ts` are the only data-access seam.** Everything above them
+- **`lib/data.ts`, `lib/cghs.ts`, `lib/reviews.ts`, `lib/medicines.ts`,
+  `lib/tests.ts` and `lib/medicineShards.ts` are the only data-access seam.** Everything above them
   reads typed functions, not JSON. When a Postgres source lands (planned), it
   replaces those modules and nothing else. Do not import `data/generated/*.json`
   from a component or a page.
@@ -371,7 +377,31 @@ python data-pipeline/build_review_summaries.py             # needs ANTHROPIC_API
 python data-pipeline/sources/janaushadhi.py   # + nppa.py, open_medicines.py, cdci.py
 python data-pipeline/medicine_parse.py        # parser self-checks — run after any parser edit
 python data-pipeline/build_medicines.py       # -> medicines.json, kendras.json, public/data/**
+
+# Lab tests and scans. Each crawler is resumable; run in foreground chunks.
+python data-pipeline/sources/onemg.py --time-budget 530      # ~700 pages, repeat until ALL DONE
+python data-pipeline/sources/redcliffe.py --time-budget 530  # ~300 pages
+python data-pipeline/sources/whatsthecost.py                 # ~60 pages
+python data-pipeline/build_tests.py           # -> tests.json; then set labs/whatsthecost in source-dates.json
 ```
+
+### Lab test and scan prices (`/tests`)
+
+- `data-pipeline/test_catalogue.json` is hand-curated: each test names the exact
+  page id on each source (1mg slug, Redcliffe slug, CGHS code, WhatsTheCost
+  variant label). Nothing is fuzzy-matched; a source without an id for a test
+  is simply not shown for it. Add tests there, never by name matching.
+- Only robots-allowed paths are crawled, with an honest bot user agent.
+  Fairmeds' `/api/` is disallowed; Healthians disallows everything; Thyrocare
+  answers that user agent with 403. Do not switch to a browser user agent to
+  get around a refusal.
+- A city's range is lab listings only. WhatsTheCost's numbers are its own
+  modelled estimates: shown separately, labelled, linked, never mixed into
+  `low`/`high`. Only its numbers and variant labels are stored, never its prose.
+- 1mg scan prices are "starts at" (the lowest partner centre in the city); the
+  page says so per row (`startsAt`).
+- `/tests/[test]/[city]` exists only where a lab lists the test in that city;
+  related-test links on a city page are filtered to the same city.
 
 There is no test suite. The available checks — run all of them before calling
 a change done:

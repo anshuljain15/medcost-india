@@ -174,12 +174,17 @@ export default function CityView({
   const totalLabel = hospitals.length.toLocaleString("en-IN");
   const open = openSlug ? hospitals.find((h) => h.slug === openSlug && !h.page) ?? null : null;
 
-  // A shared link /hospitals/<city>?h=<slug> opens that hospital's sheet.
+  // A shared link /hospitals/<city>?h=<slug> opens that hospital's sheet;
+  // ?service=<slug> (from a test page's "Hospitals that offer this") pre-selects
+  // that service filter.
   useEffect(() => {
-    const slug = new URLSearchParams(window.location.search).get("h");
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("h");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL after mount (static export)
     if (slug && hospitals.some((h) => h.slug === slug && !h.page)) setOpenSlug(slug);
-  }, [hospitals]);
+    const wanted = params.get("service");
+    if (wanted && terms.some((term) => term.slug === wanted)) setService(wanted);
+  }, [hospitals, terms]);
 
   const openSheet = useCallback((slug: string) => {
     setOpenSlug(slug);

@@ -11,12 +11,14 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TaskTile } from "@/components/ui/TaskTile";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 
-/** The only data the home page needs: four counts, computed on the server. */
+/** The only data the home page needs: counts, computed on the server. */
 export type HomeCounts = {
   procedures: number;
   hospitals: number;
   cities: number;
   medicines: number;
+  tests: number;
+  testCities: number;
 };
 
 // "2,684": Latin digits with Indian grouping in both locales (formatINR does the same).
@@ -24,10 +26,12 @@ const COUNT = new Intl.NumberFormat("en-IN");
 
 /**
  * Home (§6 "/"): the H1, one lead sentence, the hero search (which renders its
- * own "Try:" chips), three task tiles that go straight to the tools, one short
- * "More" list, one quiet share row and the sources block. Nothing else.
- * Everything is left-aligned in a max-w-read column; only the tile grid uses
- * the max-w-page width, from 1024px.
+ * own "Try:" chips), then the site's four sections as tiles (surgery and
+ * treatment, tests and scans, medicines, hospitals), one "check a quote or a
+ * bill" list with the two checkers and the share row, and the sources block.
+ * The utilities (Jan Aushadhi stores, CGHS rates, methodology) live inside
+ * their sections and the footer, not here. Everything is left-aligned in a
+ * max-w-read column; only the tile grid uses the max-w-page width, from 1024px.
  */
 export default function HomeView({
   counts,
@@ -42,6 +46,8 @@ export default function HomeView({
   const h = COUNT.format(counts.hospitals);
   const c = COUNT.format(counts.cities);
   const m = COUNT.format(counts.medicines);
+  const n = COUNT.format(counts.tests);
+  const tc = COUNT.format(counts.testCities);
 
   return (
     <PageShell width="page">
@@ -51,54 +57,51 @@ export default function HomeView({
           <UniversalSearch variant="hero" medicinesDate={medicinesDate} />
         </div>
 
-        <section aria-labelledby="home-tasks">
-          <SectionHeader id="home-tasks" title={t("home.tasksHeading")} />
-          {/* Stacked in the reading column; three across only from 1024px, where each tile still has room for its title. */}
-          <div className="grid max-w-read gap-3 lg:max-w-none lg:grid-cols-3 lg:gap-4">
+        <section aria-labelledby="home-sections">
+          <SectionHeader id="home-sections" title={t("home.sectionsHeading")} />
+          {/* Stacked in the reading column; two across from 768px, four from 1024px. */}
+          <div className="grid max-w-read gap-3 md:max-w-none md:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             <TaskTile
               level={3}
-              href="/check-quote"
+              href="/procedures"
               icon="clipboard"
-              title={t("nav.checkQuote")}
-              body={t("home.tileQuoteBody")}
+              title={t("home.tileTreatmentTitle")}
+              body={t("home.tileTreatmentBody", { p })}
             />
             <TaskTile
               level={3}
-              href="/check-bill"
-              icon="receipt"
-              title={t("nav.checkBill")}
-              body={t("home.tileBillBody")}
-              note={<PrivacyNote>{t("home.actionPrivate")}</PrivacyNote>}
+              href="/tests"
+              icon="flask"
+              title={t("home.tileTestsTitle")}
+              body={t("home.tileTestsBody", { c: tc })}
             />
             <TaskTile
               level={3}
               href="/medicines"
               icon="pill"
-              title={t("nav.findMedicine")}
+              title={t("home.tileMedicinesTitle")}
               body={t("home.tileMedicineBody")}
+            />
+            <TaskTile
+              level={3}
+              href="/hospitals"
+              icon="hospital"
+              title={t("home.tileHospitalsTitle")}
+              body={t("home.moreHospitalsSub", { h, c })}
             />
           </div>
         </section>
 
-        <div className="max-w-read space-y-8">
-          <InsetGroup heading={t("home.moreHeading")} headingId="home-more">
+        <div className="max-w-read">
+          <InsetGroup heading={t("home.checkHeading")} headingId="home-check">
+            <ListRow href="/check-quote" leading="clipboard" title={t("nav.checkQuote")} subtitle={t("home.tileQuoteBody")} />
             <ListRow
-              href="/hospitals"
-              leading="hospital"
-              title={t("nav.findHospital")}
-              subtitle={<span className="tabular-nums">{t("home.moreHospitalsSub", { h, c })}</span>}
+              href="/check-bill"
+              leading="receipt"
+              title={t("nav.checkBill")}
+              subtitle={t("home.tileBillBody")}
+              meta={<PrivacyNote>{t("home.actionPrivate")}</PrivacyNote>}
             />
-            <ListRow href="/kendras" leading="store" title={t("nav.kendras")} subtitle={t("home.moreKendrasSub")} />
-            <ListRow href="/rates" leading="clipboard" title={t("nav.rates")} subtitle={t("home.moreRatesSub")} />
-            <ListRow
-              href="/methodology"
-              leading="source"
-              title={t("nav.methodology")}
-              subtitle={t("home.moreMethodSub")}
-            />
-          </InsetGroup>
-
-          <InsetGroup>
             <ListRow href="/share-bill" leading="users" title={t("home.ctaHeading")} subtitle={t("home.shareBody")} />
           </InsetGroup>
         </div>
@@ -106,7 +109,7 @@ export default function HomeView({
 
       <div className="max-w-read">
         <PageNotes anchor="market-prices">
-          <p className="tabular-nums">{t("home.coverage", { p, m, h, c })}</p>
+          <p className="tabular-nums">{t("home.coverage", { p, n, tc, m, h, c })}</p>
           <p>{t("home.sourcesLabel")}</p>
         </PageNotes>
       </div>

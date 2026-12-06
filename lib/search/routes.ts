@@ -1,4 +1,4 @@
-// The "Tools and pages" group of universal search: the 10 non-dynamic routes,
+// The "Tools and pages" group of universal search: the 11 non-dynamic routes,
 // each with a translated title and en + hi keywords (search-only, never shown).
 // Tools come first because the empty search state offers the first 4.
 // Keywords are lowercase; matching normalises with toLowerCase().normalize("NFC").
@@ -44,6 +44,14 @@ export const SEARCH_ROUTES: SearchRoute[] = [
     keywords: [
       "treatment", "treatment cost", "surgery", "operation", "procedure", "price", "cost", "bangalore",
       "इलाज", "इलाज का खर्च", "ऑपरेशन", "सर्जरी", "कीमत", "बैंगलोर",
+    ],
+  },
+  {
+    href: "/tests",
+    titleKey: "nav.testPrices",
+    keywords: [
+      "lab test", "blood test", "test price", "scan", "mri", "ct scan", "ultrasound", "x-ray", "diagnostic", "pathology",
+      "जाँच", "खून की जाँच", "टेस्ट", "स्कैन", "एमआरआई", "सीटी स्कैन", "अल्ट्रासाउंड", "एक्स-रे",
     ],
   },
   {

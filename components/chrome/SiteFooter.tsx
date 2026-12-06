@@ -109,13 +109,22 @@ export default function SiteFooter() {
         </div>
         <p className="mt-3 max-w-[52ch]">{t("footer.tagline")}</p>
 
-        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-5">
           <FooterColumn
             title={t("footer.colTreatment")}
             links={[
               { href: "/procedures", label: t("nav.procedures") },
               { href: "/check-quote", label: t("nav.checkQuote") },
               { href: "/rates", label: t("nav.rates") },
+            ]}
+          />
+          <FooterColumn
+            title={t("footer.colTests")}
+            links={[
+              { href: "/tests", label: t("nav.testPrices") },
+              { href: "/tests/mri-brain", label: t("footer.testMri") },
+              { href: "/tests/ct-head", label: t("footer.testCt") },
+              { href: "/tests/cbc", label: t("footer.testBlood") },
             ]}
           />
           <FooterColumn

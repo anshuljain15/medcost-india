@@ -1,10 +1,10 @@
 import type { IconName } from "@/components/ui/Icon";
 
-// The site's three sections and its focus routes, shared by the header, the
+// The site's four sections and its focus routes, shared by the header, the
 // tab bar, the footer and the 404 page (design spec §2.1, §2.5, §2.8). Labels
 // are translation keys; every href is a plain path (next/link adds basePath).
 
-export type SectionKey = "treatment" | "medicines" | "hospitals";
+export type SectionKey = "treatment" | "tests" | "medicines" | "hospitals";
 
 export const SECTIONS: {
   key: SectionKey;
@@ -15,6 +15,7 @@ export const SECTIONS: {
   match: string[];
 }[] = [
   { key: "treatment", href: "/procedures", navKey: "nav.treatment", tabKey: "tab.treatment", icon: "clipboard", match: ["/procedures", "/check-quote", "/rates"] },
+  { key: "tests", href: "/tests", navKey: "nav.tests", tabKey: "tab.tests", icon: "flask", match: ["/tests"] },
   { key: "medicines", href: "/medicines", navKey: "nav.medicines", tabKey: "tab.medicines", icon: "pill", match: ["/medicines", "/check-bill", "/kendras"] },
   { key: "hospitals", href: "/hospitals", navKey: "nav.hospitals", tabKey: "tab.hospitals", icon: "hospital", match: ["/hospitals"] },
 ];

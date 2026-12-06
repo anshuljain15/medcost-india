@@ -2,7 +2,7 @@
 // §2.7). Pure functions over the static indexes from lib/staticData.ts and the
 // medicine hits from lib/medicineShards.ts; nothing here fetches.
 //
-// Groups: Treatments · Bangalore prices, Medicines, Hospitals, Tools and pages.
+// Groups: Treatments · Bangalore prices, Tests and scans, Medicines, Hospitals, Tools and pages.
 // At most 4 rows each, groups ordered by their best score with treatments
 // first on ties. A 6-digit PIN query gives the Jan Aushadhi store row first,
 // then the hospitals with that PIN.
@@ -26,13 +26,14 @@ export const EMPTY_STATE_TOOLS = 4;
 type Base = { key: string; href: string };
 export type SearchItem =
   | (Base & { kind: "procedure"; name: string; low: number | null; high: number | null })
+  | (Base & { kind: "test"; name: string; low: number | null; high: number | null })
   | (Base & { kind: "medicine"; name: string; medKind: "g" | "b"; perUnit: number | null })
   | (Base & { kind: "seeAllMedicines"; query: string })
   | (Base & { kind: "hospital"; name: string; city: string; pincode: string | null })
   | (Base & { kind: "page"; titleKey: string; icon: IconName })
   | (Base & { kind: "pin"; pin: string });
 
-export type GroupKey = "pin" | "treatments" | "medicines" | "hospitals" | "pages";
+export type GroupKey = "pin" | "treatments" | "tests" | "medicines" | "hospitals" | "pages";
 export type SearchGroup = { key: GroupKey; items: SearchItem[] };
 
 const PAGE_ICON: Record<string, IconName> = {
@@ -41,6 +42,7 @@ const PAGE_ICON: Record<string, IconName> = {
   "/medicines": "pill",
   "/kendras": "store",
   "/procedures": "clipboard",
+  "/tests": "flask",
   "/rates": "clipboard",
   "/hospitals": "hospital",
   "/share-bill": "users",
@@ -50,9 +52,14 @@ const PAGE_ICON: Record<string, IconName> = {
 
 // ---- Prepared indexes (normalised once, when an index arrives) -------------
 
+type PreparedPriceRow = { slug: string; name: string; low: number | null; high: number | null; nameHay: Prepared; synHays: Prepared[] };
+
 export type PreparedProcedures = {
   date: string | null;
-  rows: { slug: string; name: string; low: number | null; high: number | null; nameHay: Prepared; synHays: Prepared[] }[];
+  rows: PreparedPriceRow[];
+  /** Lab tests and scans; `testsDate` is the lab-price date. */
+  testsDate: string | null;
+  tests: PreparedPriceRow[];
 };
 
 export function prepareProcedures(idx: ProcedureIndex): PreparedProcedures {
@@ -65,6 +72,15 @@ export function prepareProcedures(idx: ProcedureIndex): PreparedProcedures {
       high,
       nameHay: prepare(name),
       synHays: synonymsFor(slug).map(prepare),
+    })),
+    testsDate: idx.td ?? null,
+    tests: (idx.t ?? []).map(([slug, name, low, high, aliases]) => ({
+      slug,
+      name,
+      low,
+      high,
+      nameHay: prepare(name),
+      synHays: aliases.map(prepare),
     })),
   };
 }
@@ -167,7 +183,7 @@ function hospitalItem(row: PreparedHospitals["rows"][number]): SearchItem {
   };
 }
 
-const GROUP_ORDER: Record<GroupKey, number> = { pin: -1, treatments: 0, medicines: 1, hospitals: 2, pages: 3 };
+const GROUP_ORDER: Record<GroupKey, number> = { pin: -1, treatments: 0, tests: 1, medicines: 2, hospitals: 3, pages: 4 };
 
 export function buildGroups({
   q,
@@ -207,7 +223,30 @@ export function buildGroups({
   const scored: { key: GroupKey; best: number; items: SearchItem[] }[] = [];
 
   if (scope === "all" && procedures) {
-    const top: Ranked<PreparedProcedures["rows"][number]>[] = [];
+    const top: Ranked<PreparedPriceRow>[] = [];
+    for (const row of procedures.tests) {
+      const nameScore = scoreOne(row.nameHay, q);
+      const base = Math.max(nameScore, scoreBest(row.synHays, q));
+      if (base > 0) pushTop(top, { item: row, rank: rankOf(base, nameScore), tie: row.nameHay.text }, ROWS_PER_GROUP);
+    }
+    if (top.length) {
+      scored.push({
+        key: "tests",
+        best: bestScore(top),
+        items: top.map(({ item }) => ({
+          kind: "test",
+          key: `lt:${item.slug}`,
+          href: `/tests/${item.slug}`,
+          name: item.name,
+          low: item.low,
+          high: item.high,
+        })),
+      });
+    }
+  }
+
+  if (scope === "all" && procedures) {
+    const top: Ranked<PreparedPriceRow>[] = [];
     for (const row of procedures.rows) {
       const nameScore = scoreOne(row.nameHay, q);
       const base = Math.max(nameScore, scoreBest(row.synHays, q));

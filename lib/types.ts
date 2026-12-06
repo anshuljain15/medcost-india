@@ -230,4 +230,59 @@ export type SourceDates = {
   nabh: string | null;
   /** Practo hospital listings (ratings, doctor counts). */
   practo: string | null;
+  /** Lab and scan prices from Tata 1mg Labs and Redcliffe Labs (tests.json). */
+  labs: string | null;
+  /** WhatsTheCost city estimates for tests and scans (tests.json). */
+  whatsthecost: string | null;
+};
+
+// ---- Lab tests and scans (data/generated/tests.json, build_tests.py) ------
+
+export type TestGroup = "blood" | "mri" | "ct" | "ultrasound" | "xray" | "heart" | "other";
+
+/** One lab's listed price in one city. `startsAt`: the lowest of the lab's partner centres ("from"). */
+export type LabOffer = {
+  source: "onemg" | "redcliffe";
+  lab: string;
+  price: number;
+  /** The listed price before the lab's own discount, when higher. */
+  mrp: number | null;
+  startsAt: boolean;
+  /** Redcliffe's home sample collection fee, when listed. */
+  homeCollectionFee: number | null;
+  url: string;
+};
+
+/** WhatsTheCost's own modelled range for a city (not a quote; never mixed into low/high). */
+export type WtcEstimate = { label: string; low: number; high: number; url: string; date: string | null };
+
+export type LabTestCity = {
+  city: string;
+  cityName: string;
+  /**
+   * Lowest and highest lab price in the city (lab listings only). `high` is
+   * null when the dearest listing is a "starts at" price, so the range reads
+   * "From ₹X" rather than claiming a ceiling.
+   */
+  low: number;
+  high: number | null;
+  /** Cheapest first. */
+  offers: LabOffer[];
+  wtc: WtcEstimate | null;
+};
+
+/** The CGHS rate for the test's code: NABH (Tier I) rate, and the non-NABH rate when listed. */
+export type LabTestCghs = { code: string; name: string; rate: number; rateNonNabh?: number };
+
+export type LabTest = {
+  slug: string;
+  name: string;
+  group: TestGroup;
+  /** A services.json slug: the NABH service that offers this test (for /hospitals/<city>?service=). */
+  service: string | null;
+  /** Search-only aliases, never shown. */
+  aliases: string[];
+  cghs: LabTestCghs | null;
+  /** Only cities where at least one lab lists a price, in metro order. */
+  cities: LabTestCity[];
 };

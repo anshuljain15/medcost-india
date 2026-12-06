@@ -1,0 +1,1072 @@
+[
+ {
+  "slug": "cbc",
+  "name": "Complete blood count (CBC)",
+  "group": "blood",
+  "service": "haematology-lab",
+  "onemg": "cbc-complete-blood-count-1717",
+  "redcliffe": "cbc-test",
+  "cghs": "LB012",
+  "wtc": [
+   {
+    "item": "blood-test",
+    "label": "Complete Blood Count (CBC)"
+   }
+  ],
+  "aliases": [
+   "haemogram",
+   "hemogram",
+   "blood count"
+  ]
+ },
+ {
+  "slug": "hba1c",
+  "name": "HbA1c (3-month sugar)",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "hba1c-glycosylated-hemoglobin-1611",
+  "redcliffe": "hba1c-test",
+  "cghs": "LB122",
+  "wtc": [],
+  "aliases": [
+   "glycosylated haemoglobin",
+   "glycated hemoglobin",
+   "diabetes test"
+  ]
+ },
+ {
+  "slug": "fasting-blood-sugar",
+  "name": "Fasting blood sugar",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "fbs-fasting-blood-sugar-1783",
+  "redcliffe": "glucose-fasting",
+  "cghs": "LB055",
+  "wtc": [],
+  "aliases": [
+   "fbs",
+   "glucose fasting",
+   "sugar test"
+  ]
+ },
+ {
+  "slug": "lipid-profile",
+  "name": "Lipid profile",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "lipid-profile-1909",
+  "redcliffe": "lipid-profile-test",
+  "cghs": "LB125",
+  "wtc": [
+   {
+    "item": "blood-test",
+    "label": "Lipid Profile"
+   },
+   {
+    "item": "lipid-profile",
+    "label": "Basic Lipid Profile (4 parameters)"
+   }
+  ],
+  "aliases": [
+   "cholesterol test"
+  ]
+ },
+ {
+  "slug": "thyroid-profile",
+  "name": "Thyroid profile (T3, T4, TSH)",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "thyroid-profile-total-t3-t4-tsh-2571",
+  "redcliffe": "thyroid-test",
+  "cghs": "LB160",
+  "wtc": [
+   {
+    "item": "blood-test",
+    "label": "Thyroid Profile (T3 T4 TSH)"
+   }
+  ],
+  "aliases": [
+   "thyroid function test",
+   "tft"
+  ]
+ },
+ {
+  "slug": "tsh",
+  "name": "TSH",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "tsh-thyroid-stimulating-hormone-ultrasensitive-1977",
+  "redcliffe": "tsh-3rd-generation",
+  "cghs": "LB161",
+  "wtc": [],
+  "aliases": [
+   "thyroid stimulating hormone"
+  ]
+ },
+ {
+  "slug": "vitamin-d",
+  "name": "Vitamin D (25-OH)",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "vitamin-d-25-hydroxy-1972",
+  "redcliffe": "vitamin-d-test",
+  "cghs": "LB154",
+  "wtc": [],
+  "aliases": [
+   "vit d",
+   "25 hydroxy vitamin d"
+  ]
+ },
+ {
+  "slug": "vitamin-b12",
+  "name": "Vitamin B12",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "vitamin-b12-1388",
+  "redcliffe": "vitamin-b12-test",
+  "cghs": "LB127",
+  "wtc": [],
+  "aliases": [
+   "vit b12",
+   "cobalamin"
+  ]
+ },
+ {
+  "slug": "lft",
+  "name": "Liver function test (LFT)",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "lft-liver-function-test-2562",
+  "redcliffe": "liver-function-test-lft",
+  "cghs": "LB124",
+  "wtc": [],
+  "aliases": [
+   "liver test"
+  ]
+ },
+ {
+  "slug": "kft",
+  "name": "Kidney function test (KFT)",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "kft-with-electrolytes-kidney-function-test-with-electrolytes-32826",
+  "redcliffe": "kidney-function-test-kft",
+  "cghs": "LB123",
+  "wtc": [],
+  "aliases": [
+   "rft",
+   "renal function test",
+   "kidney test"
+  ]
+ },
+ {
+  "slug": "urine-routine",
+  "name": "Urine routine and microscopy",
+  "group": "blood",
+  "service": "clinical-pathology",
+  "onemg": "urine-r-m-urine-routine-microscopy-2374",
+  "redcliffe": "urine-routine-microscopic-examination",
+  "cghs": "LB001",
+  "wtc": [],
+  "aliases": [
+   "urine test",
+   "urine r/m"
+  ]
+ },
+ {
+  "slug": "crp",
+  "name": "CRP (C-reactive protein)",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "crp-c-reactive-protein-quantitative-1729",
+  "redcliffe": "crp-test",
+  "cghs": "LB070",
+  "wtc": [],
+  "aliases": [
+   "c reactive protein"
+  ]
+ },
+ {
+  "slug": "esr",
+  "name": "ESR",
+  "group": "blood",
+  "service": "haematology-lab",
+  "onemg": "esr-erythrocyte-sedimentation-rate-1417",
+  "redcliffe": "esr-test",
+  "cghs": "LB010",
+  "wtc": [],
+  "aliases": [
+   "erythrocyte sedimentation rate"
+  ]
+ },
+ {
+  "slug": "ferritin",
+  "name": "Ferritin",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": null,
+  "redcliffe": "ferritin-test",
+  "cghs": "LB126",
+  "wtc": [],
+  "aliases": [
+   "serum ferritin",
+   "iron store"
+  ]
+ },
+ {
+  "slug": "iron",
+  "name": "Serum iron",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "iron-serum-1992",
+  "redcliffe": "iron-test",
+  "cghs": null,
+  "wtc": [],
+  "aliases": [
+   "iron test"
+  ]
+ },
+ {
+  "slug": "uric-acid",
+  "name": "Uric acid",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "uric-acid-serum-1963",
+  "redcliffe": "uric-acid-test",
+  "cghs": "LB066",
+  "wtc": [],
+  "aliases": [
+   "gout test"
+  ]
+ },
+ {
+  "slug": "creatinine",
+  "name": "Serum creatinine",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "creatinine-with-egfr-18-years-above-2610",
+  "redcliffe": "creatinine-test",
+  "cghs": "LB058",
+  "wtc": [],
+  "aliases": [
+   "creatinine egfr"
+  ]
+ },
+ {
+  "slug": "electrolytes",
+  "name": "Serum electrolytes (Na, K, Cl)",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "serum-electrolytes-1761",
+  "redcliffe": "electrolytes-nakcl",
+  "cghs": null,
+  "wtc": [],
+  "aliases": [
+   "sodium potassium"
+  ]
+ },
+ {
+  "slug": "psa",
+  "name": "PSA (prostate-specific antigen)",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "psa-prostate-specific-antigen-total-1994",
+  "redcliffe": "psa-test",
+  "cghs": "LB142",
+  "wtc": [],
+  "aliases": [
+   "prostate test"
+  ]
+ },
+ {
+  "slug": "dengue-ns1",
+  "name": "Dengue NS1 antigen",
+  "group": "blood",
+  "service": "microbiology-and-serology",
+  "onemg": "dengue-fever-ns1-antigen-1473",
+  "redcliffe": "dengue-ns1-antigen-test",
+  "cghs": "LB269",
+  "wtc": [],
+  "aliases": [
+   "dengue test"
+  ]
+ },
+ {
+  "slug": "malaria-antigen",
+  "name": "Malaria antigen (rapid)",
+  "group": "blood",
+  "service": "microbiology-and-serology",
+  "onemg": "malarial-antigen-vivax-falciparum-detection-1874",
+  "redcliffe": "malaria-antigen-detection-test",
+  "cghs": "LB026",
+  "wtc": [],
+  "aliases": [
+   "malaria test"
+  ]
+ },
+ {
+  "slug": "widal",
+  "name": "Widal (typhoid)",
+  "group": "blood",
+  "service": "microbiology-and-serology",
+  "onemg": "widal-test-slide-agglutination-1970",
+  "redcliffe": "widal",
+  "cghs": "LB268",
+  "wtc": [],
+  "aliases": [
+   "typhoid test"
+  ]
+ },
+ {
+  "slug": "hbsag",
+  "name": "Hepatitis B (HBsAg)",
+  "group": "blood",
+  "service": "microbiology-and-serology",
+  "onemg": "hepatitis-b-surface-antigen-hbsag-qualitative-35088",
+  "redcliffe": "hbsag-test",
+  "cghs": "LB042",
+  "wtc": [],
+  "aliases": [
+   "hepatitis b test"
+  ]
+ },
+ {
+  "slug": "hiv",
+  "name": "HIV 1 and 2 antibody",
+  "group": "blood",
+  "service": "hiv-testing-ictc",
+  "onemg": "hiv-1-and-2-antibody-rapid-screening-test-1819",
+  "redcliffe": "hiv-1-2-antibody-test",
+  "cghs": "LB044",
+  "wtc": [],
+  "aliases": [
+   "hiv test",
+   "aids test"
+  ]
+ },
+ {
+  "slug": "amh",
+  "name": "AMH (anti-Mullerian hormone)",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "amh-anti-mullerian-hormone-1670",
+  "redcliffe": "anti-mullerian-hormone-amh-test",
+  "cghs": "LB281",
+  "wtc": [],
+  "aliases": [
+   "fertility test",
+   "ovarian reserve"
+  ]
+ },
+ {
+  "slug": "testosterone",
+  "name": "Testosterone (total)",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "testosterone-total-2536",
+  "redcliffe": "testosterone-total-test",
+  "cghs": null,
+  "wtc": [],
+  "aliases": []
+ },
+ {
+  "slug": "insulin-fasting",
+  "name": "Insulin (fasting)",
+  "group": "blood",
+  "service": "biochemistry",
+  "onemg": "insulin-fasting-2309",
+  "redcliffe": "insulin-fasting",
+  "cghs": null,
+  "wtc": [],
+  "aliases": []
+ },
+ {
+  "slug": "d-dimer",
+  "name": "D-dimer",
+  "group": "blood",
+  "service": "haematology-lab",
+  "onemg": "d-dimer-1366",
+  "redcliffe": "d-dimer-test",
+  "cghs": null,
+  "wtc": [],
+  "aliases": []
+ },
+ {
+  "slug": "blood-group",
+  "name": "Blood group (ABO and Rh)",
+  "group": "blood",
+  "service": "immuno-haematology-blood-bank",
+  "onemg": "blood-group-abo-rh-factor-2102",
+  "redcliffe": "blood-group",
+  "cghs": null,
+  "wtc": [],
+  "aliases": [
+   "blood type"
+  ]
+ },
+ {
+  "slug": "stool-routine",
+  "name": "Stool routine",
+  "group": "blood",
+  "service": "clinical-pathology",
+  "onemg": "stool-examination-r-m-1941",
+  "redcliffe": "stool-routine-microscopic-examination",
+  "cghs": "LB003",
+  "wtc": [],
+  "aliases": [
+   "stool test",
+   "motion test"
+  ]
+ },
+ {
+  "slug": "mri-brain",
+  "name": "MRI brain (without contrast)",
+  "group": "mri",
+  "service": "mri",
+  "onemg": "mri-brain-mri-31481",
+  "redcliffe": null,
+  "cghs": "RI089",
+  "wtc": [
+   {
+    "item": "mri-scan",
+    "label": "Brain MRI (without contrast)"
+   }
+  ],
+  "aliases": [
+   "mri head",
+   "brain mri"
+  ]
+ },
+ {
+  "slug": "mri-brain-contrast",
+  "name": "MRI brain with contrast",
+  "group": "mri",
+  "service": "mri",
+  "onemg": "mri-brain-with-contrast-mri-31484",
+  "redcliffe": null,
+  "cghs": "RI090",
+  "wtc": [
+   {
+    "item": "mri-scan",
+    "label": "Brain MRI (with contrast)"
+   }
+  ],
+  "aliases": [
+   "contrast mri brain"
+  ]
+ },
+ {
+  "slug": "mri-lumbar-spine",
+  "name": "MRI lumbar spine (lower back)",
+  "group": "mri",
+  "service": "mri",
+  "onemg": "mri-lumbar-spine-mri-31554",
+  "redcliffe": null,
+  "cghs": "RI136",
+  "wtc": [
+   {
+    "item": "mri-scan",
+    "label": "Spine MRI (per region: cervical/thoracic/lumbar)"
+   }
+  ],
+  "aliases": [
+   "mri ls spine",
+   "back mri",
+   "mri lower back"
+  ]
+ },
+ {
+  "slug": "mri-cervical-spine",
+  "name": "MRI cervical spine (neck)",
+  "group": "mri",
+  "service": "mri",
+  "onemg": "mri-cervical-spine-mri-31493",
+  "redcliffe": null,
+  "cghs": "RI134",
+  "wtc": [
+   {
+    "item": "mri-scan",
+    "label": "Spine MRI (per region: cervical/thoracic/lumbar)"
+   }
+  ],
+  "aliases": [
+   "neck mri",
+   "mri c spine"
+  ]
+ },
+ {
+  "slug": "mri-whole-spine",
+  "name": "MRI whole spine",
+  "group": "mri",
+  "service": "mri",
+  "onemg": "mri-whole-spine-cervical-dorsal-lumbar-2951",
+  "redcliffe": null,
+  "cghs": "RI132",
+  "wtc": [],
+  "aliases": [
+   "full spine mri"
+  ]
+ },
+ {
+  "slug": "mri-knee",
+  "name": "MRI knee (one knee)",
+  "group": "mri",
+  "service": "mri",
+  "onemg": "mri-right-knee-joint-mri-31588",
+  "redcliffe": null,
+  "cghs": "RI106",
+  "wtc": [
+   {
+    "item": "mri-scan",
+    "label": "Knee MRI"
+   }
+  ],
+  "aliases": [
+   "knee mri"
+  ]
+ },
+ {
+  "slug": "mri-shoulder",
+  "name": "MRI shoulder (one shoulder)",
+  "group": "mri",
+  "service": "mri",
+  "onemg": "mri-right-shoulder-joint-mri-31593",
+  "redcliffe": null,
+  "cghs": "RI098",
+  "wtc": [],
+  "aliases": [
+   "shoulder mri"
+  ]
+ },
+ {
+  "slug": "mri-abdomen",
+  "name": "MRI whole abdomen",
+  "group": "mri",
+  "service": "mri",
+  "onemg": "mri-whole-abdomen-mri-31457",
+  "redcliffe": null,
+  "cghs": null,
+  "wtc": [
+   {
+    "item": "mri-scan",
+    "label": "Abdomen/Pelvis MRI"
+   }
+  ],
+  "aliases": [
+   "abdomen mri"
+  ]
+ },
+ {
+  "slug": "mri-pelvis",
+  "name": "MRI pelvis",
+  "group": "mri",
+  "service": "mri",
+  "onemg": "mri-pelvis-mri-31564",
+  "redcliffe": null,
+  "cghs": null,
+  "wtc": [
+   {
+    "item": "mri-scan",
+    "label": "Abdomen/Pelvis MRI"
+   }
+  ],
+  "aliases": [
+   "pelvis mri"
+  ]
+ },
+ {
+  "slug": "ct-head",
+  "name": "CT scan head (plain)",
+  "group": "ct",
+  "service": "ct-scan",
+  "onemg": "ncct-scan-brain-31343",
+  "redcliffe": null,
+  "cghs": "RI062",
+  "wtc": [
+   {
+    "item": "ct-scan",
+    "label": "CT Brain (Plain)"
+   }
+  ],
+  "aliases": [
+   "ct brain",
+   "ncct head",
+   "head ct"
+  ]
+ },
+ {
+  "slug": "ct-head-contrast",
+  "name": "CT scan head with contrast",
+  "group": "ct",
+  "service": "ct-scan",
+  "onemg": "cect-scan-head-31344",
+  "redcliffe": null,
+  "cghs": "RI063",
+  "wtc": [
+   {
+    "item": "ct-scan",
+    "label": "CT Brain with Contrast"
+   }
+  ],
+  "aliases": [
+   "cect head",
+   "contrast ct brain"
+  ]
+ },
+ {
+  "slug": "hrct-chest",
+  "name": "HRCT chest",
+  "group": "ct",
+  "service": "ct-scan",
+  "onemg": "hrct-scan-chest-31361",
+  "redcliffe": null,
+  "cghs": "RI065",
+  "wtc": [
+   {
+    "item": "ct-scan",
+    "label": "CT Chest (HRCT)"
+   }
+  ],
+  "aliases": [
+   "ct chest",
+   "lung ct",
+   "hrct"
+  ]
+ },
+ {
+  "slug": "ct-chest-contrast",
+  "name": "CT chest with contrast",
+  "group": "ct",
+  "service": "ct-scan",
+  "onemg": "cect-scan-chest-31256",
+  "redcliffe": null,
+  "cghs": "RI066",
+  "wtc": [],
+  "aliases": [
+   "cect chest"
+  ]
+ },
+ {
+  "slug": "ct-abdomen",
+  "name": "CT whole abdomen (plain)",
+  "group": "ct",
+  "service": "ct-scan",
+  "onemg": "ncct-scan-whole-abdomen-31409",
+  "redcliffe": null,
+  "cghs": "RI069",
+  "wtc": [
+   {
+    "item": "ct-scan",
+    "label": "CT Abdomen and Pelvis"
+   }
+  ],
+  "aliases": [
+   "ct abdomen",
+   "ncct abdomen"
+  ]
+ },
+ {
+  "slug": "ct-abdomen-contrast",
+  "name": "CT whole abdomen with contrast",
+  "group": "ct",
+  "service": "ct-scan",
+  "onemg": "cect-scan-whole-abdomen-31253",
+  "redcliffe": null,
+  "cghs": "RI070",
+  "wtc": [],
+  "aliases": [
+   "cect abdomen"
+  ]
+ },
+ {
+  "slug": "ct-abdomen-triple-phase",
+  "name": "CT abdomen triple phase",
+  "group": "ct",
+  "service": "ct-scan",
+  "onemg": "cect-scan-triple-phase-whole-abdomen-3553",
+  "redcliffe": null,
+  "cghs": "RI071",
+  "wtc": [
+   {
+    "item": "ct-scan",
+    "label": "CT Abdomen and Pelvis with Contrast (Triple Phase)"
+   }
+  ],
+  "aliases": [
+   "triple phase ct"
+  ]
+ },
+ {
+  "slug": "ct-kub",
+  "name": "CT KUB (kidney stones)",
+  "group": "ct",
+  "service": "ct-scan",
+  "onemg": "ncct-scan-kub-kidney-ureter-bladder-31368",
+  "redcliffe": null,
+  "cghs": "RI068",
+  "wtc": [
+   {
+    "item": "ct-scan",
+    "label": "CT KUB (Kidney, Ureter, Bladder)"
+   }
+  ],
+  "aliases": [
+   "kidney stone scan",
+   "ncct kub"
+  ]
+ },
+ {
+  "slug": "ct-pns",
+  "name": "CT PNS (sinuses)",
+  "group": "ct",
+  "service": "ct-scan",
+  "onemg": "ncct-scan-pns-axial-coronal-3136",
+  "redcliffe": null,
+  "cghs": null,
+  "wtc": [],
+  "aliases": [
+   "sinus ct",
+   "ct paranasal sinus"
+  ]
+ },
+ {
+  "slug": "pet-ct",
+  "name": "PET-CT whole body",
+  "group": "ct",
+  "service": "pet-scan",
+  "onemg": "pet-ct-scan-whole-body-3740",
+  "redcliffe": null,
+  "cghs": "NM017",
+  "wtc": [
+   {
+    "item": "ct-scan",
+    "label": "CT Whole Body / PET-CT"
+   }
+  ],
+  "aliases": [
+   "pet scan",
+   "cancer scan"
+  ]
+ },
+ {
+  "slug": "usg-whole-abdomen",
+  "name": "Ultrasound whole abdomen",
+  "group": "ultrasound",
+  "service": "ultrasound",
+  "onemg": "ultrasound-whole-abdomen-3184",
+  "redcliffe": null,
+  "cghs": "RI020",
+  "wtc": [
+   {
+    "item": "ultrasound",
+    "label": "Abdomen and Pelvis (USG)"
+   }
+  ],
+  "aliases": [
+   "usg abdomen",
+   "sonography abdomen"
+  ]
+ },
+ {
+  "slug": "usg-upper-abdomen",
+  "name": "Ultrasound upper abdomen",
+  "group": "ultrasound",
+  "service": "ultrasound",
+  "onemg": "ultrasound-upper-abdomen-3187",
+  "redcliffe": null,
+  "cghs": null,
+  "wtc": [],
+  "aliases": [
+   "usg upper abdomen"
+  ]
+ },
+ {
+  "slug": "usg-kub",
+  "name": "Ultrasound KUB",
+  "group": "ultrasound",
+  "service": "ultrasound",
+  "onemg": "ultrasound-kub-31732",
+  "redcliffe": null,
+  "cghs": "RI021",
+  "wtc": [],
+  "aliases": [
+   "usg kub",
+   "kidney ultrasound"
+  ]
+ },
+ {
+  "slug": "usg-pregnancy",
+  "name": "Pregnancy ultrasound (obstetric)",
+  "group": "ultrasound",
+  "service": "ultrasound",
+  "onemg": "ultrasound-obstetric-31727",
+  "redcliffe": null,
+  "cghs": null,
+  "wtc": [
+   {
+    "item": "ultrasound",
+    "label": "Pregnancy or obstetric scan"
+   }
+  ],
+  "aliases": [
+   "obstetric scan",
+   "pregnancy scan"
+  ]
+ },
+ {
+  "slug": "usg-thyroid",
+  "name": "Ultrasound thyroid",
+  "group": "ultrasound",
+  "service": "ultrasound",
+  "onemg": "ultrasound-thyroid-31736",
+  "redcliffe": null,
+  "cghs": "RI022",
+  "wtc": [],
+  "aliases": [
+   "thyroid ultrasound",
+   "usg neck"
+  ]
+ },
+ {
+  "slug": "usg-tvs",
+  "name": "Transvaginal ultrasound (TVS)",
+  "group": "ultrasound",
+  "service": "ultrasound",
+  "onemg": "ultrasound-tvs-31718",
+  "redcliffe": null,
+  "cghs": "RI014",
+  "wtc": [],
+  "aliases": [
+   "tvs"
+  ]
+ },
+ {
+  "slug": "doppler-legs",
+  "name": "Venous Doppler, both legs",
+  "group": "ultrasound",
+  "service": "colour-doppler",
+  "onemg": "doppler-venous-both-lower-limb-31699",
+  "redcliffe": null,
+  "cghs": null,
+  "wtc": [
+   {
+    "item": "ultrasound",
+    "label": "Doppler study"
+   }
+  ],
+  "aliases": [
+   "leg doppler",
+   "venous doppler"
+  ]
+ },
+ {
+  "slug": "carotid-doppler",
+  "name": "Carotid Doppler",
+  "group": "ultrasound",
+  "service": "colour-doppler",
+  "onemg": "color-doppler-carotid-31710",
+  "redcliffe": null,
+  "cghs": null,
+  "wtc": [],
+  "aliases": [
+   "neck doppler"
+  ]
+ },
+ {
+  "slug": "xray-chest",
+  "name": "X-ray chest (PA view)",
+  "group": "xray",
+  "service": "x-ray",
+  "onemg": "x-ray-chest-pa-view-31910",
+  "redcliffe": null,
+  "cghs": "RI034",
+  "wtc": [],
+  "aliases": [
+   "chest x-ray",
+   "cxr"
+  ]
+ },
+ {
+  "slug": "xray-knee",
+  "name": "X-ray knee (AP and lateral)",
+  "group": "xray",
+  "service": "x-ray",
+  "onemg": "x-ray-right-knee-joint-ap-lat-views-31872",
+  "redcliffe": null,
+  "cghs": "RI037",
+  "wtc": [],
+  "aliases": [
+   "knee x-ray"
+  ]
+ },
+ {
+  "slug": "xray-lumbar-spine",
+  "name": "X-ray lumbar spine (AP and lateral)",
+  "group": "xray",
+  "service": "x-ray",
+  "onemg": "x-ray-lumbar-spine-ls-ap-lat-views-32034",
+  "redcliffe": null,
+  "cghs": "RI042",
+  "wtc": [],
+  "aliases": [
+   "back x-ray",
+   "ls spine x-ray"
+  ]
+ },
+ {
+  "slug": "xray-cervical-spine",
+  "name": "X-ray cervical spine (AP and lateral)",
+  "group": "xray",
+  "service": "x-ray",
+  "onemg": "x-ray-cervical-spine-ap-lat-views-32007",
+  "redcliffe": null,
+  "cghs": "RI042",
+  "wtc": [],
+  "aliases": [
+   "neck x-ray"
+  ]
+ },
+ {
+  "slug": "xray-abdomen",
+  "name": "X-ray abdomen",
+  "group": "xray",
+  "service": "x-ray",
+  "onemg": "x-ray-abdomen-ap-view-31997",
+  "redcliffe": null,
+  "cghs": "RI032",
+  "wtc": [],
+  "aliases": [
+   "abdomen x-ray"
+  ]
+ },
+ {
+  "slug": "xray-pns",
+  "name": "X-ray PNS (sinuses)",
+  "group": "xray",
+  "service": "x-ray",
+  "onemg": "x-ray-pns-waters-view-31947",
+  "redcliffe": null,
+  "cghs": null,
+  "wtc": [],
+  "aliases": [
+   "sinus x-ray"
+  ]
+ },
+ {
+  "slug": "mammography",
+  "name": "Mammography (both breasts)",
+  "group": "xray",
+  "service": "mammography",
+  "onemg": "mammography-both-breast-for-females-older-than-40-years-31422",
+  "redcliffe": null,
+  "cghs": "RI060",
+  "wtc": [],
+  "aliases": [
+   "mammogram",
+   "breast screening"
+  ]
+ },
+ {
+  "slug": "ecg",
+  "name": "ECG",
+  "group": "heart",
+  "service": "ecg",
+  "onemg": "ecg-at-center-3316",
+  "redcliffe": null,
+  "cghs": "CI001",
+  "wtc": [
+   {
+    "item": "ecg-test",
+    "label": "Resting 12-Lead ECG"
+   }
+  ],
+  "aliases": [
+   "electrocardiogram",
+   "ekg"
+  ]
+ },
+ {
+  "slug": "echo",
+  "name": "2D echo (echocardiography)",
+  "group": "heart",
+  "service": "2d-echo",
+  "onemg": "echo-echocardiography-31197",
+  "redcliffe": null,
+  "cghs": "RI001",
+  "wtc": [
+   {
+    "item": "ultrasound",
+    "label": "Echocardiography"
+   }
+  ],
+  "aliases": [
+   "echocardiogram",
+   "heart ultrasound",
+   "2d echo"
+  ]
+ },
+ {
+  "slug": "tmt",
+  "name": "TMT (treadmill test)",
+  "group": "heart",
+  "service": "tmt",
+  "onemg": "treadmill-test-31202",
+  "redcliffe": null,
+  "cghs": "CI002",
+  "wtc": [
+   {
+    "item": "ecg-test",
+    "label": "Stress ECG / TMT (Treadmill Test)"
+   }
+  ],
+  "aliases": [
+   "stress test",
+   "treadmill test"
+  ]
+ },
+ {
+  "slug": "holter",
+  "name": "Holter monitor (24 hours)",
+  "group": "heart",
+  "service": "holter-monitoring",
+  "onemg": "holter-monitor-test-for-24-hours-at-center-31198",
+  "redcliffe": null,
+  "cghs": "CI003",
+  "wtc": [
+   {
+    "item": "holter-monitor",
+    "label": "24-Hour Holter Monitor"
+   }
+  ],
+  "aliases": [
+   "24 hour ecg"
+  ]
+ },
+ {
+  "slug": "pft",
+  "name": "Pulmonary function test (PFT)",
+  "group": "other",
+  "service": "pulmonary-function-test",
+  "onemg": "pulmonary-function-tests-at-center-pft-31670",
+  "redcliffe": null,
+  "cghs": null,
+  "wtc": [],
+  "aliases": [
+   "lung function test",
+   "spirometry"
+  ]
+ },
+ {
+  "slug": "ncv",
+  "name": "Nerve conduction study (NCV), four limbs",
+  "group": "other",
+  "service": "emg-ncv",
+  "onemg": "ncv-nerve-conduction-velocity-four-limbs-31655",
+  "redcliffe": null,
+  "cghs": null,
+  "wtc": [],
+  "aliases": [
+   "nerve test"
+  ]
+ }
+]

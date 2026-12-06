@@ -7,6 +7,8 @@ import { ExtLink, InlineLink } from "./InlineLink";
 /** Section ids on /methodology. */
 export type MethodAnchor =
   | "market-prices"
+  | "lab-prices"
+  | "whatsthecost"
   | "govt-rates"
   | "medicines"
   | "stores"

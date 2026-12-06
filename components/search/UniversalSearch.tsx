@@ -42,6 +42,7 @@ const CHIP =
 
 const ITEM_ICON: Record<Exclude<SearchItem["kind"], "page">, IconName> = {
   procedure: "clipboard",
+  test: "flask",
   medicine: "pill",
   seeAllMedicines: "search",
   hospital: "hospital",
@@ -333,6 +334,8 @@ export function UniversalSearch({
     switch (g) {
       case "treatments":
         return t("search.groupTreatments");
+      case "tests":
+        return t("search.groupTests");
       case "medicines":
         return t("search.groupMedicines");
       case "hospitals":
@@ -356,6 +359,10 @@ export function UniversalSearch({
           text: t("search.treatmentsSource", { date: date ? formatDate(date) : t("source.noDate") }),
         },
       ];
+    }
+    if (g.key === "tests") {
+      const date = procedures?.testsDate;
+      return [{ id: noteId("tests"), text: t("search.testsSource", { date: date ? formatDate(date) : t("source.noDate") }) }];
     }
     if (g.key === "medicines") {
       const kinds = new Set(g.items.flatMap((item) => (item.kind === "medicine" ? [item.medKind] : [])));
@@ -394,6 +401,12 @@ export function UniversalSearch({
         title = <DataText>{item.name}</DataText>;
         subtitle = <MoneyRange low={item.low} high={item.high} />;
         describedBy = noteId("treatments");
+        break;
+      case "test":
+        icon = ITEM_ICON.test;
+        title = <DataText>{item.name}</DataText>;
+        subtitle = <MoneyRange low={item.low} high={item.high} />;
+        describedBy = noteId("tests");
         break;
       case "medicine":
         icon = ITEM_ICON.medicine;

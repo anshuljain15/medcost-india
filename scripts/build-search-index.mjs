@@ -55,11 +55,13 @@ const numOrNull = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null
 
 // ---- inputs -------------------------------------------------------------------
 const procedures = readJson("data", "generated", "procedures.json");
+const labTests = readJson("data", "generated", "tests.json");
 const hospitals = readJson("data", "generated", "hospitals.json");
 const cghsRates = readJson("data", "generated", "cghs_rates.json");
 const sourceDates = readJson("data", "source-dates.json");
 const medicines = readJson("data", "generated", "medicines.json");
 
+if (!Array.isArray(labTests)) fail("expected tests.json to be an array");
 if (!Array.isArray(procedures) || !Array.isArray(hospitals) || !Array.isArray(cghsRates)) {
   fail("expected procedures.json, hospitals.json and cghs_rates.json to be arrays");
 }
@@ -75,10 +77,23 @@ const isConsistentHospitalPrice = (h) => {
   return lo <= hi && (avg === null || (lo <= avg && avg <= hi));
 };
 
-// ---- procedures: {v, date, p: [slug, name, low, high, hospitalCount][]} -----
+// ---- procedures: {v, date, p: [slug, name, low, high, hospitalCount][], td, t} -----
+// `t` carries the lab tests and scans (tests.json) in the same file, so search
+// still fetches one small index for its first group: [slug, name, low, high,
+// aliases], where low/high span every metro's lab prices and the aliases are
+// search-only words (never shown). `td` is the lab-price date.
 const procedureIndex = {
   v: 1,
   date: isoOrNull(sourceDates.hexahealth, "hexahealth"),
+  td: isoOrNull(sourceDates.labs, "labs"),
+  t: labTests.map((t) => {
+    if (typeof t.slug !== "string" || typeof t.name !== "string") fail("a test has no slug/name");
+    const lows = t.cities.map((c) => c.low);
+    const highs = t.cities.map((c) => c.high);
+    // A null city high is a "starts at" price: the overall top is unknown too.
+    const high = highs.length && highs.every((h) => typeof h === "number") ? Math.max(...highs) : null;
+    return [t.slug, t.name, lows.length ? Math.min(...lows) : null, high, t.aliases ?? []];
+  }),
   p: procedures.map((p) => {
     if (typeof p.slug !== "string" || typeof p.name !== "string") fail("a procedure has no slug/name");
     return [
@@ -194,7 +209,7 @@ for (const [file, data, rows] of [
 
 // The site promises a visible date for every price. Say loudly (but do not
 // fail: a date is never guessed) which sources still render "date not recorded".
-const missingDates = ["hexahealth", "cghs", "directory", "nabh", "practo"].filter((key) => !sourceDates[key]);
+const missingDates = ["hexahealth", "cghs", "directory", "nabh", "practo", "labs", "whatsthecost"].filter((key) => !sourceDates[key]);
 if (missingDates.length) {
   console.warn(
     `build-search-index: WARNING data/source-dates.json has no date for ${missingDates.join(", ")}; ` +

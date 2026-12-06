@@ -32,6 +32,8 @@ const SECTIONS: { id: MethodAnchor | "next"; heading: string; body: string[] }[]
     body: ["methodology.intro", "methodology.marketBody1", "methodology.marketBody2"],
   },
   { id: "govt-rates", heading: "methodology.govHeading", body: ["methodology.govBody1", "methodology.govBody2"] },
+  { id: "lab-prices", heading: "methodology.labsHeading", body: ["methodology.labsBody"] },
+  { id: "whatsthecost", heading: "methodology.wtcHeading", body: ["methodology.wtcBody"] },
   {
     id: "medicines",
     heading: "methodology.medHeading",

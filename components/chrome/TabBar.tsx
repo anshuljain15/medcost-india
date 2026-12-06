@@ -19,7 +19,7 @@ const TAB =
   "relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-caption font-medium text-label-2 data-active:font-semibold data-active:text-accent data-active:before:absolute data-active:before:inset-x-5 data-active:before:top-0 data-active:before:rounded-b-full data-active:before:border-t-[3px] data-active:before:border-accent";
 
 /**
- * Phones only (<768px): 4 equal tabs with labels always visible (§2.4, §7).
+ * Phones only (<768px): 5 equal tabs (Home and the four sections) with labels always visible (§2.4, §7).
  * Not rendered on focus routes. `data-tabbar` lets globals.css pad the body
  * for it and hide it while a text field has focus (no JS).
  */
@@ -31,7 +31,7 @@ export default function TabBar() {
     <nav
       aria-label={t("nav.tabsLabel")}
       data-tabbar=""
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-hairline bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-hairline bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       {TABS.map((tab) => {
         const current = ariaCurrent(pathname, tab.href, tab.match);

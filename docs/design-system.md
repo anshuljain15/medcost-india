@@ -92,7 +92,8 @@ The design is built for a caregiver with a ₹12,000 Android phone in one hand a
 | Section | Desktop nav (en / hi) | Tab (en / hi) | Hub | Routes inside | Active when the path starts with |
 |---|---|---|---|---|---|
 | Home | logo | Home / होम | `/` | — | `/` exactly |
-| **Treatment costs** | Treatment costs / इलाज का खर्च | Treatment / इलाज | `/procedures` | `/procedures/[slug]`, `/check-quote`, `/rates` | `/procedures`, `/check-quote`, `/rates` |
+| **Treatments** | Treatments / इलाज | Treatment / इलाज | `/procedures` | `/procedures/[slug]`, `/check-quote`, `/rates` | `/procedures`, `/check-quote`, `/rates` |
+| **Tests & scans** | Tests & scans / जाँच और स्कैन | Tests / जाँच | `/tests` | `/tests/[test]`, `/tests/[test]/[city]` | `/tests` |
 | **Medicines** | Medicines / दवाइयाँ | Medicines / दवाइयाँ | `/medicines` | `/medicines/[slug]`, `/check-bill`, `/kendras` | `/medicines`, `/check-bill`, `/kendras` |
 | **Hospitals** | Hospitals / अस्पताल | Hospitals / अस्पताल | `/hospitals` | `/hospitals/[city]`, `/hospitals/[city]/[slug]` | `/hospitals` |
 | Utility (no tab) | — | — | — | `/share-bill`, `/methodology`, 404 (new `app/not-found.tsx`) | none |
@@ -102,14 +103,16 @@ The design is built for a caregiver with a ₹12,000 Android phone in one hand a
 ### 2.2 Entry points (every route has at least two)
 | Route | Reached from |
 |---|---|
-| `/check-quote` | home tile 1; `/procedures` top tile; procedure page primary button; hospital page link; `/check-bill` scope line; search "Tools and pages"; footer |
-| `/check-bill` | home tile 2; `/medicines` tools tile; search; footer |
-| `/medicines` | home tile 3; Medicines tab and nav; search; footer |
-| `/kendras` | `/medicines` tools tile; medicine page inline finder link; hospital page; home "More" list; search (also for any 6-digit PIN query); footer |
-| `/rates` | `/procedures` end link; home "More" list; search; footer |
-| `/share-bill` | home share row; end of procedure, quote-result and hospital pages; search; footer |
-| `/methodology` | every SourceNote and PageNotes block; home "More" list; footer |
-| `/hospitals/**` | Hospitals tab and nav; home "More" list; search (hospital names); procedure page hospital links; footer |
+| `/check-quote` | home "Check a quote or a bill" list; `/procedures` top tile; procedure page primary button; hospital page link; `/check-bill` scope line; search "Tools and pages"; footer |
+| `/check-bill` | home "Check a quote or a bill" list; `/medicines` tools tile; search; footer |
+| `/medicines` | home section tile; Medicines tab and nav; search; footer |
+| `/procedures` | home section tile; Treatments tab and nav; search; footer |
+| `/tests/**` | home section tile; Tests tab and nav; search (test names, Hindi aliases); footer (MRI, CT, blood); city pages link related tests and other cities |
+| `/kendras` | `/medicines` tools tile; medicine page inline finder link; hospital page; search (also for any 6-digit PIN query); footer |
+| `/rates` | `/procedures` end link; search; footer |
+| `/share-bill` | home "Check a quote or a bill" list; end of procedure, quote-result and hospital pages; search; footer |
+| `/methodology` | every SourceNote and PageNotes block; footer |
+| `/hospitals/**` | home section tile; Hospitals tab and nav; search (hospital names); procedure page hospital links; test city pages ("Hospitals in {city} that offer this", `?service=`); footer |
 
 ### 2.3 Desktop and tablet header (≥768px)
 From left to right:
@@ -817,18 +820,15 @@ The fold is a 360×740 phone minus the 56px header and the 56px tab bar, which l
   3. `UniversalSearch variant="hero"` with the visible label `search.label`.
   4. "Try:" chips.
   5. The top of the first task tile.
-- **Then:**
-  1. `SectionHeader` `home.tasksHeading`, then 3 TaskTiles (stacked; `md:grid md:grid-cols-3 md:gap-4`):
-     - `clipboard` **Check a hospital quote or bill** (`nav.checkQuote`) → `/check-quote`; body `home.tileQuoteBody`
-     - `receipt` **Check a medicine bill** (`nav.checkBill`) → `/check-bill`; body `home.tileBillBody`; note = PrivacyNote `home.actionPrivate`
-     - `pill` **Find a cheaper medicine** (`nav.findMedicine`) → `/medicines`; body `home.tileMedicineBody`
-  2. InsetGroup `home.moreHeading` with 4 ListRows:
-     - `hospital` Find a hospital (`home.moreHospitalsSub`)
-     - `store` Find a Jan Aushadhi store (`home.moreKendrasSub`)
-     - `clipboard` Govt (CGHS) rates (`home.moreRatesSub`)
-     - `source` How we get prices (`home.moreMethodSub`)
-  3. Share row: a single-row InsetGroup. `users` icon, title `home.ctaHeading`, subtitle `home.shareBody` → `/share-bill`.
-  4. PageNotes (`market-prices`): `home.coverage` (tabular) and `home.sourcesLabel`.
+- **Then (December 2026 declutter: the four sections, then the checkers):**
+  1. `SectionHeader` `home.sectionsHeading`, then 4 TaskTiles, one per section (stacked; 2 across from 768px, 4 from 1024px):
+     - `clipboard` `home.tileTreatmentTitle` → `/procedures`; body `home.tileTreatmentBody` (names Bangalore)
+     - `flask` `home.tileTestsTitle` → `/tests`; body `home.tileTestsBody`
+     - `pill` `home.tileMedicinesTitle` → `/medicines`; body `home.tileMedicineBody`
+     - `hospital` `home.tileHospitalsTitle` → `/hospitals`; body `home.moreHospitalsSub`
+  2. InsetGroup `home.checkHeading` with 3 ListRows: `nav.checkQuote` (`home.tileQuoteBody`) → `/check-quote`; `nav.checkBill` (`home.tileBillBody`, PrivacyNote `home.actionPrivate`) → `/check-bill`; `home.ctaHeading` (`home.shareBody`) → `/share-bill`.
+  3. PageNotes (`market-prices`): `home.coverage` (tabular) and `home.sourcesLabel`.
+  - Jan Aushadhi stores, CGHS rates and methodology are no longer on home: they live in their section (`/medicines` tools tile, `/procedures` end link), search and the footer.
 - **Deleted:** eyebrow pill, `bg-gradient-to-b`, the centred hero, the Share action card, the `bg-contrast` band, `text-[#cbd5e1]` / `text-[#0f172a]`, the `"use client"` directive on the page, `ProcedureSearch.tsx`, `home.orSearch`.
 - **Must-keeps:**
   - The Bangalore qualifier: search group label `search.groupTreatments` and tile 1 body.
@@ -836,6 +836,16 @@ The fold is a 360×740 phone minus the 56px header and the 56px tab bar, which l
   - The sources line and methodology link in PageNotes.
   - The privacy line on tile 2.
   - Links to `/check-quote`, `/check-bill` and `/share-bill`.
+
+### `/tests`: Lab test and scan prices (server page; client `components/TestListView.tsx`)
+- **Data:** slim rows `[slug, name, group, aliases, prices-per-city]` (each city `[low, high, listings]` or 0), the metro list and `getSourceDates().labs`.
+- **Container:** `max-w-read`.
+- **Above the fold:** H1 `tests.title`; lead `tests.lead`; `Select` `tests.cityLabel` (remembered per viewer in localStorage, try/catch); TextField `tests.filterLabel`; SourceNote (Tata 1mg Labs, Redcliffe Labs · `source.labsQualifier` · date · `lab-prices`).
+- **Then:** one InsetGroup per `TEST_GROUPS` group (`tests.group.*`), ListRow `layout="stack"`: name (DataText), the chosen city's `MoneyRange`, meta `tests.rowMeta`. A test no lab lists in the chosen city reads `tests.notInCity` and links to its all-cities page. PageNotes (`lab-prices`) `tests.footerNote`.
+
+### `/tests/[test]` and `/tests/[test]/[city]`
+- **Overview:** "Cost by city" InsetGroup (one row per metro, `MoneyRange` trailing) + SourceNote; the CGHS reference (`CghsReference`: NABH and non-NABH rate, the matched line visible, `test.govExplain`); related tests.
+- **City page**, laid out as a cost guide: (1) Card with `PriceFigure` "Listed lab prices in {city}" (lab listings only) + SourceNote; (2) each lab's listed price, external ListRow, cheapest first, "lowest of its partner centres" for 1mg scans, MRP and home-collection fee as meta; (3) CGHS reference; (4) WhatsTheCost estimate in its own section, `test.wtcExplain` footer, SourceNote anchor `whatsthecost`, never merged into (1); (5) "What can add to the bill" (`test.extrasScan` / `test.extrasLab`, our own words); (6) the same test in other cities; (7) "Hospitals in {city} that offer this" → `/hospitals/<city>?service=<slug>`, and related tests priced in the same city.
 
 ### `/procedures`: Treatment costs hub (server page; client `components/ProcedureListView.tsx`)
 - **Data:** slim rows `[slug, name, low, high, hospitalCount, hasCghs]` plus `getSourceDates().hexahealth`.

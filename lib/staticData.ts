@@ -46,8 +46,13 @@ export type ProcedureIndexRow = [
   high: number | null,
   hospitalCount: number,
 ];
-/** HexaHealth market estimates; `date` comes from data/source-dates.json (null = not recorded). */
-export type ProcedureIndex = { v: 1; date: string | null; p: ProcedureIndexRow[] };
+/** [slug, name, lowest and highest lab price across the metros, search-only aliases] */
+export type TestIndexRow = [slug: string, name: string, low: number | null, high: number | null, aliases: string[]];
+/**
+ * HexaHealth market estimates (`p`, dated `date`) and the lab tests and scans
+ * (`t`, dated `td`) in one file. Dates come from data/source-dates.json (null = not recorded).
+ */
+export type ProcedureIndex = { v: 1; date: string | null; p: ProcedureIndexRow[]; td?: string | null; t?: TestIndexRow[] };
 
 /**
  * [name, index into `c`/`l`, slug, pincode, page]. `page` 1: the hospital has
