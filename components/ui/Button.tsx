@@ -15,7 +15,7 @@ export type ButtonBase = {
 };
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-full text-headline transition-colors duration-150 ease-fade disabled:cursor-not-allowed aria-disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 rounded-control text-headline transition-colors duration-150 ease-fade disabled:cursor-not-allowed aria-disabled:cursor-not-allowed";
 
 // Height + padding per size. `lg` replaces the md pair instead of stacking on it,
 // so two utilities never compete for the same property.
@@ -32,7 +32,7 @@ const TONE: Record<Variant, string> = {
   primary:
     "bg-accent text-accent-fg hover:bg-accent-hover disabled:bg-fill disabled:text-label-3 aria-disabled:bg-fill aria-disabled:text-label-3 aria-disabled:hover:bg-fill",
   tonal:
-    "bg-accent-soft text-accent-strong hover:bg-accent-soft-hover disabled:bg-fill disabled:text-label-3 aria-disabled:bg-fill aria-disabled:text-label-3 aria-disabled:hover:bg-fill",
+    "border border-control bg-surface text-label hover:border-accent hover:text-accent disabled:border-hairline disabled:bg-fill disabled:text-label-3 aria-disabled:border-hairline aria-disabled:bg-fill aria-disabled:text-label-3 aria-disabled:hover:text-label-3",
   plain:
     "-mx-1 min-h-11 px-1 text-accent underline-offset-4 hover:underline disabled:text-label-3 aria-disabled:text-label-3 aria-disabled:hover:no-underline",
 };
@@ -40,7 +40,7 @@ const TONE: Record<Variant, string> = {
 // The disabled look for elements that can't match :disabled (a <label>).
 const TONE_DISABLED: Record<Variant, string> = {
   primary: "cursor-not-allowed bg-fill text-label-3",
-  tonal: "cursor-not-allowed bg-fill text-label-3",
+  tonal: "cursor-not-allowed border border-hairline bg-fill text-label-3",
   plain: "-mx-1 min-h-11 px-1 cursor-not-allowed text-label-3",
 };
 

@@ -1,14 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import UniversalSearch from "@/components/search/UniversalSearch";
-import { InsetGroup } from "@/components/ui/InsetGroup";
-import { ListRow } from "@/components/ui/ListRow";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { PageNotes } from "@/components/ui/PageNotes";
-import { PageShell } from "@/components/ui/PageShell";
+import { DataText } from "@/components/ui/DataText";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { PrivacyNote } from "@/components/ui/PrivacyNote";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TaskTile } from "@/components/ui/TaskTile";
+import { cx } from "@/components/ui/href";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 
 /** The only data the home page needs: counts, computed on the server. */
@@ -21,23 +19,78 @@ export type HomeCounts = {
   testCities: number;
 };
 
+/** A popular page: its data name (never translated) and which section it is in. */
+export type PopularLink = { href: string; name: string; kind: "test" | "surgery" | "medicine" };
+
 // "2,684": Latin digits with Indian grouping in both locales (formatINR does the same).
 const COUNT = new Intl.NumberFormat("en-IN");
 
+// Literal keys, so the i18n check can see them.
+const KIND_KEY: Record<PopularLink["kind"], string> = {
+  test: "home.kindTest",
+  surgery: "home.kindSurgery",
+  medicine: "home.kindMedicine",
+};
+
+// The public lists every price on the site comes from (names, not translated).
+const SOURCES = [
+  "CGHS",
+  "NPPA",
+  "Jan Aushadhi (PMBJP)",
+  "NABH",
+  "HexaHealth",
+  "Tata 1mg Labs",
+  "Redcliffe Labs",
+  "WhatsTheCost",
+  "Practo",
+];
+
+const BAND = "mx-auto max-w-page px-4 md:px-6";
+const SECTION_Y = "py-14 md:py-20";
+
+function SectionTitle({ id, title, lead }: { id: string; title: string; lead?: string }) {
+  return (
+    <div className="mb-8 text-center md:mb-12">
+      <h2 id={id} className="text-title1 text-label text-balance">
+        {title}
+      </h2>
+      {lead && <p className="mx-auto mt-3 max-w-[56ch] text-body text-label-2">{lead}</p>}
+    </div>
+  );
+}
+
+/** One of the four sections: icon, serif name, one line, a coverage count. The whole card is the link. */
+function SectionCard({ href, icon, title, body, count }: { href: string; icon: IconName; title: string; body: string; count: string }) {
+  return (
+    <div className="group relative flex flex-col rounded-card border border-hairline bg-surface p-6 shadow-card transition-[box-shadow,border-color] duration-250 ease-standard hover:border-control hover:shadow-card-hover has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-focus">
+      <span className="flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent-strong">
+        <Icon name={icon} className="size-6" />
+      </span>
+      <h3 className="mt-5 text-title3 text-label group-hover:text-accent">
+        <Link href={href} className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none">
+          {title}
+        </Link>
+      </h3>
+      <p className="mt-2 text-callout text-label-2">{body}</p>
+      <p className="mt-auto pt-5 text-footnote font-semibold tabular-nums text-label-2">{count}</p>
+    </div>
+  );
+}
+
 /**
- * Home (§6 "/"): the H1, one lead sentence, the hero search (which renders its
- * own "Try:" chips), then the site's four sections as tiles (surgery and
- * treatment, tests and scans, medicines, hospitals), one "check a quote or a
- * bill" list with the two checkers and the share row, and the sources block.
- * The utilities (Jan Aushadhi stores, CGHS rates, methodology) live inside
- * their sections and the footer, not here. Everything is left-aligned in a
- * max-w-read column; only the tile grid uses the max-w-page width, from 1024px.
+ * Home (§6 "/"), in the order of a shop front: a warm hero band with the
+ * serif headline, one lead line and the big search; the four sections as
+ * cards; "How MedCost works" in three steps; popular pages; the checkers; and
+ * the public lists the prices come from. No prices on this page, so no price
+ * block needs a SourceNote; each linked page carries its own.
  */
 export default function HomeView({
   counts,
+  popular,
   medicinesDate,
 }: {
   counts: HomeCounts;
+  popular: PopularLink[];
   /** The Jan Aushadhi list date (MedicinesMeta.janAushadhi.snapshotDate), for the search footer. */
   medicinesDate: string | null;
 }) {
@@ -49,70 +102,139 @@ export default function HomeView({
   const n = COUNT.format(counts.tests);
   const tc = COUNT.format(counts.testCities);
 
-  return (
-    <PageShell width="page">
-      <div className="space-y-10 md:space-y-16">
-        <div className="max-w-read">
-          <PageHeader display title={t("home.title")} lead={t("home.lead")} />
-          <UniversalSearch variant="hero" medicinesDate={medicinesDate} />
-        </div>
+  const steps = [
+    { title: t("home.step1Title"), body: t("home.step1Body") },
+    { title: t("home.step2Title"), body: t("home.step2Body") },
+    { title: t("home.step3Title"), body: t("home.step3Body") },
+  ];
 
-        <section aria-labelledby="home-sections">
-          <SectionHeader id="home-sections" title={t("home.sectionsHeading")} />
-          {/* Stacked in the reading column; two across from 768px, four from 1024px. */}
-          <div className="grid max-w-read gap-3 md:max-w-none md:grid-cols-2 lg:grid-cols-4 lg:gap-4">
-            <TaskTile
-              level={3}
+  return (
+    <>
+      <section aria-labelledby="home-title" className="border-b border-hairline bg-surface-2">
+        <div className={cx(BAND, "py-14 text-center md:py-24")}>
+          <h1 id="home-title" className="mx-auto max-w-[20ch] text-display text-label text-balance">
+            {t("home.title")}
+          </h1>
+          <p className="mx-auto mt-5 max-w-[52ch] text-lead text-label-2">{t("home.lead")}</p>
+          <div className="mx-auto mt-8 max-w-2xl text-left md:mt-10">
+            <UniversalSearch variant="hero" homeHero medicinesDate={medicinesDate} />
+          </div>
+        </div>
+      </section>
+
+      <div className={BAND}>
+        <section aria-labelledby="home-sections" className={SECTION_Y}>
+          <SectionTitle id="home-sections" title={t("home.sectionsHeading")} />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            <SectionCard
               href="/procedures"
               icon="clipboard"
               title={t("home.tileTreatmentTitle")}
               body={t("home.tileTreatmentBody", { p })}
+              count={t("home.countTreatment", { p })}
             />
-            <TaskTile
-              level={3}
+            <SectionCard
               href="/tests"
               icon="flask"
               title={t("home.tileTestsTitle")}
               body={t("home.tileTestsBody", { c: tc })}
+              count={t("home.countTests", { n, c: tc })}
             />
-            <TaskTile
-              level={3}
+            <SectionCard
               href="/medicines"
               icon="pill"
               title={t("home.tileMedicinesTitle")}
               body={t("home.tileMedicineBody")}
+              count={t("home.countMedicines", { m })}
             />
-            <TaskTile
-              level={3}
+            <SectionCard
               href="/hospitals"
               icon="hospital"
               title={t("home.tileHospitalsTitle")}
-              body={t("home.moreHospitalsSub", { h, c })}
+              body={t("home.tileHospitalsBody")}
+              count={t("home.moreHospitalsSub", { h, c })}
             />
           </div>
         </section>
 
-        <div className="max-w-read">
-          <InsetGroup heading={t("home.checkHeading")} headingId="home-check">
-            <ListRow href="/check-quote" leading="clipboard" title={t("nav.checkQuote")} subtitle={t("home.tileQuoteBody")} />
-            <ListRow
-              href="/check-bill"
-              leading="receipt"
-              title={t("nav.checkBill")}
-              subtitle={t("home.tileBillBody")}
-              meta={<PrivacyNote>{t("home.actionPrivate")}</PrivacyNote>}
-            />
-            <ListRow href="/share-bill" leading="users" title={t("home.ctaHeading")} subtitle={t("home.shareBody")} />
-          </InsetGroup>
-        </div>
-      </div>
+        <section aria-labelledby="home-how" className={cx(SECTION_Y, "border-t border-hairline")}>
+          <SectionTitle id="home-how" title={t("home.howHeading")} />
+          <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
+            {steps.map((step, i) => (
+              <li key={step.title} className="text-center">
+                <span
+                  aria-hidden="true"
+                  className="mx-auto flex size-14 items-center justify-center rounded-full border border-hairline bg-surface-2 font-display text-title2 text-accent"
+                >
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-title3 text-label">{step.title}</h3>
+                <p className="mx-auto mt-2 max-w-[34ch] text-callout text-label-2">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      <div className="max-w-read">
-        <PageNotes anchor="market-prices">
-          <p className="tabular-nums">{t("home.coverage", { p, n, tc, m, h, c })}</p>
-          <p>{t("home.sourcesLabel")}</p>
-        </PageNotes>
+        {popular.length > 0 && (
+          <section aria-labelledby="home-popular" className={cx(SECTION_Y, "border-t border-hairline")}>
+            <SectionTitle id="home-popular" title={t("home.popularHeading")} lead={t("home.popularLead")} />
+            <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+              {popular.map((item) => (
+                <li key={item.href} className="border-b border-hairline">
+                  <Link
+                    href={item.href}
+                    prefetch={false}
+                    className="group flex min-h-14 items-center justify-between gap-3 py-3 text-body text-label hover:text-accent"
+                  >
+                    <DataText>{item.name}</DataText>
+                    <span className="shrink-0 text-footnote text-label-2 group-hover:text-accent">{t(KIND_KEY[item.kind])}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section aria-labelledby="home-check" className={cx(SECTION_Y, "border-t border-hairline")}>
+          <SectionTitle id="home-check" title={t("home.checkHeading")} lead={t("home.checkLead")} />
+          <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
+            <TaskTile level={3} href="/check-quote" icon="clipboard" title={t("nav.checkQuote")} body={t("home.tileQuoteBody")} />
+            <TaskTile
+              level={3}
+              href="/check-bill"
+              icon="receipt"
+              title={t("nav.checkBill")}
+              body={t("home.tileBillBody")}
+              note={<PrivacyNote>{t("home.actionPrivate")}</PrivacyNote>}
+            />
+            <TaskTile level={3} href="/share-bill" icon="users" title={t("home.ctaHeading")} body={t("home.shareBody")} />
+          </div>
+        </section>
+
+        <section aria-labelledby="home-sources" className="border-t border-hairline py-12 text-center md:py-16">
+          <h2 id="home-sources" className="text-title3 text-label">
+            {t("home.sourcesHeading")}
+          </h2>
+          <ul className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-callout font-semibold text-label-2">
+            {SOURCES.map((s) => (
+              <li key={s}>
+                <DataText>{s}</DataText>
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-5 max-w-[64ch] text-footnote tabular-nums text-label-2">
+            {t("home.coverage", { p, n, tc, m, h, c })}
+          </p>
+          <p className="mt-2">
+            <Link
+              href="/methodology"
+              className="inline-flex min-h-11 items-center text-callout font-medium text-accent underline-offset-4 hover:underline"
+            >
+              {t("home.sourcesLink")}
+            </Link>
+          </p>
+        </section>
       </div>
-    </PageShell>
+    </>
   );
 }

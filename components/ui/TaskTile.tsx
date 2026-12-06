@@ -23,12 +23,12 @@ export function TaskTile({
 }) {
   const Heading = level === 3 ? "h3" : "h2";
   return (
-    <div className="group relative flex items-center gap-4 rounded-card bg-surface p-5 shadow-card transition-[box-shadow,transform] duration-250 ease-standard hover:shadow-card-hover motion-safe:hover:-translate-y-0.5 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-focus">
+    <div className="group relative flex items-start gap-4 rounded-card border border-hairline bg-surface p-5 shadow-card transition-[box-shadow,border-color] duration-250 ease-standard hover:border-control hover:shadow-card-hover has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-focus">
       <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-strong">
         <Icon name={icon} className="size-6" />
       </span>
       <div className="min-w-0">
-        <Heading className="text-headline text-label">
+        <Heading className="font-display text-title3 text-label group-hover:text-accent">
           <Link href={href} className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none">
             {title}
           </Link>
@@ -36,7 +36,6 @@ export function TaskTile({
         <p className="mt-0.5 text-callout text-label-2">{body}</p>
         {note && <div className="mt-2">{note}</div>}
       </div>
-      <Icon name="chevron-right" className="ml-auto size-5 shrink-0 text-label-3" />
     </div>
   );
 }

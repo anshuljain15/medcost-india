@@ -25,7 +25,7 @@ export function SegmentedControl<T extends string>({
   return (
     <fieldset className="min-w-0">
       <legend className={legendHidden ? "sr-only" : "mb-2 text-headline text-label"}>{legend}</legend>
-      <div className="grid auto-cols-fr grid-flow-col gap-0.5 rounded-control bg-fill p-0.5">
+      <div className="grid auto-cols-fr grid-flow-col overflow-hidden rounded-control border border-control">
         {options.map((o) => (
           <label key={o.value} className="relative">
             <input
@@ -38,7 +38,7 @@ export function SegmentedControl<T extends string>({
             />
             <span
               lang={o.lang}
-              className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-thumb px-3 text-center text-callout font-medium text-label transition-[background-color,box-shadow] duration-150 ease-fade peer-checked:bg-thumb peer-checked:font-semibold peer-checked:shadow-thumb peer-checked:ring-1 peer-checked:ring-control peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus"
+              className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 px-3 text-center text-callout font-medium text-label transition-colors duration-150 ease-fade hover:bg-surface-2 peer-checked:bg-accent-soft peer-checked:font-semibold peer-checked:text-accent-strong peer-focus-visible:outline-3 peer-focus-visible:-outline-offset-3 peer-focus-visible:outline-focus"
             >
               {value === o.value && <Icon name="check" className="size-4 shrink-0" />}
               <span>{o.label}</span>

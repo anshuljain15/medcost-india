@@ -89,7 +89,7 @@ export function PractoSection({
           <ListRow title={t("hospital.doctorsPracto")} trailing={practo.doctors.toLocaleString("en-IN")} />
         )}
       </InsetGroup>
-      <p className="mt-3 max-w-[65ch] px-4 text-footnote text-label-2">{t("hospital.practoBasis")}</p>
+      <p className="mt-3 max-w-[65ch] text-footnote text-label-2">{t("hospital.practoBasis")}</p>
       <div className="px-4">
         <ActionLink href={practo.url} external>
           {t("hospital.seeOnPracto")}
@@ -152,7 +152,7 @@ export function NabhSection({
         )}
       </InsetGroup>
       {ended && nabh.validThru && (
-        <p className="mt-3 max-w-[65ch] px-4 text-footnote text-label-2">
+        <p className="mt-3 max-w-[65ch] text-footnote text-label-2">
           {t("hospital.validityEnded", { date: formatDate(nabh.validThru) })}
         </p>
       )}
@@ -175,7 +175,7 @@ export function ServicesSection({ services, id = "hospital-services" }: { servic
   return (
     <section aria-labelledby={id}>
       <SectionHeader id={id} title={t("hospital.servicesHeading")} />
-      <p className="mb-3 max-w-[65ch] px-4 text-footnote text-label-2">{t("hospital.servicesLead")}</p>
+      <p className="mb-3 max-w-[65ch] text-footnote text-label-2">{t("hospital.servicesLead")}</p>
       <div className="space-y-2">
         {SERVICE_ORDER.map((type) => {
           const names = services.filter((s) => s.type === type).map((s) => s.name);

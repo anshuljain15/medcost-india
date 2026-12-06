@@ -296,7 +296,7 @@ function NearbyKendrasSection({ pincode, kendras, t }: { pincode: string | null;
 function KendraGroup({ id, heading, rows }: { id: string; heading: string; rows: JanAushadhiKendra[] }) {
   return (
     <div>
-      <h3 id={id} className="px-4 pb-2 text-footnote font-semibold text-label-2">
+      <h3 id={id} className="pb-2 text-callout font-semibold text-label">
         {heading}
       </h3>
       <InsetGroup>

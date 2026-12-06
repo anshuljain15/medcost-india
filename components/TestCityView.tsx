@@ -3,6 +3,7 @@
 import {
   Card,
   DataText,
+  Disclosure,
   InsetGroup,
   ListRow,
   Money,
@@ -177,14 +178,13 @@ export default function TestCityView({
           </section>
         )}
 
-        <section aria-labelledby="extras-heading">
-          <SectionHeader id="extras-heading" title={t("test.extrasHeading")} />
-          <ul className="list-disc space-y-2 pl-5 text-body text-label marker:text-label-3">
+        <Disclosure summary={t("test.extrasHeading")}>
+          <ul className="list-disc space-y-2 pl-5 marker:text-label-3">
             {extras.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
-        </section>
+        </Disclosure>
 
         {others.length > 0 && (
           <section aria-labelledby="other-cities-heading">

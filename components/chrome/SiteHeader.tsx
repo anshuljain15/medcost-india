@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { IconButton } from "@/components/ui/IconButton";
 import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
@@ -13,8 +13,9 @@ import type { MedicinesMeta } from "@/lib/types";
 import { loadHospitalIndex, loadProcedureIndex } from "@/lib/staticData";
 import Logo from "./Logo";
 
-// The search sheet and its index code load on first open only.
+// The search sheet and its index code load on first open only; so does the menu.
 const SearchSheet = dynamic(() => import("./SearchSheet"), { ssr: false });
+const MenuSheet = dynamic(() => import("./MenuSheet"), { ssr: false });
 
 /** Warm the sheet chunk and the two indexes on pointerenter / focus of a search button. */
 function prefetchSearch() {
@@ -23,16 +24,18 @@ function prefetchSearch() {
   void loadHospitalIndex();
 }
 
-// The active section is not shown by the fill pill alone (1.1:1 against the
-// canvas): it is also semibold and underlined in accent. Text decoration is
-// remapped, not removed, in forced-colors mode.
+// Plain text links. The active section is semibold, in the label colour and
+// underlined in accent (never colour alone). Text decoration is remapped, not
+// removed, in forced-colors mode.
 const NAV_LINK =
-  "inline-flex min-h-11 items-center rounded-full px-4 text-callout font-medium text-label-2 transition-colors duration-150 hover:text-label data-active:bg-fill data-active:font-semibold data-active:text-label data-active:underline data-active:decoration-accent data-active:decoration-2 data-active:underline-offset-[6px]";
+  "inline-flex min-h-11 items-center whitespace-nowrap rounded-control px-3 text-callout font-medium text-label-2 transition-colors duration-150 hover:text-accent data-active:font-semibold data-active:text-label data-active:underline data-active:decoration-accent data-active:decoration-2 data-active:underline-offset-[10px]";
 
 /**
- * Site header (§2.3–2.5, §7). Solid canvas background, no blur; a hairline
- * appears once the page scrolls (IntersectionObserver on a 1px sentinel at the
- * top of the body sets data-scrolled). Focus routes get the service name, the
+ * Site header (§2.3–2.5, §7). White, no blur, with a hairline under it. From
+ * 1024px: logo, the four sections, search (an icon until 1280px, then a
+ * field-shaped button) and language. Below 1024px: logo,
+ * search, language (from 640px) and a Menu button that opens MenuSheet with
+ * the sections, the tools, language and appearance. Focus routes get the service name, the
  * language switch and a Close (X) back to the section hub, with no nav or
  * search. The header search is left out on pages that open with their own
  * search field (lib/nav.ts HERO_SEARCH_ROUTES).
@@ -51,20 +54,14 @@ export default function SiteHeader({
   const pathname = usePathname();
   const { t } = useTranslation();
   const focus = focusRouteFor(pathname);
-  const sentinelRef = useRef<HTMLDivElement>(null);
-  const [scrolled, setScrolled] = useState(false);
   // The sheet is open for the path it was opened on, so any navigation closes it.
   const [sheetPath, setSheetPath] = useState<string | null>(null);
   const [sheetLoaded, setSheetLoaded] = useState(false);
   const sheetOpen = sheetPath !== null && sheetPath === pathname;
 
-  useEffect(() => {
-    const sentinel = sentinelRef.current;
-    if (!sentinel || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, []);
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const [menuLoaded, setMenuLoaded] = useState(false);
+  const menuOpen = menuPath !== null && menuPath === pathname;
 
   function openSheet() {
     prefetchSearch();
@@ -74,13 +71,8 @@ export default function SiteHeader({
 
   return (
     <>
-      <div ref={sentinelRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px" />
-      <header
-        id="site-header"
-        data-scrolled={scrolled ? "true" : "false"}
-        className="sticky top-0 z-40 border-b border-transparent bg-canvas data-[scrolled=true]:border-hairline"
-      >
-        <div className="mx-auto flex h-14 max-w-page items-center gap-2 px-4 md:px-6">
+      <header id="site-header" className="sticky top-0 z-40 border-b border-hairline bg-canvas">
+        <div className="mx-auto flex h-16 max-w-page items-center gap-2 px-4 md:px-6 lg:h-18">
           {focus ? (
             <>
               <Logo compact />
@@ -101,7 +93,7 @@ export default function SiteHeader({
           ) : (
             <>
               <Logo />
-              <nav aria-label={t("nav.mainLabel")} className="ml-4 hidden md:flex md:gap-1">
+              <nav aria-label={t("nav.mainLabel")} className="ml-6 hidden lg:flex lg:gap-1">
                 {SECTIONS.map((section) => {
                   const current = ariaCurrent(pathname, section.href, section.match);
                   return (
@@ -120,24 +112,36 @@ export default function SiteHeader({
               <div className="ml-auto flex items-center gap-1">
                 {!hasHeroSearch(pathname) && (
                   <span className="contents" onPointerEnter={prefetchSearch} onFocus={prefetchSearch}>
-                    <IconButton icon="search" label={t("nav.search")} className="lg:hidden" onClick={openSheet} />
+                    <IconButton icon="search" label={t("nav.search")} className="xl:hidden" onClick={openSheet} />
                     <button
                       type="button"
                       aria-haspopup="dialog"
                       onClick={openSheet}
-                      className="hidden h-11 w-64 items-center gap-2 rounded-full border border-control bg-surface px-4 text-callout text-label-2 transition-colors duration-150 hover:bg-fill lg:inline-flex"
+                      className="hidden h-11 w-64 items-center gap-2 rounded-control border border-control bg-surface px-3 text-callout text-label-2 transition-colors duration-150 hover:border-accent xl:inline-flex"
                     >
                       <Icon name="search" className="size-5 shrink-0" />
                       <span className="truncate">{t("nav.searchButton")}</span>
                     </button>
                   </span>
                 )}
-                <LanguageSwitch />
+                <span className="hidden sm:contents">
+                  <LanguageSwitch />
+                </span>
+                <IconButton
+                  icon="menu"
+                  label={t("menu.open")}
+                  className="lg:hidden"
+                  onClick={() => {
+                    setMenuLoaded(true);
+                    setMenuPath(pathname);
+                  }}
+                />
               </div>
             </>
           )}
         </div>
       </header>
+      {menuLoaded && <MenuSheet open={menuOpen} onClose={() => setMenuPath(null)} />}
       {sheetLoaded && (
         <SearchSheet
           open={sheetOpen}

@@ -19,7 +19,7 @@ export function PageShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cx("mx-auto w-full max-w-page px-4 pt-6 pb-16 md:px-6 md:pt-12", className)}>
+    <div className={cx("mx-auto w-full max-w-page px-4 pt-8 pb-20 md:px-6 md:pt-14", className)}>
       {width === "read" ? <div className="max-w-read">{children}</div> : children}
     </div>
   );

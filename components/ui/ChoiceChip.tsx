@@ -5,7 +5,7 @@ import { cx } from "./href";
 // composition offered on /check-bill) wraps inside the chip instead of
 // pushing the page sideways; one-line chips stay at the 44px min-h-11.
 const CHIP =
-  "inline-flex min-h-11 min-w-0 max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-control bg-surface px-4 py-2 text-left text-callout font-medium text-label transition-colors duration-150 hover:bg-fill peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-accent-strong aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus";
+  "inline-flex min-h-11 min-w-0 max-w-full cursor-pointer items-center gap-1.5 rounded-control border border-control bg-surface px-3.5 py-2 text-left text-callout font-medium text-label transition-colors duration-150 hover:border-accent peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-accent-strong aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus";
 
 /**
  * 44px pill. radio / checkbox wrap a visually hidden native input; toggle is a
@@ -80,14 +80,27 @@ export function ChipButton({
  * A row of chips. Default: one line that scrolls sideways, bleeding to the
  * screen edge. `wrap`: wraps onto more lines. `label` names the group.
  */
-export function ChipRow({ wrap, label, children }: { wrap?: boolean; label?: string; children: React.ReactNode }) {
+export function ChipRow({
+  wrap,
+  center,
+  label,
+  children,
+}: {
+  wrap?: boolean;
+  /** Centre a wrapping row (the home hero). */
+  center?: boolean;
+  label?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div
       role={label ? "group" : undefined}
       aria-label={label}
       className={
         wrap
-          ? "flex flex-wrap gap-2"
+          ? center
+            ? "flex flex-wrap justify-center gap-2"
+            : "flex flex-wrap gap-2"
           : // py-1.5 leaves room for the 3px + 2px-offset focus ring inside the scroller.
             "-mx-4 flex gap-2 overflow-x-auto px-4 py-1.5 [scrollbar-width:none]"
       }

@@ -299,9 +299,13 @@ RPCs are in `supabase/migrations/0001_bill_reports.sql`.
 
 - **Next.js 16 App Router, React 19, Tailwind v4, TypeScript strict.** Path alias
   `@/*` -> repo root.
-- **Design system ("Calm Ledger")**: `docs/design-system.md` is the spec — IA,
-  tokens, type scale, component recipes, page layouts, do-not-break list. Read
-  §3.3 and §5 before adding UI.
+- **Design system ("Calm Ledger" + the Dec 2026 MDsave-inspired refresh)**:
+  `docs/design-system.md` is the spec — IA, tokens, type scale, component
+  recipes, page layouts, do-not-break list. Read its "Visual refresh" section
+  first (white canvas, warm `surface-2` bands, blue accent, serif headings via
+  `.text-title*`/`.font-display` but never on `tabular-nums`, Menu sheet instead
+  of a tab bar), then §3.3 and §5 before adding UI. `npm run lint` also runs
+  `scripts/check-design.cjs` (no hex in TSX, no banned classes).
 - **Theming**: CSS custom properties in `app/globals.css`, surfaced through
   `@theme inline`, which starts with `--color-*: initial` — Tailwind's stock
   palette and the old `brand-*` / `ink-*` / `bg-background` / `bg-contrast`

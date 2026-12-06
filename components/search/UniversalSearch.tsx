@@ -33,12 +33,14 @@ import {
 
 // Recipes (docs/design-system.md §5.4 UniversalSearch, Combobox options).
 const FIELD =
-  "h-14 w-full rounded-control border border-control bg-surface pl-12 pr-12 text-body text-label placeholder:text-label-3 transition-colors duration-150 focus-visible:border-accent";
+  "h-14 w-full rounded-control border border-control bg-surface pl-12 pr-12 text-body text-label placeholder:text-label-3 transition-colors duration-150 hover:border-accent focus-visible:border-accent";
+// The home hero: taller, with the soft card shadow.
+const FIELD_HERO = "md:h-16 shadow-card";
 const POPOVER =
   "absolute inset-x-0 top-full z-50 mt-2 max-h-[min(60dvh,480px)] overflow-y-auto rounded-card bg-elevated py-2 shadow-pop";
 const OPTION = "flex min-h-14 cursor-pointer items-center gap-3 px-4 py-2 text-body text-label aria-selected:bg-fill";
 const CHIP =
-  "inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border border-control bg-surface px-4 text-callout font-medium text-label transition-colors duration-150 hover:bg-fill";
+  "inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-control border border-hairline bg-surface px-3.5 text-callout font-medium text-label transition-colors duration-150 hover:border-accent hover:text-accent";
 
 const ITEM_ICON: Record<Exclude<SearchItem["kind"], "page">, IconName> = {
   procedure: "clipboard",
@@ -75,6 +77,12 @@ export type UniversalSearchProps = {
   autoFocus?: boolean;
   /** Called after a result is chosen (the sheet closes itself). */
   onNavigate?: () => void;
+  /**
+   * The home hero: the page's H1 already says what the field is for, so the
+   * label is visually hidden (still the accessible name), the field is taller
+   * and the "Try:" chips are centred.
+   */
+  homeHero?: boolean;
 };
 
 /**
@@ -97,6 +105,7 @@ export function UniversalSearch({
   medicinesBrands,
   autoFocus,
   onNavigate,
+  homeHero,
 }: UniversalSearchProps) {
   const { t, dict, formatDate } = useTranslation();
   const announce = useAnnounce();
@@ -475,7 +484,7 @@ export function UniversalSearch({
   }
 
   const tryRow = (
-    <ChipRow wrap label={t("search.try")}>
+    <ChipRow wrap center={homeHero && !sheet} label={t("search.try")}>
       <span aria-hidden="true" className="inline-flex min-h-11 items-center text-callout text-label-2">
         {t("search.try")}
       </span>
@@ -544,7 +553,7 @@ export function UniversalSearch({
         if (!sheet && next && !e.currentTarget.contains(next)) setOpen(false);
       }}
     >
-      <label id={labelId} htmlFor={inputId} className={sheet ? "sr-only" : "mb-2 block text-headline text-label"}>
+      <label id={labelId} htmlFor={inputId} className={sheet || homeHero ? "sr-only" : "mb-2 block text-headline text-label"}>
         {label ?? t("search.label")}
       </label>
       <div ref={fieldRef} className="relative">
@@ -570,7 +579,7 @@ export function UniversalSearch({
             if (!sheet && !open && panelHasContent) setOpen(true);
           }}
           onKeyDown={onKeyDown}
-          className={cx(FIELD, !sheet && "shadow-card")}
+          className={cx(FIELD, !sheet && (homeHero ? FIELD_HERO : "shadow-card"))}
         />
         <Icon name="search" className="pointer-events-none absolute left-4 top-1/2 size-6 -translate-y-1/2 text-label-2" />
         {query && (

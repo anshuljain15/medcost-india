@@ -1,6 +1,6 @@
 import { cx } from "./href";
 
-/** Static card: no border, no shadow (shadows are for interactive cards only). */
+/** Static card: hairline border, no shadow (shadows are for interactive cards only). */
 export function Card({
   as: Tag = "div",
   className,
@@ -10,5 +10,5 @@ export function Card({
   className?: string;
   children: React.ReactNode;
 }) {
-  return <Tag className={cx("rounded-card bg-surface p-5 md:p-6", className)}>{children}</Tag>;
+  return <Tag className={cx("rounded-card border border-hairline bg-surface p-5 md:p-6", className)}>{children}</Tag>;
 }

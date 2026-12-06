@@ -4,7 +4,7 @@ import { NewTabNote } from "./NewTabNote";
 import { cx, isRoutable } from "./href";
 
 const CLASS =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-label transition-colors duration-150 hover:bg-fill";
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-control text-label transition-colors duration-150 hover:bg-surface-2 hover:text-accent";
 
 /**
  * 44px round icon control; `label` is its accessible name. With `href` it is a

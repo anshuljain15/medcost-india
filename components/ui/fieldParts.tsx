@@ -11,7 +11,7 @@ export type FieldBase = { id: string; label: React.ReactNode; hint?: React.React
  * type="search" draws a 44px IconButton instead.
  */
 export const INPUT_CLASS =
-  "h-14 w-full rounded-control border border-control bg-surface text-body text-label placeholder:text-label-3 transition-colors duration-150 focus-visible:border-accent aria-[invalid=true]:border-2 aria-[invalid=true]:border-danger-fg [&::-webkit-search-cancel-button]:appearance-none";
+  "h-13 w-full rounded-control border border-control bg-surface text-body text-label placeholder:text-label-3 transition-colors duration-150 hover:border-accent focus-visible:border-accent aria-[invalid=true]:border-2 aria-[invalid=true]:border-danger-fg [&::-webkit-search-cancel-button]:appearance-none";
 
 export const hintId = (id: string) => `${id}-hint`;
 export const errorId = (id: string) => `${id}-error`;

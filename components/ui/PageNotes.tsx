@@ -20,8 +20,8 @@ export function PageNotes({
 }) {
   const { t } = useTranslation();
   return (
-    <aside aria-labelledby="page-notes" className="mt-12 border-t border-hairline pt-6">
-      <h2 id="page-notes" className="text-headline text-label">
+    <aside aria-labelledby="page-notes" className="mt-16 border-t border-hairline pt-8">
+      <h2 id="page-notes" className="text-callout font-semibold text-label">
         {t("common.sourcesNotes")}
       </h2>
       <div className="mt-3 max-w-[65ch] space-y-3 text-footnote text-label-2">

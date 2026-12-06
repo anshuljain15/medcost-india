@@ -1,4 +1,4 @@
-# MedCost India: final redesign spec ("Calm Ledger")
+# MedCost India: design spec ("Calm Ledger", with the December 2026 visual refresh)
 
 This is the final spec. It starts from Proposal A, which had the best combined judge score (15/20). Ideas from B and C are added where they fit, and every judge must-fix is applied. Where the judges disagreed, §0.2 records the decision. Engineers can build pages in parallel once Phase 0 (§9.3) is merged.
 
@@ -15,11 +15,38 @@ I checked these facts in the repo while writing this spec:
 
 ---
 
+## Visual refresh, December 2026 (read this first)
+
+The site was re-skinned after a study of mdsave.com's design system, taken from its public CSS and JS theme object. MDsave reads as a real product because of a small, consistent system: serif headlines over a clean sans body, white pages with warm off-white bands, one confident blue, flat square-ish cards with a very soft shadow, and generous section spacing. We took that *system* only. Its logo, its licensed fonts (Aesthet Nova, Avenir), its copy and its images are not used.
+
+**This section overrides the rest of this document where they disagree.** `app/globals.css` is the source of truth for token values; the §3.1 listing below is historical.
+
+| Area | Now |
+|---|---|
+| Page | `--canvas` is white. `--surface-2` (`#f8f8f5`, warm off-white) is used for bands: the home hero, the footer and sunken panels. |
+| Text | `--label #2b2b29`, `--label-2 #4d4d4a` (≥7:1 on canvas and bands), `--label-3 #62625e` (≥4.5:1). |
+| Accent | MDsave-style blue, one step darker for AA on the warm band: `--accent #0466d6` (5.4:1 on white, 5.1:1 on `#f8f8f5`). `--accent-soft #eaf3fe`, `--accent-strong #034a9e`. The range band and map pins are blue. Dark mode accent is `#5aa2ff`. |
+| Dark | Warm near-black: canvas `#121211`, surface `#1a1a19`, elevated `#262624`. |
+| Shape | Radii are badge 4, thumb 4, control 6, card 8 and sheet 12. Buttons, chips and the language switch are 6px rectangles, not pills. |
+| Depth | `--elev-card: 0 1px 2px rgb(0 0 0/.03), 1px 5px 15px rgb(0 0 0/.05)`; hover `0 4px 12px rgb(0 0 0/.12)`. Static cards and lists have a 1px hairline border and no shadow. |
+| Type | Headings use **Source Serif 4** (500/600, `--font-serif`). Under `lang="hi"` they use **Noto Serif Devanagari** (500/600, `--font-deva-serif`, never preloaded). Body text stays in Inter. `.text-display/.text-title1/.text-title2/.text-title3` and `.font-display` get the serif automatically (`globals.css` base layer), except elements with `tabular-nums`: numbers always stay in Inter. Display is 38→56px and titles are weight 500. |
+| Header | White, 64px (72px from 1024px), always with a hairline. From 1024px it shows the logo (serif wordmark), the four section links (text links, active = semibold + accent underline), search (an icon until 1280px, then a field-shaped button) and the language switch. Below 1024px it shows the logo, the search icon, the language switch (from 640px) and a **Menu** button. |
+| Menu | `components/chrome/MenuSheet.tsx`, a `Sheet` (native dialog: focus trap, Escape, scrim). It holds the four sections (icon, name, a `menu.desc*` line), the tools (check quote, check bill, Jan Aushadhi stores, share a bill, how we get prices), then language and appearance. Any navigation closes it. |
+| Tab bar | **Removed.** `TabBar.tsx`, the `tab.*` keys, `nav.tabsLabel`, `SECTIONS[].tabKey` and the `[data-tabbar]` CSS are gone. `SECTIONS[].descKey` feeds the menu. |
+| Lists | `InsetGroup` is a flat bordered list (no grey canvas behind it) with full-width dividers. Its heading is `text-callout font-semibold text-label`, not indented. `ListRow` hovers to `surface-2` and has a smaller, quieter chevron. |
+| Buttons | Primary: solid blue. `tonal` is now the outlined secondary (white, `--control` border, accent border and text on hover). Fields are 52px with a `--control` border that turns accent on hover and focus. |
+| Provenance | `SourceNote` is one plain footnote line with no icon. `PageNotes` sits under a hairline with more space above it. Content and rules are unchanged: every price block is still followed by its SourceNote. |
+| Home | A warm hero band (centred serif H1 `home.title`, lead, a large search with a visually hidden label (`homeHero`), centred "Try:" chips). It is followed by four section cards with a coverage count, "How MedCost works" (3 numbered steps), "Popular searches" (test, surgery and medicine links chosen by slug in `app/page.tsx`, data names, never prices), "Check a quote or a bill" (3 TaskTiles) and "Where our prices come from" (the source names, coverage and a methodology link). The home page shows no prices, so it needs no SourceNote. |
+| Labels | `nav.treatment` is "Surgery & procedures" / "सर्जरी और इलाज". |
+| Checks | `npm run lint` also runs `scripts/check-design.cjs`, which automates the §9.2 hex and banned-class greps. |
+
+---
+
 ## 0. Decisions
 
 ### 0.1 At a glance
 1. **The site has Home plus three sections:** Treatment costs, Medicines and Hospitals. Every route belongs to one of them (§2.1).
-2. **Phones (<768px) get a 4-tab bottom bar:** Home · Treatment · Medicines · Hospitals, with labels always visible. There is no hamburger and no "More" tab. The language switch is always visible in the header.
+2. *(Superseded Dec 2026: phones now get a top Menu button and sheet; there is no tab bar.)* **Phones (<768px) get a 4-tab bottom bar:** Home · Treatment · Medicines · Hospitals, with labels always visible. There is no hamburger and no "More" tab. The language switch is always visible in the header.
 3. **Focus mode** applies to `/check-quote`, `/check-bill` and `/share-bill`. In focus mode there is no section nav and no tab bar. The header shows the service name, the language switch and a Close (X) button. Each screen has one sticky primary action.
 4. **Home holds only:** the H1, one sentence, one search field, 3 task tiles that link straight to the tools, one short link list, one quiet share row and a sources block.
 5. **The header has no filled button.** The theme control moves to the footer (Auto/Light/Dark, default Auto).
@@ -29,7 +56,7 @@ I checked these facts in the repo while writing this spec:
    - Red (`danger`) is only for form validation.
    - "Within", "below" and "unknown" verdicts are **neutral**: never teal (it looks tappable) and never green (it reads as approval).
    - Green (`success`) is only for confirmations: Same salt/strength/form, the share-done screen, the saving badge and the privacy lock.
-7. **The visual base is Apple-calm:** a grey canvas, white inset groups, hairlines, a solid header, **no blur**, no gradients, and no scale animation.
+7. *(Superseded Dec 2026: white canvas, bordered flat lists, serif headings; see the visual refresh section.)* **The visual base is Apple-calm:** a grey canvas, white inset groups, hairlines, a solid header, **no blur**, no gradients, and no scale animation.
 8. **Every price block follows one order:** exact figure first, then a lakh caption, then a **SourceNote** directly underneath (source · qualifier · date or "date not recorded" · How we get prices). Every content page also ends with a **Sources and notes** block.
 9. **It must be readable for older eyes:**
    - secondary text is at least 7:1 on canvas and surface
@@ -217,7 +244,7 @@ export function ariaCurrent(pathname: string, href: string, match: string[]): "p
 
 ## 3. Design tokens
 
-### 3.1 `app/globals.css` (full replacement, ready to paste)
+### 3.1 `app/globals.css` (historical listing; current values are in `app/globals.css` and the visual refresh section)
 ```css
 @import "tailwindcss";
 
@@ -565,7 +592,7 @@ Only weights 400, 500 and 600 are used. `font-bold`, `uppercase`, `tracking-*`, 
 | Source / date / caveat | `text-footnote text-label-2` |
 | Data text (names, addresses, compositions) | wrapped in `<DataText>` |
 
-Everything is left-aligned, including the home hero.
+Everything is left-aligned except the home page, whose hero and section titles are centred (Dec 2026 refresh).
 
 ---
 
@@ -812,30 +839,15 @@ The `PROCEDURE_GROUP` assignment covers all 61 slugs. Any unlisted slug defaults
 The fold is a 360×740 phone minus the 56px header and the 56px tab bar, which leaves about 628px (focus routes: about 684px minus the sticky bar). Each page lists: data split, above the fold, then, disclosures, deleted, and how must-keeps are presented.
 
 ### `/`: Home (`app/page.tsx` is a server component; `components/HomeView.tsx` is client)
-- **Data:** the server computes `{procedures: 61, hospitals: 2684, cities: 6, medicines: 1403}` from `getAllProcedures()`, `getAllHospitals()`, `getCities()` and `getAllMedicineGroups()`. It passes only those numbers. No `lib/data` import reaches the client, so the 1.45 MB hospitals chunk leaves the home bundle.
-- **Container:** `max-w-page`, content column `max-w-read`.
-- **Above the fold:**
-  1. H1 `text-display` "Was your hospital bill fair?" (`home.title`).
-  2. Lead `home.lead`.
-  3. `UniversalSearch variant="hero"` with the visible label `search.label`.
-  4. "Try:" chips.
-  5. The top of the first task tile.
-- **Then (December 2026 declutter: the four sections, then the checkers):**
-  1. `SectionHeader` `home.sectionsHeading`, then 4 TaskTiles, one per section (stacked; 2 across from 768px, 4 from 1024px):
-     - `clipboard` `home.tileTreatmentTitle` → `/procedures`; body `home.tileTreatmentBody` (names Bangalore)
-     - `flask` `home.tileTestsTitle` → `/tests`; body `home.tileTestsBody`
-     - `pill` `home.tileMedicinesTitle` → `/medicines`; body `home.tileMedicineBody`
-     - `hospital` `home.tileHospitalsTitle` → `/hospitals`; body `home.moreHospitalsSub`
-  2. InsetGroup `home.checkHeading` with 3 ListRows: `nav.checkQuote` (`home.tileQuoteBody`) → `/check-quote`; `nav.checkBill` (`home.tileBillBody`, PrivacyNote `home.actionPrivate`) → `/check-bill`; `home.ctaHeading` (`home.shareBody`) → `/share-bill`.
-  3. PageNotes (`market-prices`): `home.coverage` (tabular) and `home.sourcesLabel`.
-  - Jan Aushadhi stores, CGHS rates and methodology are no longer on home: they live in their section (`/medicines` tools tile, `/procedures` end link), search and the footer.
-- **Deleted:** eyebrow pill, `bg-gradient-to-b`, the centred hero, the Share action card, the `bg-contrast` band, `text-[#cbd5e1]` / `text-[#0f172a]`, the `"use client"` directive on the page, `ProcedureSearch.tsx`, `home.orSearch`.
-- **Must-keeps:**
-  - The Bangalore qualifier: search group label `search.groupTreatments` and tile 1 body.
-  - Ranges via MoneyRange in search rows, plus a dated source footer.
-  - The sources line and methodology link in PageNotes.
-  - The privacy line on tile 2.
-  - Links to `/check-quote`, `/check-bill` and `/share-bill`.
+- **Data:** the server passes counts (procedures, hospitals, cities, medicines, tests, test cities), the popular links (`PopularLink[]`, chosen by slug and skipped if a slug drops out of the data) and the Jan Aushadhi date. No `lib/data` rows reach the client.
+- **Layout (Dec 2026 refresh, MDsave order):**
+  1. Hero band (`bg-surface-2`, hairline under it, centred): H1 `text-display` `home.title`, lead `home.lead`, `UniversalSearch variant="hero" homeHero` (label visually hidden, field 64px from 768px), centred "Try:" chips.
+  2. `home.sectionsHeading` (centred `text-title1`), then 4 section cards (1 column, 2 from 640px, 4 from 1024px): icon in an accent-soft circle, serif title, one line, a tabular count (`home.countTreatment`, `home.countTests`, `home.countMedicines`, `home.moreHospitalsSub`).
+  3. `home.howHeading`: an `<ol>` of 3 steps (`home.step1..3Title/Body`) with numbered circles.
+  4. `home.popularHeading` + `home.popularLead`: a 3-column link list; each row is the data name (DataText) and a kind label (`home.kindTest/Surgery/Medicine`).
+  5. `home.checkHeading` + `home.checkLead`: 3 TaskTiles (check quote; check bill with the `home.actionPrivate` PrivacyNote; share a bill).
+  6. `home.sourcesHeading`: the source names (data text), `home.coverage` (tabular) and the `home.sourcesLink` link to `/methodology`.
+- **Must-keeps:** the Bangalore qualifier (tile 1 body and the search group label), the privacy line on check-bill, and links to `/check-quote`, `/check-bill`, `/share-bill` and `/methodology`.
 
 ### `/tests`: Lab test and scan prices (server page; client `components/TestListView.tsx`)
 - **Data:** slim rows `[slug, name, group, aliases, prices-per-city]` (each city `[low, high, listings]` or 0), the metro list and `getSourceDates().labs`.
@@ -1190,7 +1202,7 @@ The fold is a 360×740 phone minus the 56px header and the 56px tab bar, which l
 **SkipLink** (the first focusable element):
 `sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60] focus:inline-flex focus:min-h-12 focus:items-center focus:rounded-full focus:bg-elevated focus:px-5 focus:text-headline focus:text-label focus:shadow-pop` → `#main`, text `nav.skip`.
 
-**SiteHeader** (client; `usePathname()`; an IntersectionObserver on a 1px sentinel at the top of the body sets `data-scrolled`):
+**SiteHeader** (client; `usePathname()`). *Dec 2026: always-on hairline, 64/72px, nav from 1024px, Menu button below 1024px; the listing below is the earlier version.*
 ```
 <header id="site-header" data-scrolled class="sticky top-0 z-40 border-b border-transparent bg-canvas data-[scrolled=true]:border-hairline">
   <div class="mx-auto flex h-14 max-w-page items-center gap-2 px-4 md:px-6">
@@ -1216,13 +1228,7 @@ The fold is a 360×740 phone minus the 56px header and the 56px tab bar, which l
   - no nav, no search
 - **Deleted:** the Share pill, ThemeToggle, the hamburger and mobile menu, `bg-surface/95 backdrop-blur`, English `aria-label`s.
 
-**TabBar** (client; rendered only outside FOCUS_ROUTES):
-```
-<nav aria-label={t('nav.tabsLabel')} data-tabbar class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-hairline bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
-  4 × <Link aria-current data-active class="flex min-h-14 flex-col items-center justify-center gap-0.5 text-caption text-label-2 data-active:text-accent">
-        <Icon name class="size-6"/><span>{t(tabKey)}</span>
-```
-Tabs: Home (`home`) · Treatment (`clipboard`) · Medicines (`pill`) · Hospitals (`hospital`). The active tab gets the accent colour **and** `aria-current`, not colour alone, because the active label is also semibold through `text-caption` weight plus the current state.
+**TabBar:** removed in the December 2026 refresh. Phones use the header's Menu button and `MenuSheet` (see the visual refresh section).
 
 **SiteFooter** (`id="site-footer"`):
 ```
@@ -1643,7 +1649,7 @@ const _hiHasEn: typeof translations.en = translations.hi; const _enHasHi: typeof
    - the dialog traps focus
    - the verdict is announced
    - every price block is followed by a SourceNote
-   - the tab bar hides while typing
+   - the Menu sheet opens from the header below 1024px, traps focus and closes on Escape, on a scrim tap and on navigation
    - the Android back button steps back through share-bill questions
    - a returning Hindi user sees no English flash, and content is never hidden longer than 600ms
    - an English session downloads no Devanagari font file (check the Network panel)

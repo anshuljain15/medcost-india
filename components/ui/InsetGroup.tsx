@@ -1,6 +1,6 @@
 /**
- * White inset list on the grey canvas. Children are <ListRow>s (each an <li>).
- * Static groups get no shadow and no border. Pass `headingId` to name the
+ * A flat bordered list: white, hairline border, full-width dividers. Children
+ * are <ListRow>s (each an <li>). No shadow (shadows are for interactive cards). Pass `headingId` to name the
  * section by its heading.
  */
 export function InsetGroup({
@@ -17,12 +17,12 @@ export function InsetGroup({
   return (
     <section aria-labelledby={heading && headingId ? headingId : undefined}>
       {heading && (
-        <h2 id={headingId} className="px-4 pb-2 text-footnote font-semibold text-label-2">
+        <h2 id={headingId} className="pb-2 text-callout font-semibold text-label">
           {heading}
         </h2>
       )}
-      <ul className="overflow-hidden rounded-card bg-surface">{children}</ul>
-      {footer && <div className="px-4 pt-2 text-footnote text-label-2">{footer}</div>}
+      <ul className="overflow-hidden rounded-card border border-hairline bg-surface">{children}</ul>
+      {footer && <div className="pt-2 text-footnote text-label-2">{footer}</div>}
     </section>
   );
 }

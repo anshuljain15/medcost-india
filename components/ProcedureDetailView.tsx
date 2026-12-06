@@ -136,7 +136,7 @@ export default function ProcedureDetailView({
       </Card>
 
       {(n === 0 || !cghsReference) && (
-        <div className="mt-3 space-y-2 px-4 text-footnote text-label-2">
+        <div className="mt-3 space-y-2 text-footnote text-label-2">
           {n === 0 && <p>{t("procedure.noHospitalData")}</p>}
           {/* No confident match is a real, visible state, never a guessed figure. */}
           {!cghsReference && (
@@ -184,7 +184,7 @@ export default function ProcedureDetailView({
                 </Disclosure>
               </div>
             )}
-            {anyUnlinked && <p className="px-4 pt-2 text-footnote text-label-2">{t("procedure.unlinkedNote")}</p>}
+            {anyUnlinked && <p className="pt-2 text-footnote text-label-2">{t("procedure.unlinkedNote")}</p>}
             <SourceNote
               source="HexaHealth"
               href={sourceUrl}

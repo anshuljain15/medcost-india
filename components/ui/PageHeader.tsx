@@ -18,12 +18,12 @@ export function PageHeader({
   display?: boolean;
 }) {
   return (
-    <div className="mb-8 md:mb-10">
+    <div className="mb-8 md:mb-12">
       {back && <BackLink href={back.href} label={back.label} prefetch={back.prefetch} />}
       <h1 className={display ? "text-display text-label text-balance" : "text-title1 text-label text-balance"}>
         {title}
       </h1>
-      {lead && <p className="mt-3 max-w-[60ch] text-lead text-label-2">{lead}</p>}
+      {lead && <p className="mt-4 max-w-[60ch] text-lead text-label-2">{lead}</p>}
       {meta && <p className="mt-2 text-callout text-label-2">{meta}</p>}
       {children && <div className="mt-4">{children}</div>}
     </div>

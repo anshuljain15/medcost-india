@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/ui/Icon";
 
 // The site's four sections and its focus routes, shared by the header, the
-// tab bar, the footer and the 404 page (design spec §2.1, §2.5, §2.8). Labels
+// menu sheet, the footer and the 404 page (design spec §2.1, §2.5, §2.8). Labels
 // are translation keys; every href is a plain path (next/link adds basePath).
 
 export type SectionKey = "treatment" | "tests" | "medicines" | "hospitals";
@@ -10,18 +10,19 @@ export const SECTIONS: {
   key: SectionKey;
   href: string;
   navKey: string;
-  tabKey: string;
+  /** One line under the section name in the phone menu. */
+  descKey: string;
   icon: IconName;
   match: string[];
 }[] = [
-  { key: "treatment", href: "/procedures", navKey: "nav.treatment", tabKey: "tab.treatment", icon: "clipboard", match: ["/procedures", "/check-quote", "/rates"] },
-  { key: "tests", href: "/tests", navKey: "nav.tests", tabKey: "tab.tests", icon: "flask", match: ["/tests"] },
-  { key: "medicines", href: "/medicines", navKey: "nav.medicines", tabKey: "tab.medicines", icon: "pill", match: ["/medicines", "/check-bill", "/kendras"] },
-  { key: "hospitals", href: "/hospitals", navKey: "nav.hospitals", tabKey: "tab.hospitals", icon: "hospital", match: ["/hospitals"] },
+  { key: "treatment", href: "/procedures", navKey: "nav.treatment", descKey: "menu.descTreatment", icon: "clipboard", match: ["/procedures", "/check-quote", "/rates"] },
+  { key: "tests", href: "/tests", navKey: "nav.tests", descKey: "menu.descTests", icon: "flask", match: ["/tests"] },
+  { key: "medicines", href: "/medicines", navKey: "nav.medicines", descKey: "menu.descMedicines", icon: "pill", match: ["/medicines", "/check-bill", "/kendras"] },
+  { key: "hospitals", href: "/hospitals", navKey: "nav.hospitals", descKey: "menu.descHospitals", icon: "hospital", match: ["/hospitals"] },
 ];
 
 /**
- * Focus mode: no section nav, search or tab bar; the header shows the service
+ * Focus mode: no section nav, search or menu; the header shows the service
  * name and a Close (X). Below 768px the header has about 130px for the name
  * (after the logo mark, language pill and Close), so it shows `phoneKey`, a
  * two-word name; the full `serviceKey` shows from 768px. The H1 under the

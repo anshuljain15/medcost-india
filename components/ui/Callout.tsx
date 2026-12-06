@@ -4,7 +4,7 @@ import { cx } from "./href";
 type Tone = "info" | "warn" | "danger";
 
 const TONE: Record<Tone, { box: string; icon: string; defaultIcon: IconName }> = {
-  info: { box: "bg-fill text-label", icon: "text-label-2", defaultIcon: "info" },
+  info: { box: "border border-hairline bg-surface-2 text-label", icon: "text-label-2", defaultIcon: "info" },
   warn: { box: "bg-warn-bg text-warn-fg", icon: "text-warn-icon", defaultIcon: "alert" },
   danger: { box: "bg-danger-bg text-danger-fg", icon: "", defaultIcon: "alert" },
 };

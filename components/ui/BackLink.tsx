@@ -20,7 +20,7 @@ export function BackLink({ href, label, prefetch = true }: { href: string; label
   const template = t("nav.backTo", { page: MARK });
   const [before, after = ""] = template.includes(MARK) ? template.split(MARK) : ["", ""];
   const className =
-    "-ml-2 mb-2 inline-flex min-h-11 items-center gap-1 rounded-control px-2 text-callout font-medium text-accent hover:bg-fill";
+    "-ml-2 mb-3 inline-flex min-h-11 items-center gap-1 rounded-control px-2 text-callout font-medium text-label-2 hover:text-accent";
   const content = (
     <>
       <Icon name="chevron-left" className="size-5 shrink-0" />

@@ -8,7 +8,7 @@
     "prebuild": "node scripts/build-search-index.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint && node scripts/check-design.cjs"
   },
   "dependencies": {
     "maplibre-gl": "^5.24.0",

@@ -26,7 +26,7 @@ export function Disclosure({
     <details
       id={id}
       open={defaultOpen}
-      className={cx("group", variant === "card" ? "rounded-card bg-surface" : "border-t border-hairline")}
+      className={cx("group", variant === "card" ? "rounded-card border border-hairline bg-surface" : "border-t border-hairline")}
     >
       <summary
         className={cx(

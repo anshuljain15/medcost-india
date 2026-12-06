@@ -762,7 +762,7 @@ export default function ShareBillView({ cities }: { cities: string[] }) {
             <ListRow leading="users" title={t("share.promiseNoName")} />
             <ListRow leading="hospital" title={t("share.promiseHospital")} />
           </InsetGroup>
-          {BILL_SHARING_ENABLED && <p className="mt-3 px-4 text-footnote text-label-2">{t("share.duration")}</p>}
+          {BILL_SHARING_ENABLED && <p className="mt-3 text-footnote text-label-2">{t("share.duration")}</p>}
 
           {BILL_SHARING_ENABLED ? (
             <StickyActionBar>

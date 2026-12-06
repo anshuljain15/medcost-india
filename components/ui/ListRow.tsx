@@ -75,13 +75,13 @@ export function ListRow({
           )}
         </>
       )}
-      {linked && <Icon name={external ? "external" : "chevron-right"} className="size-5 shrink-0 text-label-3" />}
+      {linked && <Icon name={external ? "external" : "chevron-right"} className="size-4 shrink-0 text-label-3" />}
     </>
   );
 
   const innerClass = cx(
     "flex min-h-14 items-center gap-3 px-4 py-3",
-    linked && "transition-colors duration-150 hover:bg-fill focus-visible:outline-offset-[-3px]"
+    linked && "transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-offset-[-3px]"
   );
 
   let inner: React.ReactNode;
@@ -120,10 +120,7 @@ export function ListRow({
 
   return (
     <li
-      className={cx(
-        "relative after:absolute after:bottom-0 after:right-0 after:h-px after:bg-hairline last:after:hidden",
-        leading ? "after:left-14" : "after:left-4"
-      )}
+      className="relative after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-hairline last:after:hidden"
     >
       {inner}
     </li>

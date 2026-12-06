@@ -15,7 +15,7 @@ export function LanguageSwitch() {
     <button
       type="button"
       onClick={() => setLocale(other)}
-      className="inline-flex min-h-11 items-center rounded-full bg-fill px-4 text-callout font-semibold text-label transition-colors duration-150 hover:bg-accent-soft hover:text-accent-strong"
+      className="inline-flex min-h-11 items-center rounded-control border border-hairline bg-surface px-3.5 text-callout font-semibold text-label transition-colors duration-150 hover:border-accent hover:text-accent"
     >
       <span className="sr-only">{t("nav.languageSwitch")} </span>
       <span lang={other}>{name}</span>

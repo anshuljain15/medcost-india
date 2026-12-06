@@ -346,7 +346,7 @@ export default function QuoteCheckView({
 
         {/* Missing data stays a visible state, as quiet lines rather than cards. */}
         {(assessment.hospitalsCompared === 0 || !cghs) && (
-          <div className="space-y-2 px-4 text-footnote text-label-2">
+          <div className="space-y-2 text-footnote text-label-2">
             {assessment.hospitalsCompared === 0 && <p>{t("quote.hospitalsNone")}</p>}
             {!cghs && (
               <p>

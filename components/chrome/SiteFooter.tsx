@@ -31,8 +31,8 @@ type FooterLink = { href: string; label: React.ReactNode; external?: boolean };
 function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div>
-      <h2 className="text-footnote font-semibold text-label">{title}</h2>
-      <ul className="mt-1">
+      <h2 className="text-callout font-semibold text-label">{title}</h2>
+      <ul className="mt-2">
         {links.map((link) => (
           <li key={link.href}>
             {link.external ? (
@@ -102,14 +102,14 @@ export default function SiteFooter() {
   }
 
   return (
-    <footer id="site-footer" className="mt-16 border-t border-hairline bg-canvas">
-      <div className="mx-auto max-w-page px-4 py-10 text-callout text-label-2 md:px-6">
+    <footer id="site-footer" className="mt-16 border-t border-hairline bg-surface-2">
+      <div className="mx-auto max-w-page px-4 py-12 text-callout text-label-2 md:px-6 md:py-16">
         <div className="flex">
           <Logo />
         </div>
         <p className="mt-3 max-w-[52ch]">{t("footer.tagline")}</p>
 
-        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
           <FooterColumn
             title={t("footer.colTreatment")}
             links={[

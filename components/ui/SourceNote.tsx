@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
-import { Icon } from "./Icon";
 import { ExtLink, InlineLink } from "./InlineLink";
 
 /** Section ids on /methodology. */
@@ -29,7 +28,7 @@ export type MethodAnchor =
  * `dateKind="snapshot"` is for a dataset that is a dated snapshot rather than
  * a list we downloaded on that date (the Kaggle brand MRPs, "Nov 2022
  * snapshot"): "retrieved Nov 2022" would be false there.
- * `compact` (search footers) drops the icon and the methodology link.
+ * One quiet line, no icon. `compact` (search footers) drops the methodology link.
  */
 export function SourceNote({
   source,
@@ -50,8 +49,7 @@ export function SourceNote({
 }) {
   const { t, formatDate } = useTranslation();
   return (
-    <p className="mt-3 flex gap-1.5 text-footnote text-label-2">
-      {!compact && <Icon name="source" className="mt-0.5 size-4 shrink-0" />}
+    <p className="mt-3 text-footnote text-label-2">
       <span className="min-w-0">
         {t("source.label")} {href ? <ExtLink href={href}>{source}</ExtLink> : source}
         {qualifier && ` · ${qualifier}`}

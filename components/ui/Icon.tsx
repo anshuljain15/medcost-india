@@ -51,9 +51,18 @@ export type IconName =
   | "trash"
   | "external"
   | "star"
-  | "flask";
+  | "flask"
+  | "menu";
 
 const PATHS: Record<IconName, React.ReactNode> = {
+  // lucide: menu (the phone header's menu button)
+  menu: (
+    <>
+      <path d="M4 6h16" />
+      <path d="M4 12h16" />
+      <path d="M4 18h16" />
+    </>
+  ),
   // lucide: flask-conical (lab tests and scans)
   flask: (
     <>

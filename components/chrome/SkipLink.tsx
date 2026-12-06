@@ -8,7 +8,7 @@ export default function SkipLink() {
   return (
     <a
       href="#main"
-      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60] focus:inline-flex focus:min-h-12 focus:items-center focus:rounded-full focus:bg-elevated focus:px-5 focus:text-headline focus:text-label focus:shadow-pop"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60] focus:inline-flex focus:min-h-12 focus:items-center focus:rounded-control focus:bg-elevated focus:px-5 focus:text-headline focus:text-label focus:shadow-pop"
     >
       {t("nav.skip")}
     </a>

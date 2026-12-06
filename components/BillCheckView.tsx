@@ -116,7 +116,7 @@ const BADGE_ICON: Record<Line, IconName> = {
  * instead of pushing a 360px page sideways.
  */
 const MATCH_CHIP =
-  "inline-flex min-h-11 min-w-0 max-w-full shrink-0 cursor-pointer items-center rounded-full border border-control bg-surface px-4 py-2 text-left text-callout font-medium text-label transition-colors duration-150 hover:bg-fill";
+  "inline-flex min-h-11 min-w-0 max-w-full shrink-0 cursor-pointer items-center rounded-control border border-control bg-surface px-3.5 py-2 text-left text-callout font-medium text-label transition-colors duration-150 hover:border-accent";
 
 /** Stand-in for one placeholder, so a translated sentence can carry a link. */
 const MARK = "\u0000";

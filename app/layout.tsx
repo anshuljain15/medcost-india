@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Devanagari } from "next/font/google";
+import { Inter, Noto_Sans_Devanagari, Noto_Serif_Devanagari, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider, NO_FLASH_THEME_SCRIPT } from "@/lib/theme/ThemeProvider";
 import { LanguageProvider, NO_FLASH_LOCALE_SCRIPT } from "@/lib/i18n/LanguageProvider";
@@ -8,7 +8,6 @@ import { LiveRegionProvider } from "@/components/ui/LiveRegion";
 import SkipLink from "@/components/chrome/SkipLink";
 import SiteHeader from "@/components/chrome/SiteHeader";
 import SiteFooter from "@/components/chrome/SiteFooter";
-import TabBar from "@/components/chrome/TabBar";
 
 // Only "latin" is preloaded. The rupee sign (U+20B9) lives in the latin-ext
 // face, which next/font still declares (all of Inter's faces are emitted,
@@ -21,6 +20,18 @@ const deva = Noto_Sans_Devanagari({
   subsets: ["devanagari"],
   weight: ["400", "600"],
   variable: "--font-deva",
+  display: "swap",
+  preload: false,
+});
+// Headings only (globals.css: .text-display / .text-title* and .font-display).
+// Prices and data stay in Inter's tabular figures.
+const serif = Source_Serif_4({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-serif", display: "swap" });
+// The Hindi heading face: like --font-deva, it joins the heading stack only
+// under html:lang(hi) and is never preloaded.
+const devaSerif = Noto_Serif_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["500", "600"],
+  variable: "--font-deva-serif",
   display: "swap",
   preload: false,
 });
@@ -40,8 +51,8 @@ export const viewport: Viewport = {
   // and ThemeProvider put a theme-color meta for the theme actually shown
   // ahead of these, so an in-app Light/Dark choice also colours the browser bar.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#121211" },
   ],
 };
 
@@ -53,7 +64,7 @@ export default function RootLayout({
   const medicinesMeta = getMedicinesMeta();
   return (
     // The font variables sit on <html> so --font-stack resolves at :root.
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${deva.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${deva.variable} ${serif.variable} ${devaSerif.variable}`}>
       <body className="flex min-h-dvh flex-col bg-canvas font-sans text-label antialiased">
         {/* Two tags, never `A + B`: both constants live in "use client"
             modules, so in this server component they are client-reference
@@ -76,7 +87,6 @@ export default function RootLayout({
                 {children}
               </main>
               <SiteFooter />
-              <TabBar />
             </LiveRegionProvider>
           </LanguageProvider>
         </ThemeProvider>
