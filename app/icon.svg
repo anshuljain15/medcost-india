@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
   <!-- MedCost logo mark: accent square with the accent-fg rupee sign and a small plus.
        Same shape as components/chrome/Logo.tsx; colours are the light-theme accent / accent-fg. -->
-  <rect width="32" height="32" rx="7" fill="#0466d6"/>
+  <rect width="32" height="32" rx="7" fill="#0e6b66"/>
   <g transform="translate(5 5.5) scale(.86)" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/>
   </g>
-  <path d="M25 4.5v5M22.5 7h5" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+  <path d="M25 4.5v5M22.5 7h5" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
 </svg>

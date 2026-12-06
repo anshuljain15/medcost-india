@@ -56,8 +56,10 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
 }
 
 /**
- * Site footer (§2.6, §7): logo + the tagline promise, four link columns that
- * reach all 14 routes, the Appearance switch and the fine print. Focus routes
+ * Site footer (§2.6, §7): a deep-teal band (.on-inverse re-points the role
+ * tokens, so its links and the Appearance switch need no special classes) with
+ * the logo, the tagline promise, five link columns that reach all 14 routes,
+ * then the fine print beside the Appearance switch. Focus routes
  * get one slim block: the fine print and "How we get prices".
  */
 export default function SiteFooter() {
@@ -102,7 +104,7 @@ export default function SiteFooter() {
   }
 
   return (
-    <footer id="site-footer" className="mt-16 border-t border-hairline bg-surface-2">
+    <footer id="site-footer" className="on-inverse mt-16">
       <div className="mx-auto max-w-page px-4 py-12 text-callout text-label-2 md:px-6 md:py-16">
         <div className="flex">
           <Logo />
@@ -154,11 +156,12 @@ export default function SiteFooter() {
           />
         </div>
 
-        <div className="mt-8 max-w-xs">
-          <ThemeSwitch />
+        <div className="mt-10 flex flex-col gap-6 border-t border-hairline pt-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-2 text-footnote">{finePrint}</div>
+          <div className="w-full max-w-xs shrink-0">
+            <ThemeSwitch />
+          </div>
         </div>
-
-        <div className="mt-8 space-y-2 border-t border-hairline pt-6 text-footnote">{finePrint}</div>
       </div>
     </footer>
   );

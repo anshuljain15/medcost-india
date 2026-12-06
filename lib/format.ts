@@ -191,3 +191,16 @@ export function cleanCode(s: string | null): string | null {
   const code = s.trim().replace(/\.0+$/, "");
   return code === "" ? null : code;
 }
+
+/**
+ * "Manipal Hospital, Old Airport Road, Bangalore" → { name: "Manipal Hospital",
+ * area: "Old Airport Road" }. The trailing ", Bangalore" (every procedure price
+ * is a Bangalore price) is dropped; any other city stays in the area, so a
+ * Mumbai row still says Mumbai. A name with no comma has no area.
+ */
+export function splitHospitalName(full: string): { name: string; area: string | null } {
+  const parts = full.split(",").map((s) => s.trim()).filter(Boolean);
+  if (parts.length > 1 && /^(bangalore|bengaluru)$/i.test(parts[parts.length - 1])) parts.pop();
+  const [name = full.trim(), ...rest] = parts;
+  return { name, area: rest.length ? rest.join(", ") : null };
+}

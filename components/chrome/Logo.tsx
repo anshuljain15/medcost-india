@@ -4,25 +4,25 @@ import Link from "next/link";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 
 /**
- * The logo mark (§5.2, Dec 2026): a 28px rounded accent square with the
+ * The logo mark (§5.2, Dec 2026): a 36px rounded accent square with the
  * accent-fg rupee sign and a small plus at its shoulder (price first, medical
  * second). Same geometry as app/icon.svg.
  */
 function LogoMark() {
   return (
-    <span className="grid size-7 shrink-0 place-items-center rounded-control bg-accent text-accent-fg">
+    <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-accent text-accent-fg">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 32 32"
-        width={28}
-        height={28}
+        width={32}
+        height={32}
         fill="none"
         stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
         focusable="false"
-        className="size-7"
+        className="size-8"
       >
         <g transform="translate(5 5.5) scale(.86)" strokeWidth={2.6}>
           <path d="M6 3h12" />
@@ -38,7 +38,7 @@ function LogoMark() {
 }
 
 /**
- * Home link: mark + "MedCost India" (wordmark in the heading serif). The accessible name is nav.homeLink, so
+ * Home link: mark + "MedCost India" (wordmark in Plus Jakarta Sans 800, "India" in accent). The accessible name is nav.homeLink, so
  * the wordmark itself is aria-hidden. `compact` (focus mode) shows the
  * wordmark only from 768px.
  */
@@ -51,8 +51,8 @@ export default function Logo({ compact = false }: { compact?: boolean }) {
       className="-ml-1 flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-control px-1 text-label"
     >
       <LogoMark />
-      <span aria-hidden="true" translate="no" className={compact ? "hidden font-display text-title3 md:inline" : "font-display text-title3"}>
-        MedCost <span className="font-normal text-label-2">India</span>
+      <span aria-hidden="true" translate="no" className={compact ? "hidden font-display text-[1.25rem] font-extrabold leading-none md:inline" : "font-display text-[1.25rem] font-extrabold leading-none"}>
+        MedCost<span className="text-accent"> India</span>
       </span>
     </Link>
   );

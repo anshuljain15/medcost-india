@@ -5,7 +5,7 @@ import { cx } from "./href";
 // composition offered on /check-bill) wraps inside the chip instead of
 // pushing the page sideways; one-line chips stay at the 44px min-h-11.
 const CHIP =
-  "inline-flex min-h-11 min-w-0 max-w-full cursor-pointer items-center gap-1.5 rounded-control border border-control bg-surface px-3.5 py-2 text-left text-callout font-medium text-label transition-colors duration-150 hover:border-accent peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-accent-strong aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus";
+  "inline-flex min-h-11 min-w-0 max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-control bg-surface px-3.5 py-2 text-left text-callout font-medium text-label transition-colors duration-150 hover:border-accent peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-accent-strong aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus";
 
 /**
  * 44px pill. radio / checkbox wrap a visually hidden native input; toggle is a

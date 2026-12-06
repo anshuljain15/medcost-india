@@ -83,6 +83,19 @@ export type UniversalSearchProps = {
    * and the "Try:" chips are centred.
    */
   homeHero?: boolean;
+  /** Search one section only (the home hero's tabs): its rows link to `testHref(slug)` for tests. */
+  testHref?: (slug: string) => string;
+  /** With scope "hospitals": only this city's hospitals (a city slug). */
+  hospitalCity?: string | null;
+  /**
+   * The home hero's search card: a submit button after the field (and after
+   * `beside`, e.g. a city select). It opens the first result, or `fallbackHref`
+   * when nothing is typed or found.
+   */
+  submit?: { label: string; fallbackHref: string };
+  beside?: React.ReactNode;
+  /** Hide the "Try:" chips (the home hero has its own). */
+  hideTry?: boolean;
 };
 
 /**
@@ -106,6 +119,11 @@ export function UniversalSearch({
   autoFocus,
   onNavigate,
   homeHero,
+  testHref,
+  hospitalCity,
+  submit,
+  beside,
+  hideTry,
 }: UniversalSearchProps) {
   const { t, dict, formatDate } = useTranslation();
   const announce = useAnnounce();
@@ -142,17 +160,23 @@ export function UniversalSearch({
   const hasQuery = q !== null;
   const isPin = PIN_RE.test(raw);
 
+  // Which indexes this scope reads (the home hero's tabs narrow it to one section).
+  const needsProcedures = scope === "all" || scope === "treatment" || scope === "test";
+  const needsHospitals = scope === "all" || scope === "hospitals";
+  const medScope = scope === "all" || scope === "medicine";
+  const tryChips = scope === "all" && !hideTry;
+
   const medEligible =
-    scope === "all" && !isPin && medicineKey(raw).replace(/ /g, "").length >= MIN_QUERY_LENGTH;
+    medScope && !isPin && medicineKey(raw).replace(/ /g, "").length >= MIN_QUERY_LENGTH;
   const medHits = medEligible && med !== null && med.query === raw ? med.hits : null;
   const medPending = medEligible && medHits === null;
 
   const pages = useMemo(() => preparePages((key) => t(key)), [t]);
 
   const groups: SearchGroup[] = useMemo(() => {
-    if (!q) return scope === "all" ? emptyStateGroups() : [];
-    return buildGroups({ q, raw, scope, procedures, hospitals, pages, medicines: medHits });
-  }, [q, raw, scope, procedures, hospitals, pages, medHits]);
+    if (!q) return scope === "all" && !hideTry ? emptyStateGroups() : [];
+    return buildGroups({ q, raw, scope, procedures, hospitals, pages, medicines: medHits, testHref, hospitalCity });
+  }, [q, raw, scope, procedures, hospitals, pages, medHits, hideTry, testHref, hospitalCity]);
 
   const flat = groups.flatMap((g) => g.items);
   const indexOf = new Map(flat.map((item, i) => [item.key, i]));
@@ -160,13 +184,13 @@ export function UniversalSearch({
   let activeIndex = activeKey === null ? -1 : (indexOf.get(activeKey) ?? -1);
   if (activeIndex < 0 && autoFirst && hasQuery && flat.length > 0) activeIndex = 0;
 
-  const indexLoading = (scope === "all" && procedures === null) || hospitals === null;
+  const indexLoading = (needsProcedures && procedures === null) || (needsHospitals && hospitals === null);
   const showSkeleton = hasQuery && flat.length === 0 && (indexLoading || medPending);
   const settled = hasQuery && !indexLoading && !medPending;
   const showNone = settled && flat.length === 0;
-  const showMedicinesMin = showNone && scope === "all" && !isPin && !medEligible;
-  const showTry = scope === "all" && !hasQuery;
-  const panelHasContent = scope === "all" || hasQuery;
+  const showMedicinesMin = showNone && medScope && !isPin && !medEligible;
+  const showTry = tryChips && !hasQuery;
+  const panelHasContent = (scope === "all" && !hideTry) || hasQuery;
   const panelVisible = sheet || (open && panelHasContent);
   const expanded = panelVisible && flat.length > 0;
   const activeOptionId = expanded && activeIndex >= 0 ? optionId(activeIndex) : undefined;
@@ -227,14 +251,14 @@ export function UniversalSearch({
   /** Fetch the indexes on first focus (cached for the session; retried if a fetch failed). */
   function ensureIndexes() {
     const busy = inflight.current;
-    if (scope === "all" && (procedures === null || procedures.rows.length === 0) && !busy.procedures) {
+    if (needsProcedures && (procedures === null || procedures.rows.length === 0) && !busy.procedures) {
       busy.procedures = true;
       void loadProcedureIndex().then((idx) => {
         busy.procedures = false;
         setProcedures(prepareProcedures(idx));
       });
     }
-    if ((hospitals === null || hospitals.rows.length === 0) && !busy.hospitals) {
+    if (needsHospitals && (hospitals === null || hospitals.rows.length === 0) && !busy.hospitals) {
       busy.hospitals = true;
       void loadHospitalIndex().then((idx) => {
         busy.hospitals = false;
@@ -246,7 +270,7 @@ export function UniversalSearch({
   function onFocus() {
     ensureIndexes();
     if (sheet) return;
-    if (scope === "all" || query.trim()) setOpen(true);
+    if (panelHasContent) setOpen(true);
     // Below 768px: put the field under the header so results fill the space
     // above the keyboard (scroll-padding-top does the offset).
     if (window.matchMedia("(max-width: 47.99rem)").matches) {
@@ -259,7 +283,7 @@ export function UniversalSearch({
     setActiveKey(null);
     setAutoFirst(text.trim() !== "");
     setKeyboardNav(false);
-    if (!sheet) setOpen(scope === "all" || text.trim() !== "");
+    if (!sheet) setOpen((scope === "all" && !hideTry) || text.trim() !== "");
   }
 
   function clear() {
@@ -556,7 +580,8 @@ export function UniversalSearch({
       <label id={labelId} htmlFor={inputId} className={sheet || homeHero ? "sr-only" : "mb-2 block text-headline text-label"}>
         {label ?? t("search.label")}
       </label>
-      <div ref={fieldRef} className="relative">
+      <div className={submit ? "flex flex-col gap-2 md:flex-row" : undefined}>
+      <div ref={fieldRef} className={cx("relative", submit && "min-w-0 md:flex-[3_1_16rem]")}>
         <input
           ref={inputRef}
           id={inputId}
@@ -572,6 +597,7 @@ export function UniversalSearch({
           spellCheck={false}
           enterKeyHint="search"
           placeholder={placeholder ?? (scope === "all" ? t("search.placeholder") : undefined)}
+          onPointerEnter={submit ? ensureIndexes : undefined}
           value={query}
           onChange={(e) => setText(e.target.value)}
           onFocus={onFocus}
@@ -596,8 +622,24 @@ export function UniversalSearch({
           </div>
         )}
       </div>
+      {beside}
+      {submit && (
+        <button
+          type="button"
+          onClick={() => {
+            const first = hasQuery ? flat.find((item) => item.kind !== "seeAllMedicines") : undefined;
+            router.push(first ? first.href : submit.fallbackHref);
+            finish();
+          }}
+          className="mc-press inline-flex min-h-14 shrink-0 items-center justify-center gap-2 rounded-control bg-accent px-7 text-body font-semibold text-accent-fg transition-colors duration-150 hover:bg-accent-hover md:min-h-16"
+        >
+          {submit.label}
+          <Icon name="arrow-right" className="mc-nudge size-5" />
+        </button>
+      )}
+      </div>
       {/* Hero: the "Try:" chips sit under the field until the popover (which repeats them) covers it. */}
-      {!sheet && scope === "all" && !query.trim() && (
+      {!sheet && tryChips && !query.trim() && (
         <div className={cx("mt-3", panelVisible && "invisible")}>{tryRow}</div>
       )}
       {sheet && (

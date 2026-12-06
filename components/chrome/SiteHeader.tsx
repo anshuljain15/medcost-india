@@ -12,6 +12,7 @@ import { SECTIONS, ariaCurrent, focusRouteFor, hasHeroSearch } from "@/lib/nav";
 import type { MedicinesMeta } from "@/lib/types";
 import { loadHospitalIndex, loadProcedureIndex } from "@/lib/staticData";
 import Logo from "./Logo";
+import UtilityBar from "./UtilityBar";
 
 // The search sheet and its index code load on first open only; so does the menu.
 const SearchSheet = dynamic(() => import("./SearchSheet"), { ssr: false });
@@ -28,12 +29,12 @@ function prefetchSearch() {
 // underlined in accent (never colour alone). Text decoration is remapped, not
 // removed, in forced-colors mode.
 const NAV_LINK =
-  "inline-flex min-h-11 items-center whitespace-nowrap rounded-control px-3 text-callout font-medium text-label-2 transition-colors duration-150 hover:text-accent data-active:font-semibold data-active:text-label data-active:underline data-active:decoration-accent data-active:decoration-2 data-active:underline-offset-[10px]";
+  "inline-flex min-h-11 items-center whitespace-nowrap rounded-control px-3 text-callout font-medium text-label transition-colors duration-150 hover:text-accent data-active:font-semibold data-active:text-label data-active:underline data-active:decoration-accent data-active:decoration-2 data-active:underline-offset-[10px]";
 
 /**
- * Site header (§2.3–2.5, §7). White, no blur, with a hairline under it. From
+ * Site header (§2.3–2.5, §7), under the deep-teal UtilityBar. White, no blur, with a hairline under it. From
  * 1024px: logo, the four sections, search (an icon until 1280px, then a
- * field-shaped button) and language. Below 1024px: logo,
+ * pill-shaped button), language and the "Check a bill" pill (from 768px). Below 1024px: logo,
  * search, language (from 640px) and a Menu button that opens MenuSheet with
  * the sections, the tools, language and appearance. Focus routes get the service name, the
  * language switch and a Close (X) back to the section hub, with no nav or
@@ -71,6 +72,7 @@ export default function SiteHeader({
 
   return (
     <>
+      <UtilityBar />
       <header id="site-header" className="sticky top-0 z-40 border-b border-hairline bg-canvas">
         <div className="mx-auto flex h-16 max-w-page items-center gap-2 px-4 md:px-6 lg:h-18">
           {focus ? (
@@ -117,7 +119,7 @@ export default function SiteHeader({
                       type="button"
                       aria-haspopup="dialog"
                       onClick={openSheet}
-                      className="hidden h-11 w-64 items-center gap-2 rounded-control border border-control bg-surface px-3 text-callout text-label-2 transition-colors duration-150 hover:border-accent xl:inline-flex"
+                      className="hidden h-11 w-60 items-center gap-2 rounded-full border border-hairline bg-surface-2 px-4 text-callout text-label-2 transition-colors duration-150 hover:border-accent xl:inline-flex"
                     >
                       <Icon name="search" className="size-5 shrink-0" />
                       <span className="truncate">{t("nav.searchButton")}</span>
@@ -127,6 +129,14 @@ export default function SiteHeader({
                 <span className="hidden sm:contents">
                   <LanguageSwitch />
                 </span>
+                {/* The design's header CTA: the hospital quote and bill checker. */}
+                <Link
+                  href="/check-quote"
+                  prefetch={false}
+                  className="mc-press ml-1 hidden min-h-11 items-center whitespace-nowrap rounded-full bg-accent px-5 text-callout font-semibold text-accent-fg transition-colors duration-150 hover:bg-accent-hover md:inline-flex"
+                >
+                  {t("nav.ctaCheck")}
+                </Link>
                 <IconButton
                   icon="menu"
                   label={t("menu.open")}

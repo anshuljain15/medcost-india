@@ -14,7 +14,8 @@ import { synonymsFor } from "@/lib/search/synonyms";
 import type { HospitalIndex, ProcedureIndex } from "@/lib/staticData";
 import { PIN_RE, SCORE_PREFIX, SCORE_SUBSTRING, allWordsStart, prepare, scoreBest, scoreOne, type Prepared, type Query } from "./match";
 
-export type SearchScope = "all" | "hospitals";
+/** "all" everywhere; "hospitals" on /hospitals; one section for the home hero's tabs. */
+export type SearchScope = "all" | "hospitals" | "treatment" | "test" | "medicine";
 
 /** Rows per group in the universal search. */
 export const ROWS_PER_GROUP = 4;
@@ -193,6 +194,8 @@ export function buildGroups({
   hospitals,
   pages,
   medicines,
+  testHref,
+  hospitalCity,
 }: {
   q: Query;
   /** The trimmed query as typed (for the PIN row and "See all medicines"). */
@@ -203,6 +206,10 @@ export function buildGroups({
   pages: PreparedPages;
   /** null while the medicine search is pending or not applicable. */
   medicines: MedicineHit[] | null;
+  /** Where a test row links (the home hero's city); default `/tests/{slug}`. */
+  testHref?: (slug: string) => string;
+  /** Only this city's hospitals (a city slug). */
+  hospitalCity?: string | null;
 }): SearchGroup[] {
   const hospitalRows = scope === "hospitals" ? HOSPITAL_SCOPE_ROWS : ROWS_PER_GROUP;
 
@@ -222,7 +229,7 @@ export function buildGroups({
 
   const scored: { key: GroupKey; best: number; items: SearchItem[] }[] = [];
 
-  if (scope === "all" && procedures) {
+  if ((scope === "all" || scope === "test") && procedures) {
     const top: Ranked<PreparedPriceRow>[] = [];
     for (const row of procedures.tests) {
       const nameScore = scoreOne(row.nameHay, q);
@@ -236,7 +243,7 @@ export function buildGroups({
         items: top.map(({ item }) => ({
           kind: "test",
           key: `lt:${item.slug}`,
-          href: `/tests/${item.slug}`,
+          href: testHref ? testHref(item.slug) : `/tests/${item.slug}`,
           name: item.name,
           low: item.low,
           high: item.high,
@@ -245,7 +252,7 @@ export function buildGroups({
     }
   }
 
-  if (scope === "all" && procedures) {
+  if ((scope === "all" || scope === "treatment") && procedures) {
     const top: Ranked<PreparedPriceRow>[] = [];
     for (const row of procedures.rows) {
       const nameScore = scoreOne(row.nameHay, q);
@@ -268,7 +275,7 @@ export function buildGroups({
     }
   }
 
-  if (scope === "all" && medicines && medicines.length) {
+  if ((scope === "all" || scope === "medicine") && medicines && medicines.length) {
     const hits = medicines.slice(0, ROWS_PER_GROUP);
     // The shard search already matched these by word prefix; keep at least a
     // substring score so its own order (and "Pantocid 40" -> "Pantocid") holds.
@@ -292,11 +299,12 @@ export function buildGroups({
     });
   }
 
-  if (hospitals) {
+  if (hospitals && (scope === "all" || scope === "hospitals")) {
     const digits = DIGITS.test(q.text);
     const multiWord = q.tokens.length > 1;
     const top: Ranked<PreparedHospitals["rows"][number]>[] = [];
     for (const row of hospitals.rows) {
+      if (hospitalCity && row.citySlug !== hospitalCity) continue;
       const nameScore = scoreOne(row.nameHay, q);
       let base = nameScore;
       if (digits && row.pincode?.startsWith(q.text)) base = SCORE_PREFIX;

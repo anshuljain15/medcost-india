@@ -1,3 +1,4 @@
+import type { IllustrationName } from "@/components/ui/Illustration";
 import type { IconName } from "@/components/ui/Icon";
 import type { GroupKey } from "./procedureGroups";
 import type { TestGroup } from "./types";
@@ -37,3 +38,15 @@ export function medicineFormIcon(form: string | null | undefined): IconName {
   if (form === "capsule") return "pill";
   return "pill-bottle";
 }
+
+/** Pages with one of the design's own illustrations (design-handoff/illustrations); the rest use Spot. */
+export const ILLUSTRATION_BY_SLUG: Record<string, IllustrationName> = {
+  "knee-replacement-surgery": "knee",
+  "cataract-surgery": "eye",
+  angioplasty: "heart",
+  "laparoscopic-cholecystectomy": "gallbladder",
+  "mri-brain": "brain-mri",
+  "ct-head": "ct-head",
+  cbc: "blood",
+  "thyroid-profile": "thyroid",
+};

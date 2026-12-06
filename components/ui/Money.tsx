@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
-import { formatINR, formatINRUnit, lakhParts } from "@/lib/format";
+import { amountShort, formatINR, formatINRUnit, lakhParts } from "@/lib/format";
 
 function isAmount(n: number | null | undefined): n is number {
   return typeof n === "number" && Number.isFinite(n);
@@ -76,4 +76,30 @@ export function LakhCaption({ low, high }: { low: number; high: number }) {
       ? t(crore ? "common.croreOne" : "common.lakhOne", { n: parts.low })
       : t(crore ? "common.croreRange" : "common.lakhRange", { low: parts.low, high: parts.high });
   return <p className="mt-1 text-callout text-label-2">{text}</p>;
+}
+
+/**
+ * A short figure for tight spots (the home receipt card, axis ends): "₹2.7
+ * lakh" from ₹1 lakh up, else the exact amount. Rounded to the nearest ₹1,000
+ * (amountShort), so it is a reading aid next to exact figures elsewhere.
+ */
+export function ShortMoney({ value }: { value: number }) {
+  const { t } = useTranslation();
+  const short = amountShort(value);
+  if (!short) return <Money value={value} />;
+  return (
+    <span className="tabular-nums whitespace-nowrap">
+      {t(short.unit === "crore" ? "common.croreOne" : "common.lakhOne", { n: short.value })}
+    </span>
+  );
+}
+
+/** "₹1.75–6.9 lakh" when both ends are at least ₹1 lakh (same unit), else MoneyRange. */
+export function ShortRange({ low, high }: { low: number; high: number | null }) {
+  const { t } = useTranslation();
+  const a = amountShort(low);
+  const b = high === null ? null : amountShort(high);
+  if (!a || !b || a.unit !== b.unit || a.unit === "crore") return <MoneyRange low={low} high={high} />;
+  if (a.value === b.value) return <ShortMoney value={low} />;
+  return <span className="tabular-nums whitespace-nowrap">{t("common.lakhShort", { low: a.value, high: b.value })}</span>;
 }

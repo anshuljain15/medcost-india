@@ -77,7 +77,9 @@ export type IconName =
   | "search-check"
   | "test-tube"
   | "brain"
-  | "hand-heart";
+  | "hand-heart"
+  | "arrow-right"
+  | "map-pin";
 
 const PATHS: Record<IconName, React.ReactNode> = {
   // lucide: heart-pulse
@@ -316,6 +318,20 @@ const PATHS: Record<IconName, React.ReactNode> = {
     <>
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.3-4.3" />
+    </>
+  ),
+  // lucide: arrow-right
+  "arrow-right": (
+    <>
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </>
+  ),
+  // lucide: map-pin
+  "map-pin": (
+    <>
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+      <circle cx="12" cy="10" r="3" />
     </>
   ),
   // lucide: x

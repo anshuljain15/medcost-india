@@ -15,7 +15,7 @@ export type ButtonBase = {
 };
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-control text-headline transition-colors duration-150 ease-fade disabled:cursor-not-allowed aria-disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 rounded-full text-headline transition-colors duration-150 ease-fade disabled:cursor-not-allowed aria-disabled:cursor-not-allowed";
 
 // Height + padding per size. `lg` replaces the md pair instead of stacking on it,
 // so two utilities never compete for the same property.

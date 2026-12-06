@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Devanagari, Noto_Serif_Devanagari, Source_Serif_4 } from "next/font/google";
+import { Instrument_Serif, Inter, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider, NO_FLASH_THEME_SCRIPT } from "@/lib/theme/ThemeProvider";
 import { LanguageProvider, NO_FLASH_LOCALE_SCRIPT } from "@/lib/i18n/LanguageProvider";
@@ -18,20 +18,22 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 // preloaded, so an English page view never downloads it.
 const deva = Noto_Sans_Devanagari({
   subsets: ["devanagari"],
-  weight: ["400", "600"],
+  weight: ["400", "600", "700"],
   variable: "--font-deva",
   display: "swap",
   preload: false,
 });
 // Headings only (globals.css: .text-display / .text-title* and .font-display).
-// Prices and data stay in Inter's tabular figures.
-const serif = Source_Serif_4({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-serif", display: "swap" });
-// The Hindi heading face: like --font-deva, it joins the heading stack only
-// under html:lang(hi) and is never preloaded.
-const devaSerif = Noto_Serif_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["500", "600"],
-  variable: "--font-deva-serif",
+// Prices and data stay in Inter's tabular figures. Under lang="hi" the heading
+// stack falls through to Noto Sans Devanagari for the Devanagari letters.
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-jakarta", display: "swap" });
+// The one italic accent word in the home headline (English only; Hindi keeps
+// it upright in the sans). Not preloaded: it is a few letters on one page.
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-instrument",
   display: "swap",
   preload: false,
 });
@@ -63,7 +65,7 @@ export const viewport: Viewport = {
   // ahead of these, so an in-app Light/Dark choice also colours the browser bar.
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#121211" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1514" },
   ],
 };
 
@@ -75,7 +77,7 @@ export default function RootLayout({
   const medicinesMeta = getMedicinesMeta();
   return (
     // The font variables sit on <html> so --font-stack resolves at :root.
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${deva.variable} ${serif.variable} ${devaSerif.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${deva.variable} ${jakarta.variable} ${instrument.variable}`}>
       <body className="flex min-h-dvh flex-col bg-canvas font-sans text-label antialiased">
         {/* Two tags, never `A + B`: both constants live in "use client"
             modules, so in this server component they are client-reference
